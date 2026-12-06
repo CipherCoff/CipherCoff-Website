@@ -32,6 +32,8 @@
 
     --Font: "Inter", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --Font-Mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --Font-Hand: "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+    --Hand-K: 1.22; /* Handwriting runs small for its size, this scales it back up */
 
     --Ease: cubic-bezier(.2, .8, .2, 1);
     color-scheme: light;
@@ -164,7 +166,7 @@ i { font-size: 25px; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding-right: 10px;
+    padding-inline-end: 10px;
     flex: none;
     min-width: 0;
     justify-self: start;
@@ -494,7 +496,13 @@ h2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: clamp(12px, 2.5vw, 32px);
+    gap: clamp(16px, 3vw, 44px);
+}
+
+.Hero-Copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .Hero-Title {
@@ -515,8 +523,9 @@ h2 {
 
 /* Hero Visual */
 .Hero-Visual {
-    width: min(100%, 280px);
+    width: min(100%, 340px);
     container-type: inline-size;
+    margin-bottom: 1rem;
 }
 
 .HV-Card {
@@ -530,11 +539,11 @@ h2 {
     position: absolute;
     inset: -1px;
     background-image:
-        linear-gradient(color-mix(in srgb, var(--Accent) 16%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--Accent) 16%, transparent) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--Accent) 26%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--Accent) 26%, transparent) 1px, transparent 1px);
     background-size: calc(100cqw / 15) calc(100cqw / 15);
-    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 32%, transparent 80%);
-    mask-image: radial-gradient(circle at 50% 46%, #000 32%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 48%, transparent 96%);
+    mask-image: radial-gradient(circle at 50% 46%, #000 48%, transparent 96%);
 }
 
 .HV-Plot {
@@ -548,8 +557,8 @@ h2 {
 
 .HV-Axes {
     stroke: var(--Mute);
-    stroke-opacity: .55;
-    stroke-width: 1.4;
+    stroke-opacity: .85;
+    stroke-width: 1.8;
     stroke-linecap: round;
 }
 
@@ -559,30 +568,32 @@ h2 {
     stroke-linejoin: round;
 }
 
-.HV-Curve.Sin { stroke: var(--Accent); stroke-width: 3.4; }
+.HV-Curve.Sin { stroke: var(--Accent); stroke-width: 4.6; }
 
 .HV-Curve.Cos {
     stroke: var(--Text);
-    stroke-opacity: .5;
-    stroke-width: 2.2;
-    stroke-dasharray: 5 6;
+    stroke-opacity: .8;
+    stroke-width: 3;
+    stroke-dasharray: 1 8;
 }
 
 .HV-Guide {
     stroke: var(--Mute);
-    stroke-opacity: .7;
-    stroke-width: 1.2;
-    stroke-dasharray: 3 4;
+    stroke-opacity: .85;
+    stroke-width: 1.8;
+    stroke-dasharray: 4 5;
 }
 
 .HV-Tangent {
     stroke: var(--Text);
-    stroke-opacity: .8;
-    stroke-width: 1.8;
+    stroke-opacity: .9;
+    stroke-width: 2.4;
     stroke-linecap: round;
 }
 
-.HV-Dot { stroke: var(--Plate); stroke-width: 2.5; }
+.HV-Halo { fill: var(--Accent); fill-opacity: .22; }
+
+.HV-Dot { stroke: var(--Plate); stroke-width: 3; }
 .HV-Dot.Sin { fill: var(--Accent); }
 .HV-Dot.Cos { fill: var(--Text); }
 
@@ -593,21 +604,22 @@ h2 {
     user-select: none;
 }
 
-.HV-Read { font-size: 15px; }
+.HV-Read { font-size: 16px; }
 .HV-Read .K { fill: var(--Mute); }
 .HV-Read .X { fill: var(--Text); }
 .HV-Read .S { fill: var(--Accent); }
 
 .HV-Label {
-    font-size: 14px;
+    font-size: 15px;
     fill: var(--Mute);
     paint-order: stroke;
     stroke: var(--Plate);
-    stroke-width: 3px;
+    stroke-width: 3.5px;
     stroke-linejoin: round;
 }
 
 .HV-Row {
+    direction: ltr;
     position: absolute;
     left: 0;
     right: 0;
@@ -635,7 +647,7 @@ h2 {
 .HV-Chip sup {
     font-size: .82em;
     line-height: 0;
-    margin-left: 1px;
+    margin-inline-start: 1px;
 }
 
 .HV-Chip.C1::before,
@@ -736,11 +748,95 @@ h2 {
     gap: var(--Gap);
 }
 
+/* Work Filters */
+.Filter-Bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: clamp(14px, 2vw, 20px);
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--Glass2);
+    border: 1px solid var(--Line);
+}
+
+.Filter-Btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+    color: var(--Mute);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .22s, color .22s, box-shadow .25s, transform .2s;
+}
+
+.Filter-Btn:hover { color: var(--Text); background: var(--Glass); }
+.Filter-Btn:active { transform: scale(.97); }
+
+.Filter-Btn[aria-pressed="true"] {
+    background: var(--Accent);
+    color: var(--On-Accent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--Accent) 34%, transparent);
+}
+
+.Filter-Count {
+    min-width: 1.7em;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--Accent) 16%, transparent);
+    font-family: var(--Font-Mono);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.Filter-Btn[aria-pressed="true"] .Filter-Count { background: rgba(255, 255, 255, .22); }
+.Filter-Btn.Is-Empty:not([aria-pressed="true"]) { opacity: .6; }
+
+.Work-Empty {
+    padding: clamp(28px, 6vw, 56px) 16px;
+    border-radius: var(--Radius);
+    border: 1px dashed var(--Line);
+    background: var(--Glass);
+    text-align: center;
+}
+
+.Work-Empty[hidden] { display: none; }
+
+.Work-Empty h3 {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.022em;
+}
+
+.Work-Empty p {
+    max-width: 38ch;
+    margin-inline: auto;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--Mute);
+}
+
 .Project {
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
+
+.Project[hidden] { display: none; }
+.Project.Pop { animation: rise .4s var(--Ease) backwards; }
 
 .Project-Cover {
     position: relative;
@@ -1172,7 +1268,7 @@ h2 {
     border-radius: var(--Radius);
     border: 1px solid var(--Line);
     background: var(--Glass2);
-    text-align: left;
+    text-align: start;
 }
 
 .Contact-Row {
@@ -1269,6 +1365,56 @@ h2 {
     box-shadow: 0 8px 20px color-mix(in srgb, var(--Accent) 32%, transparent);
 }
 
+/* Handwriting
+   Used for the personal voice only: intros, accent words, principles, captions.
+   Dense reading text (descriptions, paragraphs, UI) stays in Inter for legibility. */
+.Lede,
+.Sub,
+.Principles [data-i18n],
+.Project-Monogram {
+    font-family: var(--Font-Hand);
+    letter-spacing: 0;
+}
+
+.Lede {
+    font-size: calc(clamp(14.5px, 1.3vw, 16.5px) * var(--Hand-K));
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.Lede b { font-weight: 700; }
+
+.Sub {
+    font-size: calc(13.5px * var(--Hand-K));
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.Principles [data-i18n] {
+    flex: 1 1 auto; /* lets the line wrap on narrow screens (.Principles span sets flex: none) */
+    min-width: 0;
+    font-size: calc(13.5px * var(--Hand-K));
+    font-weight: 500;
+}
+
+.Project-Monogram {
+    font-size: calc(clamp(1.25rem, 2.4vw, 1.7rem) * var(--Hand-K));
+    font-weight: 700;
+}
+
+/* Accent words inside titles */
+.Hero-Title em,
+.Contact-Title em,
+h2 em,
+.Project-Body h3 em {
+    font-family: var(--Font-Hand);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.2em;
+    letter-spacing: 0;
+    line-height: .8;
+}
+
 /* Tooltip */
 #Tip {
     position: fixed;
@@ -1360,11 +1506,46 @@ html.Lang-Out .Stage { filter: blur(4px); }
 
 /* Right-to-Left (Arabic) */
 [dir="rtl"] .Project-Link span { transform: none; }
+[dir="rtl"] .CMeta a { display: block; direction: ltr; unicode-bidi: plaintext; text-align: right; }
+[dir="rtl"] .Bar-Fill { transform-origin: right center; background: linear-gradient(270deg, var(--Accent2), var(--Accent)); }
+[dir="rtl"] .Ring-Item,
+[dir="rtl"] .Ring span,
+[dir="rtl"] .Bar-Top span { direction: ltr; }
+
+/* Arabic Handwriting */
+:root[lang="ar"] {
+    --Font-Hand: "Aref Ruqaa", "Noto Sans Arabic", serif;
+    --Hand-K: 1.05;
+}
+
+/* Arabic Typography */
+/* Letter-spacing breaks Arabic letter joining, and slanted Arabic is not a real style */
+[lang="ar"] * { letter-spacing: 0 !important; }
+[lang="ar"] em { font-style: normal; font-weight: 700; }
+[lang="ar"] :is(.Hero-Title, .Contact-Title, h2, .Project-Body h3) em {
+    font-size: 1em;
+    line-height: inherit;
+}
+[lang="ar"] .Kicker { margin-bottom: 14px; }
+[lang="ar"] .Contact-Title { line-height: 1.55; }
+[lang="ar"] .Principles li { font-family: var(--Font); font-size: 14.5px; }
+[lang="ar"] .Hero-Title { line-height: 1.32; }
+[lang="ar"] h2 { line-height: 1.4; }
+[lang="ar"] h3 { line-height: 1.5; }
+[lang="ar"] .Lede,
+[lang="ar"] .About-Copy p,
+[lang="ar"] .Skill p,
+[lang="ar"] .Project-Body p,
+[lang="ar"] .What p,
+[lang="ar"] .Sub { line-height: 1.95; }
+[lang="ar"] .Kicker,
+[lang="ar"] .Chip,
+[lang="ar"] .Fact span { font-weight: 600; }
 
 /* Responsive */
 @media (min-width: 761px) {
     .Hero-Visual {
-        width: clamp(220px, min(30vw, 34vh), 400px);
+        width: clamp(260px, min(40vw, 58vh), 460px);
         container-type: inline-size;
     }
     .HV-Card { border-radius: 9cqw; }
@@ -1383,7 +1564,7 @@ html.Lang-Out .Stage { filter: blur(4px); }
 }
 
 @media (max-width: 900px) {
-    .Brand { padding-right: 4px; }
+    .Brand { padding-inline-end: 4px; }
     .Tab { padding: 9px 13px; font-size: 13px; }
 }
 
@@ -1399,16 +1580,16 @@ html.Lang-Out .Stage { filter: blur(4px); }
     }
 
     .Logo { width: 34px; height: 34px; }
-    .Brand { padding-right: 2px; }
+    .Brand { padding-inline-end: 2px; }
     .Brand-Text b { font-size: 13px; }
 
-    .Header-Actions { margin-left: auto; gap: 5px; }
-    .Burger { display: flex; width: 36px; height: 36px; margin-left: 0; }
+    .Header-Actions { margin-inline-start: auto; gap: 5px; }
+    .Burger { display: flex; width: 36px; height: 36px; margin-inline-start: 0; }
 
     .Tabs {
         position: absolute;
-        left: auto;
-        right: 0;
+        inset-inline-start: auto;
+        inset-inline-end: 0;
         bottom: calc(100% + 10px);
         display: none;
         grid-template-columns: 1fr;
@@ -1438,20 +1619,62 @@ html.Lang-Out .Stage { filter: blur(4px); }
         border-radius: 14px;
         background: var(--Glass);
         font-size: 13.5px;
-        text-align: left;
+        text-align: start;
     }
 
     .Tab:hover { background: var(--Glass2); }
 
     .View { padding: 18px 15px 22px; border-radius: 22px; }
-    .Hero-Top { grid-template-columns: 1fr; }
-    .Hero-Visual { width: min(100%, 230px); }
-    .Hero-Title { font-size: clamp(1.75rem, 8vw, 2.3rem); }
-    .Lede { font-size: 14.5px; }
+    .Hero-Top { display: flex; flex-direction: column; gap: 5px; }
+    .Hero-Copy { display: contents; }
+    .Hero-Top .Chip { order: 0; }
+    .Hero-Top .Hero-Title { order: 1; }
+    .Hero-Top .Hero-Visual { order: 2; align-self: center; width: min(100%, 340px); margin-block: 14px 6px; }
+    .Hero-Top .Lede { order: 3; }
+    .Hero-Top .Actions { order: 4; }
     .Sub { max-width: none; }
     .Actions .Button { flex: 1 1 auto; }
 
-    .Facts { grid-template-columns: 1fr; }
+    /* Smaller type on mobile */
+    .Hero-Title { font-size: clamp(1.45rem, 6.6vw, 1.9rem); }
+    h2 { font-size: clamp(1.2rem, 5.6vw, 1.5rem); }
+    .Contact-Title { font-size: clamp(1.5rem, 7vw, 1.9rem); }
+    .Lede { font-size: calc(13px * var(--Hand-K)); }
+    .Sub { font-size: calc(12px * var(--Hand-K)); }
+    .Kicker, .Chip { font-size: 10.5px; }
+    .Brand-Text b { font-size: 12.5px; }
+    .Brand-Text span { font-size: 10px; }
+    .Tab { font-size: 13px; }
+    .Button { padding: 9px 16px; font-size: 13px; }
+    .Fact span { font-size: 10px; }
+    .Fact b { font-size: 13.5px; }
+    .Filter-Btn { padding: 7px 12px; font-size: 12px; }
+    .Filter-Count { font-size: 9.5px; }
+    .Work-Empty h3 { font-size: 14px; }
+    .Work-Empty p { font-size: 12.5px; }
+    .About-Copy p { font-size: 13px; }
+    .Principles [data-i18n] { font-size: calc(12px * var(--Hand-K)); }
+    .Skill h3 { font-size: 13.5px; }
+    .Skill p { font-size: 12.5px; }
+    .Tags li { font-size: 10px; }
+    .Project-Meta { font-size: 10px; }
+    .Project-Body h3 { font-size: 14px; }
+    .Project-Body p { font-size: 12.5px; }
+    .Project-Monogram { font-size: calc(1.25rem * var(--Hand-K)); }
+    .Project-Link { font-size: 12px; }
+    .When b { font-size: 12px; }
+    .When span { font-size: 11px; }
+    .What h3 { font-size: 13.5px; }
+    .What p { font-size: 12.5px; }
+    .Ring-Item b { font-size: 11.5px; }
+    .Ring span { font-size: 14px; }
+    .Bar-Top b { font-size: 12px; }
+    .Bar-Top span { font-size: 10.5px; }
+    .Date { font-size: 10px; }
+    .WTitle { font-size: 13.5px; }
+    .CMeta > span { font-size: 9.5px; }
+
+    .Facts { grid-template-columns: 1fr; margin-top: 1rem;}
     .Facts .Fact {
         display: flex;
         align-items: baseline;
@@ -1459,9 +1682,6 @@ html.Lang-Out .Stage { filter: blur(4px); }
         gap: 10px;
     }
     .Facts .Fact span { margin-bottom: 0; }
-
-    .Portrait { max-width: 190px; }
-    .Portrait-Frame { aspect-ratio: 1 / 1; }
 
     .Timeline .Row { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; }
     .When { flex-direction: row; align-items: center; gap: 8px; }
@@ -1473,18 +1693,20 @@ html.Lang-Out .Stage { filter: blur(4px); }
 
     .Contact-Row { padding: 11px 12px; gap: 11px; }
     .CI { width: 36px; height: 36px; border-radius: 11px; }
-    .CMeta a { font-size: 13.5px; }
+    .CMeta a { font-size: 13px; }
     .Socials a { width: 42px; height: 42px; }
 }
 
 @media (max-width: 420px) {
     .Brand-Text b { font-size: 12px; }
+    .Hero-Title { font-size: clamp(1.35rem, 6.8vw, 1.6rem); }
+    .Lede { font-size: calc(12.5px * var(--Hand-K)); }
     .Ring { width: 68px; height: 68px; }
     .Actions .Button { width: 100%; }
     .Tabs { grid-template-columns: 1fr; }
 }
 
-@media (max-height: 560px) {
+@media (max-height: 500px) {
     .Hero-Visual { display: none; }
 }
 
@@ -1496,5 +1718,15 @@ html.Lang-Out .Stage { filter: blur(4px); }
 @media (max-width: 520px) {
       .Work-Grid,
     .Skill-Grid,
-    .About-Grid { grid-template-columns: 1fr; }
+    .About-Grid { grid-template-columns: 1fr; align-items: center; justify-content: center;}
+}
+
+@media (max-width: 520px) {
+    .Filter-Bar { width: 100%; border-radius: 22px; }
+    .Filter-Btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (max-width: 520px) {
+    .Portrait { width: 70%; justify-self: center;}
+    .Portrait-Frame { aspect-ratio: 1 / 1; }
 }

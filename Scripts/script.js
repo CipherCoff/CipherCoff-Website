@@ -11,11 +11,24 @@ const HeroPlot = document.querySelector(".HV-Plot");
 const getView = (name) => document.getElementById(`View-${name.charAt(0).toUpperCase() + name.slice(1)}`);
 const visibleTabs = () => Tabs.filter((tab) => !tab.hidden);
 
+// Reads the active language straight from <html>, so it is safe to call at any point
+const currentLang = () => document.documentElement.getAttribute("lang") || "en";
+
+// Translation Lookup
+function t(key, fallback = "", vars = {}) {
+    const dict = window.I18N?.[currentLang()] || window.I18N?.en;
+    let text = dict?.[key] ?? fallback;
+    Object.entries(vars).forEach(([name, value]) => {
+        text = text.replaceAll(`{${name}}`, value);
+    });
+    return text;
+}
+
 // Navigation & Menu
 function setMenuOpen(open) {
     Nav.classList.toggle("Open", open);
     Burger.setAttribute("aria-expanded", open);
-    Burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    Burger.setAttribute("aria-label", open ? t("menu.close", "Close menu") : t("menu.open", "Open menu"));
 }
 
 // Hero Plot Animation
@@ -24,7 +37,7 @@ const HERO_UNIT = 400 / 15;
 const HERO_X0 = HERO_UNIT;
 const HERO_Y0 = HERO_UNIT * 7;
 const HERO_W = HERO_UNIT * 13;
-const HERO_AMP = HERO_UNIT * 3;
+const HERO_AMP = HERO_UNIT * 4;
 const HERO_TANGENT = 54;
 const HERO_TRACE_START = 2.2;
 const HERO_TRACE_PERIOD = 12;
@@ -33,6 +46,7 @@ const HeroParts = HeroPlot && {
     trace: HeroPlot.querySelector(".HV-Trace"),
     guide: HeroPlot.querySelector(".HV-Guide"),
     tangent: HeroPlot.querySelector(".HV-Tangent"),
+    halo: HeroPlot.querySelector(".HV-Halo"),
     dotSin: HeroPlot.querySelector(".HV-Dot.Sin"),
     dotCos: HeroPlot.querySelector(".HV-Dot.Cos"),
     readX: HeroPlot.querySelector(".HV-Read .X"),
@@ -79,6 +93,7 @@ function drawHeroTrace(seconds) {
 
     setLine(HeroParts.guide, px, py, px, qy);
     setLine(HeroParts.tangent, px - dx, py - dy, px + dx, py + dy);
+    setDot(HeroParts.halo, px, py);
     setDot(HeroParts.dotSin, px, py);
     setDot(HeroParts.dotCos, px, qy);
 
@@ -159,8 +174,15 @@ Tabs.forEach((tab) => {
         const index = list.indexOf(tab);
         if (index === -1) return;
 
+        // Arrow keys mirror in right-to-left languages
+        const rtl = document.documentElement.getAttribute("dir") === "rtl";
+        let key = event.key;
+        if (rtl && (key === "ArrowLeft" || key === "ArrowRight")) {
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        }
+
         let next;
-        switch (event.key) {
+        switch (key) {
             case "ArrowRight":
             case "ArrowDown":
                 next = (index + 1) % list.length;
@@ -223,6 +245,54 @@ document.addEventListener("click", (event) => {
     }
 });
 
+// Work Filters
+const FilterBtns = [...document.querySelectorAll(".Filter-Btn")];
+const ProjectCards = [...document.querySelectorAll(".Project[data-category]")];
+const WorkEmpty = document.getElementById("Work-Empty");
+
+// Shows only the cards of one category ("all" shows everything)
+function setFilter(name) {
+    let shown = 0;
+
+    FilterBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.filter === name);
+    });
+
+    ProjectCards.forEach((card) => {
+        const match = name === "all" || card.dataset.category === name;
+        card.hidden = !match;
+        card.classList.remove("Pop");
+
+        if (match) {
+            void card.offsetWidth;
+            card.classList.add("Pop");
+            shown += 1;
+        }
+    });
+
+    if (WorkEmpty) WorkEmpty.hidden = shown > 0;
+}
+
+// Fills each tab's counter from the cards themselves, no manual numbers to maintain
+function renderFilterCounts() {
+    FilterBtns.forEach((btn) => {
+        const key = btn.dataset.filter;
+        const count = key === "all"
+            ? ProjectCards.length
+            : ProjectCards.filter((card) => card.dataset.category === key).length;
+
+        const badge = btn.querySelector(".Filter-Count");
+        if (badge) badge.textContent = count;
+        btn.classList.toggle("Is-Empty", count === 0);
+    });
+}
+
+FilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+});
+
+renderFilterCounts();
+
 // Clipboard Copy
 function legacyCopy(text) {
     const field = document.createElement("textarea");
@@ -268,12 +338,13 @@ document.querySelectorAll(".Copy-Btn").forEach((btn) => {
             originalLabel = btn.getAttribute("aria-label");
         }
         btn.classList.add("Is-Copied");
-        btn.setAttribute("aria-label", "Copied");
+        btn.setAttribute("aria-label", t("copied", "Copied"));
 
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
             btn.classList.remove("Is-Copied");
-            btn.setAttribute("aria-label", originalLabel);
+            const key = btn.dataset.i18nAriaLabel;
+            btn.setAttribute("aria-label", key ? t(key, originalLabel) : originalLabel);
         }, 2000);
     });
 });
@@ -286,10 +357,15 @@ function setTheme(theme) {
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
 
-    ThemeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    ThemeBtn.setAttribute("title", dark ? "Light theme" : "Dark theme");
+    updateThemeLabels();
 
     try { localStorage.setItem("theme", theme); } catch {}
+}
+
+function updateThemeLabels() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    ThemeBtn.setAttribute("aria-label", dark ? t("theme.toLight", "Switch to light theme") : t("theme.toDark", "Switch to dark theme"));
+    ThemeBtn.setAttribute("title", dark ? t("theme.lightTitle", "Light theme") : t("theme.darkTitle", "Dark theme"));
 }
 
 function initTheme() {
@@ -336,6 +412,8 @@ function translatePage(lang) {
         });
     };
 
+    if (dict["meta.title"]) document.title = dict["meta.title"];
+
     apply("data-i18n", (el, text) => { el.textContent = text; });
     apply("data-i18n-html", (el, text) => { el.innerHTML = text; });
     apply("data-i18n-title", (el, text) => el.setAttribute("title", text));
@@ -347,14 +425,44 @@ function applyLang(lang) {
     Root.setAttribute("lang", lang);
     Root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
 
-    if (LangCode) LangCode.textContent = lang.toUpperCase();
+    const code = lang.toUpperCase();
+    if (LangCode) LangCode.textContent = code;
     if (LangBtn) {
-        LangBtn.setAttribute("aria-label", `Language: ${lang.toUpperCase()}`);
-        LangBtn.setAttribute("title", `Language: ${lang.toUpperCase()}`);
+        LangBtn.setAttribute("aria-label", t("lang.aria", `Language: ${code}`, { code }));
+        LangBtn.setAttribute("title", t("lang.title", `Language: ${code}`, { code }));
     }
 
     translatePage(lang);
+    updateThemeLabels();
+    setMenuOpen(Nav.classList.contains("Open"));
+    renderExperience();
     try { localStorage.setItem("lang", lang); } catch {}
+}
+
+// Experience Years
+// Reads the start date from data-since (YYYY-MM-DD) and counts full years completed.
+// The number goes up by itself on each anniversary, no edits needed.
+function experienceYears(since, now = new Date()) {
+    const start = new Date(`${since}T00:00:00`);
+    if (Number.isNaN(start.getTime())) return null;
+
+    let years = now.getFullYear() - start.getFullYear();
+    const anniversary = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+    if (now < anniversary) years -= 1;
+    return Math.max(0, years);
+}
+
+function renderExperience() {
+    const el = document.querySelector("[data-since]");
+    if (!el) return;
+
+    const years = experienceYears(el.dataset.since);
+    if (years === null) return;
+
+    // Plural category comes from the language itself (Arabic has six forms, English two)
+    const category = years < 1 ? "lt1" : new Intl.PluralRules(currentLang()).select(years);
+    const text = t(`fact.experience.${category}`, t("fact.experience.other", "{n}+ years"));
+    el.textContent = text.replaceAll("{n}", years);
 }
 
 let switching = false;
