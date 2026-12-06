@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Cipher Coff — Engineer &amp; Software Developer</title>
+    <meta name="description" content="Cipher Coff is an engineer and software developer building reliable web products, APIs and infrastructure.">
+    <meta name="theme-color" content="#F4EFE5">
+    <meta property="og:title" content="Cipher Coff — Engineer &amp; Software Developer">
+    <meta property="og:description" content="Engineer and software developer building reliable web products, APIs and infrastructure.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%23A77B52'/%3E%3Cg fill='none' stroke='%23fff8ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 40h36v18a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z'/%3E%3Cpath d='M64 44h5a8 8 0 0 1 0 16h-5'/%3E%3C/g%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Noto+Sans+Arabic:wght@300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+    <link rel="stylesheet" href="Styles/styles.css">
+</head>
+<body>
+
+    <!-- App Shell -->
+    <div class="Shell">
+
+        <!-- App Main -->
+        <main class="Stage Glass" id="Main">
+
+            <!-- Home View -->
+            <section class="View View--Home Active" id="View-Home" role="tabpanel" aria-labelledby="Tab-Home" tabindex="0">
+
+                <p class="Chip">
+                    <i class="Pulse" aria-hidden="true"></i>
+                    <span data-i18n="chip">Open to new work · 2026</span>
+                </p>
+
+                <div class="Hero-Top">
+                    <h1 class="Hero-Title" data-i18n-html="hero.title">
+                        Building systems that hold up under <em>complexity</em> — and go beyond expectations.
+                    </h1>
+
+                    <!-- Hero Visual -->
+                    <div class="Hero-Visual" aria-hidden="true">
+                        <div class="HV-Card Glass">
+                            <div class="HV-Grid"></div>
+
+                            <svg class="HV-Plot" viewBox="0 0 400 400" fill="none" focusable="false">
+                                <defs>
+                                    <clipPath id="HV-Clip-Sin">
+                                        <rect x="20" y="0" width="0" height="400">
+                                            <animate attributeName="width" values="0;360" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1" begin=".2s" dur="1.6s" fill="freeze" />
+                                        </rect>
+                                    </clipPath>
+                                    <clipPath id="HV-Clip-Cos">
+                                        <rect x="20" y="0" width="0" height="400">
+                                            <animate attributeName="width" values="0;360" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1" begin=".6s" dur="1.6s" fill="freeze" />
+                                        </rect>
+                                    </clipPath>
+                                </defs>
+
+                                <!-- Axes -->
+                                <g class="HV-Axes" opacity="0">
+                                    <animate attributeName="opacity" from="0" to="1" begin="0s" dur=".6s" fill="freeze" />
+                                    <path d="M26.67 186.67H386.33M26.67 80.00V293.33" />
+                                    <path d="M113.33 182.67v8M200.00 182.67v8M286.67 182.67v8M373.33 182.67v8M22.67 106.67h8M22.67 266.67h8" />
+                                </g>
+
+                                <!-- Curves -->
+                                <path class="HV-Curve Sin" clip-path="url(#HV-Clip-Sin)" d="M26.7 186.7 L30.3 181.4 L33.9 176.2 L37.5 171.1 L41.1 166.0 L44.7 161.0 L48.3 156.1 L51.9 151.3 L55.6 146.7 L59.2 142.2 L62.8 138.0 L66.4 133.9 L70.0 130.1 L73.6 126.5 L77.2 123.2 L80.8 120.1 L84.4 117.4 L88.1 114.9 L91.7 112.8 L95.3 110.9 L98.9 109.4 L102.5 108.2 L106.1 107.4 L109.7 106.8 L113.3 106.7 L116.9 106.8 L120.6 107.4 L124.2 108.2 L127.8 109.4 L131.4 110.9 L135.0 112.8 L138.6 114.9 L142.2 117.4 L145.8 120.1 L149.4 123.2 L153.1 126.5 L156.7 130.1 L160.3 133.9 L163.9 138.0 L167.5 142.2 L171.1 146.7 L174.7 151.3 L178.3 156.1 L181.9 161.0 L185.6 166.0 L189.2 171.1 L192.8 176.2 L196.4 181.4 L200.0 186.7 L203.6 191.9 L207.2 197.1 L210.8 202.3 L214.4 207.4 L218.1 212.4 L221.7 217.3 L225.3 222.0 L228.9 226.7 L232.5 231.1 L236.1 235.4 L239.7 239.4 L243.3 243.2 L246.9 246.8 L250.6 250.1 L254.2 253.2 L257.8 255.9 L261.4 258.4 L265.0 260.6 L268.6 262.4 L272.2 263.9 L275.8 265.1 L279.4 266.0 L283.1 266.5 L286.7 266.7 L290.3 266.5 L293.9 266.0 L297.5 265.1 L301.1 263.9 L304.7 262.4 L308.3 260.6 L311.9 258.4 L315.6 255.9 L319.2 253.2 L322.8 250.1 L326.4 246.8 L330.0 243.2 L333.6 239.4 L337.2 235.4 L340.8 231.1 L344.4 226.7 L348.1 222.0 L351.7 217.3 L355.3 212.4 L358.9 207.4 L362.5 202.3 L366.1 197.1 L369.7 191.9 L373.3 186.7" />
+                                <path class="HV-Curve Cos" clip-path="url(#HV-Clip-Cos)" d="M26.7 106.7 L30.3 106.8 L33.9 107.4 L37.5 108.2 L41.1 109.4 L44.7 110.9 L48.3 112.8 L51.9 114.9 L55.6 117.4 L59.2 120.1 L62.8 123.2 L66.4 126.5 L70.0 130.1 L73.6 133.9 L77.2 138.0 L80.8 142.2 L84.4 146.7 L88.1 151.3 L91.7 156.1 L95.3 161.0 L98.9 166.0 L102.5 171.1 L106.1 176.2 L109.7 181.4 L113.3 186.7 L116.9 191.9 L120.6 197.1 L124.2 202.3 L127.8 207.4 L131.4 212.4 L135.0 217.3 L138.6 222.0 L142.2 226.7 L145.8 231.1 L149.4 235.4 L153.1 239.4 L156.7 243.2 L160.3 246.8 L163.9 250.1 L167.5 253.2 L171.1 255.9 L174.7 258.4 L178.3 260.6 L181.9 262.4 L185.6 263.9 L189.2 265.1 L192.8 266.0 L196.4 266.5 L200.0 266.7 L203.6 266.5 L207.2 266.0 L210.8 265.1 L214.4 263.9 L218.1 262.4 L221.7 260.6 L225.3 258.4 L228.9 255.9 L232.5 253.2 L236.1 250.1 L239.7 246.8 L243.3 243.2 L246.9 239.4 L250.6 235.4 L254.2 231.1 L257.8 226.7 L261.4 222.0 L265.0 217.3 L268.6 212.4 L272.2 207.4 L275.8 202.3 L279.4 197.1 L283.1 191.9 L286.7 186.7 L290.3 181.4 L293.9 176.2 L297.5 171.1 L301.1 166.0 L304.7 161.0 L308.3 156.1 L311.9 151.3 L315.6 146.7 L319.2 142.2 L322.8 138.0 L326.4 133.9 L330.0 130.1 L333.6 126.5 L337.2 123.2 L340.8 120.1 L344.4 117.4 L348.1 114.9 L351.7 112.8 L355.3 110.9 L358.9 109.4 L362.5 108.2 L366.1 107.4 L369.7 106.8 L373.3 106.7" />
+
+                                <!-- Tracer -->
+                                <g class="HV-Trace" opacity="0">
+                                    <line class="HV-Guide" x1="26.67" y1="186.67" x2="26.67" y2="106.67" />
+                                    <line class="HV-Tangent" x1="7.36" y1="214.66" x2="45.97" y2="158.68" />
+                                    <circle class="HV-Dot Cos" cx="26.67" cy="106.67" r="4.5" />
+                                    <circle class="HV-Dot Sin" cx="26.67" cy="186.67" r="6" />
+                                    <text class="HV-Read" x="53.33" y="56.00"><tspan class="K">x</tspan> <tspan class="X">= 0.00</tspan></text>
+                                    <text class="HV-Read" x="53.33" y="74.67"><tspan class="K">dy/dx</tspan> <tspan class="S">= 1.00</tspan></text>
+                                </g>
+
+                                <!-- Labels -->
+                                <g class="HV-Labels" opacity="0">
+                                    <animate attributeName="opacity" from="0" to="1" begin="1.2s" dur=".5s" fill="freeze" />
+                                    <text class="HV-Label" x="113.33" y="206.67" text-anchor="middle">π/2</text>
+                                    <text class="HV-Label" x="200.00" y="206.67" text-anchor="middle">π</text>
+                                    <text class="HV-Label" x="286.67" y="206.67" text-anchor="middle">3π/2</text>
+                                    <text class="HV-Label" x="373.33" y="206.67" text-anchor="middle">2π</text>
+                                    <text class="HV-Label" x="18.67" y="110.67" text-anchor="end">1</text>
+                                    <text class="HV-Label" x="18.67" y="270.67" text-anchor="end">−1</text>
+                                </g>
+                            </svg>
+
+                            <div class="HV-Row">
+                                <span class="HV-Chip C1">sin x</span>
+                                <span class="HV-Chip C2">cos x</span>
+                                <span class="HV-Chip C3">e<sup>iπ</sup> + 1 = 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="Lede" data-i18n-html="lede">
+                    I'm <b>Cipher Coff</b>, a multidisciplinary problem-solver working at the intersection of engineering, software, and design.
+                    I turn complex ideas into structured, functional systems,
+                    guided by analytical thinking, purposeful design, and technical precision.
+                </p>
+
+                <div class="Actions">
+                    <button class="Button" type="button" data-goto="work" data-i18n="btn.work">View selected work</button>
+                    <button class="Button Ghost" type="button" data-goto="contact" data-i18n="btn.contact">Get in touch</button>
+                </div>
+
+                <dl class="Facts">
+                    <div class="Fact">
+                        <span data-i18n="fact.basedIn.label">Based in</span>
+                        <b data-i18n="fact.basedIn.value">Working Worldwide</b>
+                    </div>
+                    <div class="Fact">
+                        <span data-i18n="fact.focus.label">Focus</span>
+                        <b data-i18n="fact.focus.value">Systems Engineering</b>
+                    </div>
+                    <div class="Fact">
+                        <span data-i18n="fact.experience.label">Experience</span>
+                        <b data-i18n="fact.experience.value">8+ years</b>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- About View -->
+            <section class="View" id="View-About" role="tabpanel" aria-labelledby="Tab-About" tabindex="0" hidden>
+                <header class="PHead">
+                    <div>
+                        <p class="Kicker" data-i18n="about.kicker">01 — About</p>
+                        <h2 data-i18n="about.title">Think in <em style="color: #8a6a52;">Systems</em>, Build with <em style="color: #b99063;">Intention</em>.</h2>
+                    </div>
+                </header>
+
+                <div class="About-Grid">
+                    <div class="Portrait" aria-hidden="true">
+                        <div class="Portrait-Frame">
+                            <img src="Images/Me.png" alt="Me">
+                        </div>
+                    </div>
+
+                    <div class="About-Copy">
+                        <p data-i18n="about.p1">
+                            I'm drawn to understanding how things work beneath the surface.
+                            Whether it's software, engineering, or design,
+                            I approach problems by examining their underlying structure, 
+                            understanding how their components interact, and finding ways to bring them together into something functional and meaningful.
+                        </p>
+                        <p data-i18n="about.p2">
+                            I value clarity over unnecessary complexity, 
+                            thoughtful design over decoration, and sound foundations over quick fixes. 
+                            I enjoy exploring unfamiliar problems, connecting ideas across disciplines, 
+                            and turning abstract concepts into practical solutions that are built with purpose.
+                        </p>
+
+                        <ul class="Principles">
+                            <li><span>01</span> <span data-i18n="principle.1">Understand the problem before engineering the solution.</span></li>
+                            <li><span>02</span> <span data-i18n="principle.2">Build on sound foundations. Design for what comes next.</span></li>
+                            <li><span>03</span> <span data-i18n="principle.3">Simplicity in design. Precision in execution.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="Divider">
+                    <p class="Kicker" data-i18n="div.capabilities">Capabilities</p>
+                    <p class="Sub" data-i18n="div.capabilitiesSub">Four disciplines shaping how I think, build, and solve problems.</p>
+                </div>
+
+                <div class="Skill-Grid">
+                    <article class="Card Skill">
+                        <h3 data-i18n="skill.1.title"><b style="color: #8a6a52;">01</b> - Mathematics</h3>
+                        <p data-i18n="skill.1.desc">Exploring mathematical concepts, analytical reasoning, and abstract problem-solving to understand patterns, relationships, and the principles behind complex systems.</p>
+                        <ul class="Tags">
+                            <li>Algebra</li><li>Calculus</li><li>Trigonometry</li><li>Statistics</li><li>Mathematical Logic</li>
+                        </ul>
+                    </article>
+
+                    <article class="Card Skill">
+                        <h3 data-i18n="skill.2.title"><b style="color: #8a6a52;">02</b> - Engineering</h3>
+                        <p data-i18n="skill.2.desc">Studying and applying engineering principles to understand, design, and improve systems, considering their structure, functionality, constraints, and interactions.</p>
+                        <ul class="Tags">
+                            <li>System Thinking</li><li>Electronics</li><li>Mechanics</li><li>Engineering Principles</li>
+                        </ul>
+                    </article>
+
+                    <article class="Card Skill">
+                        <h3 data-i18n="skill.3.title"><b style="color: #8a6a52;">03</b> - Computational Visualization</h3>
+                        <p data-i18n="skill.3.desc">Using programming and mathematical methods to transform abstract concepts, data, and computational processes into visual representations, simulations, and interactive experiences.</p>
+                        <ul class="Tags">
+                            <li>Scientific Visualization</li><li>Three.js</li><li>OpenGL</li><li>NumPy</li><li>Matplotlib</li>
+                        </ul>
+                    </article>
+
+                    <article class="Card Skill">
+                        <h3 data-i18n="skill.3.title"><b style="color: #8a6a52;">04</b> - Programming & Coding</h3>
+                        <p data-i18n="skill.3.desc">Writing code to develop software, solve computational problems, and interact with technology across both software and hardware environments.</p>
+                        <ul class="Tags">
+                            <li>Html</li><li>CSS</li><li>Javascript</li><li>Python</li><li>Node.js</li><li>React</li><li>Git & Github</li><li>Java</li><li>C++</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Work View -->
+            <section class="View" id="View-Work" role="tabpanel" aria-labelledby="Tab-Work" tabindex="0" hidden>
+                <header class="PHead">
+                    <div>
+                        <p class="Kicker" data-i18n="work.kicker">02 — Selected work</p>
+                        <h2 data-i18n="work.title">Ideas <em style="color: #8a6a52;">Engineered</em>, into reality.</h2>
+                    </div>
+                    <p class="Sub" data-i18n="work.sub">A selection of projects reflecting how I approach products, engineer systems, and refine the details.</p>
+                </header>
+
+                <div class="Work-Grid">
+                    <article class="Card Project" style="--card-a:#b99063; --card-b:#8f6240">
+                        <div class="Project-Cover" aria-hidden="true">
+                            <span class="Project-Index">01</span>
+                            <span class="Project-Monogram">Study Deck</span>
+                        </div>
+                        <div class="Project-Body">
+                            <div class="Project-Meta"><span data-i18n="proj.1.cat">Website</span><span>2026</span></div>
+                            <h3 data-i18n="proj.1.title">Study Deck — Where you meet your <em style="color: #8a6a52;">Academic</em> tools</h3>
+                            <p data-i18n="proj.1.desc">A thoughtfully designed academic workspace that brings essential study tools into one place. Built to make studying more organized, accessible, and focused, without unnecessary distractions.</p>
+                            <ul class="Tags">
+                                <li>Html</li><li>CSS</li><li>Javascript</li><li></li>
+                            </ul>
+                            <a class="Project-Link" href="#" aria-label="Read more about Study Deck project">
+                                <span data-i18n="proj.readMore">Read the case study</span> <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Experience View -->
+            <section class="View" id="View-Experience" role="tabpanel" aria-labelledby="Tab-Experience" tabindex="0" hidden>
+                <header class="PHead">
+                    <div>
+                        <p class="Kicker" data-i18n="exp.kicker">03 — Experience</p>
+                        <h2 data-i18n="exp.title">A look at the <em style="color: #8a6a52;">Roles</em>, that have shaped my professional journey.</h2>
+                    </div>
+                </header>
+
+                <ol class="Timeline">
+                    <li class="Row">
+                        <div class="When">
+                            <b data-i18n="exp.job1.when">2023</b>
+                            <span data-i18n="exp.job1.where">Egypt</span>
+                        </div>
+                        <div class="What">
+                            <h3 data-i18n-html="exp.job1.title">Senior Software Instructor <span>· Cario University</span></h3>
+                            <p data-i18n="exp.job1.desc">Led software instruction, guiding students through programming concepts, practical applications, and software development fundamentals.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="Divider">
+                    <p class="Kicker" data-i18n="skills.kicker">Skills</p>
+                    <p class="Sub" data-i18n="skills.sub">A collection of technical skills, tools, and disciplines I'm developing and applying across my work.</p>
+                </div>
+
+                <!-- Skill Rings -->
+                <div class="Ring-Grid">
+                    <div class="Ring-Item">
+                        <div class="Ring" style="--p:94"><span>94<i>%</i></span></div>
+                        <b>Python</b>
+                    </div>
+                    <div class="Ring-Item">
+                        <div class="Ring" style="--p:44"><span>44<i>%</i></span></div>
+                        <b>C++</b>
+                    </div>
+                    <div class="Ring-Item">
+                        <div class="Ring" style="--p:60"><span>60<i>%</i></span></div>
+                        <b>Java</b>
+                    </div>
+                    <div class="Ring-Item">
+                        <div class="Ring" style="--p:80"><span>80<i>%</i></span></div>
+                        <b>SQL</b>
+                    </div>
+                </div>
+
+                <!-- Skill Bars -->
+                <ul class="Bar-List">
+                    <li class="Bar-Item" style="--p:80">
+                        <div class="Bar-Top"><b>Linux & Operating System</b><span>80%</span></div>
+                        <div class="Bar"><i class="Bar-Fill"></i></div>
+                    </li>
+
+                    <li class="Bar-Item" style="--p:94">
+                        <div class="Bar-Top"><b>Software Development</b><span>94%</span></div>
+                        <div class="Bar"><i class="Bar-Fill"></i></div>
+                    </li>
+
+                    <li class="Bar-Item" style="--p:98">
+                        <div class="Bar-Top"><b>Problem Solving</b><span>98%</span></div>
+                        <div class="Bar"><i class="Bar-Fill"></i></div>
+                    </li>
+
+                    <li class="Bar-Item" style="--p:90">
+                        <div class="Bar-Top"><b>Logical Reasoning</b><span>90%</span></div>
+                        <div class="Bar"><i class="Bar-Fill"></i></div>
+                    </li>
+
+                    <li class="Bar-Item" style="--p:92">
+                        <div class="Bar-Top"><b>System Thinking</b><span>92%</span></div>
+                        <div class="Bar"><i class="Bar-Fill"></i></div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Contact View -->
+            <section class="View View--Center" id="View-Contact" role="tabpanel" aria-labelledby="Tab-Contact" tabindex="0" hidden>
+                <div class="Contact-Inner">
+                    <p class="Kicker" data-i18n="contact.kicker">04 — Contact</p>
+                    <h2 class="Contact-Title" data-i18n-html="contact.title">Let's build something <em>worth keeping.</em></h2>
+                    <p class="Lede Center" data-i18n="contact.lede">
+                        Whether you have an opportunity to collaborate,
+                        or an idea worth exploring, I'm always open to meaningful conversations. 
+                        I connect with people who value curiosity and building things that make a difference.
+                    </p>
+
+                    <div class="Contact-Card">
+                        <div class="Contact-Row">
+                            <span class="CI" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2.5" y="5" width="19" height="14" rx="3"></rect>
+                                    <path d="m3.5 7.5 8.5 6 8.5-6"></path>
+                                </svg>
+                            </span>
+                            <div class="CMeta">
+                                <span data-i18n="contact.emailLabel">Email</span>
+                                <a href="mailto:ciphercoff@gmail.com">ciphercoff@gmail.com</a>
+                            </div>
+                            <button class="Copy-Btn IconButton" type="button" data-copy="ciphercoff@gmail.com" aria-label="Copy email address" title="Copy email" data-i18n-aria-label="contact.copyEmailAria" data-i18n-title="contact.copyEmailTitle">
+                                <svg class="Ico-Copy" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+                                    <path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path>
+                                </svg>
+                                <svg class="Ico-Check" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m5 12.5 4.5 4.5L19 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="Contact-Row">
+                            <span class="CI" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6.6 3.5h3l1.4 3.8-2 1.3a12.5 12.5 0 0 0 5.4 5.4l1.3-2 3.8 1.4v3a2.2 2.2 0 0 1-2.4 2.2A17.4 17.4 0 0 1 4.4 5.9 2.2 2.2 0 0 1 6.6 3.5z"></path>
+                                </svg>
+                            </span>
+                            <div class="CMeta">
+                                <span data-i18n="contact.phoneLabel">Phone</span>
+                                <a href="tel:+201010812402">+201010812402</a>
+                            </div>
+                            <button class="Copy-Btn IconButton" type="button" data-copy="+201010812402" aria-label="Copy phone number" title="Copy phone" data-i18n-aria-label="contact.copyPhoneAria" data-i18n-title="contact.copyPhoneTitle">
+                                <svg class="Ico-Copy" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+                                    <path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path>
+                                </svg>
+                                <svg class="Ico-Check" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m5 12.5 4.5 4.5L19 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <ul class="Socials" aria-label="Profiles" data-i18n-aria-label="contact.profilesAria">
+                        <li>
+                            <a href="https://github.com/CipherBlitzz" aria-label="GitHub" title="GitHub">
+                                <i class="ti ti-brand-github"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://codepen.io/CipherBlitzz" aria-label="CodePen" title="CodePen">
+                                <i class="ti ti-brand-codepen"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://stackoverflow.com/users/33360729/cipher-coff" aria-label="Stackoverflow" title="Stackoverflow">
+                                <i class="ti ti-brand-stackoverflow"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/cipher._.coff/" aria-label="Instagram" title="Instagram">
+                                <i class="ti ti-brand-instagram"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=61595793375054" aria-label="Facebook" title="Facebook">
+                                <i class="ti ti-brand-facebook"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Writing View -->
+            <section class="View" id="View-Writing" role="tabpanel" aria-labelledby="Tab-Writing" tabindex="0" hidden>
+                <header class="PHead">
+                    <div>
+                        <p class="Kicker" data-i18n="writing.kicker">Private</p>
+                        <h2 data-i18n="writing.title">Notes on building things</h2>
+                    </div>
+                    <p class="Sub" data-i18n-html="writing.sub">Not linked in the nav — open it with <code>#writing</code>.</p>
+                </header>
+
+                <ul class="Writing">
+                    <li>
+                        <a href="#">
+                            <span class="Date" data-i18n="writing.item1.date">Nov 2026</span>
+                            <span class="WTitle" data-i18n="writing.item1.title">Idempotency is a product decision, not a technical one</span>
+                            <span class="Arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="Date" data-i18n="writing.item2.date">Aug 2026</span>
+                            <span class="WTitle" data-i18n="writing.item2.title">The cost of a clever abstraction</span>
+                            <span class="Arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="Date" data-i18n="writing.item3.date">Mar 2026</span>
+                            <span class="WTitle" data-i18n="writing.item3.title">Designing for the network you wish you had</span>
+                            <span class="Arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- App Topbar -->
+        <header class="Topbar Glass" id="Topbar">
+            <a class="Brand" id="Brand" href="#home" aria-label="Cipher Coff, home">
+                <span class="Logo" id="Logo" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-7z"></path>
+                        <path d="M20 13.5h2a4 4 0 0 1 0 8h-2"></path>
+                        <path class="Steam S1" d="M9 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
+                        <path class="Steam S2" d="M14 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
+                    </svg>
+                </span>
+                <span class="Brand-Text">
+                    <b data-i18n="brand.name">Cipher Coff</b>
+                    <span data-i18n="brand.tagline">Engineer &amp; Developer</span>
+                </span>
+            </a>
+
+            <!-- App Navigation -->
+            <nav class="Tabs" id="Primary-Nav" role="tablist" aria-label="Sections">
+                <button class="Tab" id="Tab-Home" role="tab" aria-controls="View-Home" aria-selected="true" data-tab="home" tabindex="0" data-i18n="nav.home">Home</button>
+                <button class="Tab" id="Tab-About" role="tab" aria-controls="View-About" aria-selected="false" data-tab="about" tabindex="-1" data-i18n="nav.about">About</button>
+                <button class="Tab" id="Tab-Work" role="tab" aria-controls="View-Work" aria-selected="false" data-tab="work" tabindex="-1" data-i18n="nav.work">Work</button>
+                <button class="Tab" id="Tab-Experience" role="tab" aria-controls="View-Experience" aria-selected="false" data-tab="experience" tabindex="-1" data-i18n="nav.experience">Experience</button>
+                <button class="Tab" id="Tab-Contact" role="tab" aria-controls="View-Contact" aria-selected="false" data-tab="contact" tabindex="-1" data-i18n="nav.contact">Contact</button>
+                <button class="Tab" id="Tab-Writing" role="tab" aria-controls="View-Writing" aria-selected="false" data-tab="writing" tabindex="-1" hidden data-i18n="nav.writing">Writing</button>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="Header-Actions" id="Header-Actions">
+                <button class="Hdr-Btn" id="Theme-Toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="Ico-Sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="Ico-Moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <!--<button class="Hdr-Btn" id="Lang-Toggle" type="button" aria-label="Change language" title="Language">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span class="Lang-Code">EN</span>
+                </button>-->
+                <button class="Burger" id="Burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="Primary-Nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="Scripts/Language.js" type="application/json"></script> <!-- Language System -->
+    <script src="Scripts/script.js"></script> <!-- Main Javascript file -->
+
+</body>
+</html>
