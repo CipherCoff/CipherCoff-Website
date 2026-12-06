@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Styles/Style.css">
+    <title>StudyDeck</title>
+</head>
+<body>
+    
+    <!-- App Shell -->
+    <div class="App">
+        <!-- App Header -->
+        <header class="App-header">
+            <!-- App Sigil -->
+            <div class="Sigil">
+                <!-- Sigil Mark -->
+                <div class="Logo" id="Logo">
+                    <!-- Logo Mark -->
+                    <span class="Mark" id="LogoMark">
+
+                        <!-- Logo SVG -->
+                        <svg class="Bookmark" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+                            <!-- --Book pages-- -->
+
+                            <!-- Book page Left -->
+                            <path class="PG L" d="M16 9C13 6.6 9 6 4 6v18c5 0 9 .6 12 3z"/>
+                            <!-- Book page Right -->
+                            <path class="PG R" d="M16 9c3-2.4 7-3 12-3v18c-5 0-9 .6-12 3z"/>
+                            
+                            <!-- Book lines -->
+                            <g class="Lines">
+                                <path d="M19 12.4c2.3-.8 4.8-1.1 7.2-1.1M19 16c2.3-.8 4.8-1.1 7.2-1.1M19 19.6c2.3-.8 4.8-1.1 7.2-1.1"/>
+                                <path d="M13 12.4c-2.3-.8-4.8-1.1-7.2-1.1M13 16c-2.3-.8-4.8-1.1-7.2-1.1M13 19.6c-2.3-.8-4.8-1.1-7.2-1.1"/>
+                            </g>
+                            
+                            <!-- Book turn -->
+                            <g class="Turn">
+                                <path class="TP" d="M16 9c3-2.4 7-3 12-3v18c-5 0-9 .6-12 3z"/>
+                                
+                                <!-- Book Turn lines -->
+                                <g class="Lines">
+                                    <path d="M19 12.4c2.3-.8 4.8-1.1 7.2-1.1M19 16c2.3-.8 4.8-1.1 7.2-1.1M19 19.6c2.3-.8 4.8-1.1 7.2-1.1"/>
+                                </g>
+                            </g>
+                            
+                            <!-- Book Spine -->
+                            <path class="Spine" d="M16 9v18"/>
+                        </svg>
+                    </span>
+
+                    <!-- Logo Image -->
+                    <img id="LogoImg" alt="" hidden>
+                </div>
+
+                <h1><span class="P1" data-i18n="brand.p1"></span><span class="P2" data-i18n="brand.p2"></span></h1>
+            </div>
+
+            <!-- App Navigation -->
+            <nav class="Glass" id="Navigation">
+                <!-- --Navigation Buttons-- -->
+
+                <!-- Today Button -->
+                <button data-view="today" data-i18n="nav.today" class="On"></button>
+                <!-- Calendar Button -->
+                <button data-view="calendar" data-i18n="nav.calendar"></button>
+                <!-- Dashboard Button -->
+                <button data-view="dashboard" data-i18n="nav.dashboard"></button>
+                <!-- Profile Button -->
+                <button data-view="profile" data-i18n="nav.profile"></button>
+            </nav>
+
+            <!-- Header End -->
+            <div class="Header-End">
+                <!-- Chat Button -->
+                <button class="Button Ghost IconButton" id="Chat" type="button">
+                    <svg class="Chatic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+                        <path d="M8 10h8M8 13h5"/>
+                    </svg>
+                </button>
+
+                <!-- HamBurger Button -->
+                <button class="Burger" id="Burger" type="button" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <!-- Chat PopUp -->
+                <div class="Pop Glass" id="ChatPop">
+                    <b data-i18n="chat.title"></b>
+                    <!-- Chat PopUp Sub -->
+                    <div class="Sub" data-i18n="chat.soon"></div>
+                </div>
+
+                <!-- Tools -->
+                <div class="Tools" id="Tools">
+                    <!-- Profile Button -->
+                    <button class="Button Ghost" id="Profile"></button>
+                    <button class="Button Ghost" id="Language"></button>
+                    <button class="Button Ghost" id="Settings" data-i18n="header.settings"></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- App Main -->
+        <main class="App-main" id="Main"></main>
+
+        <!-- App Footer -->
+        <footer class="App-footer">
+            <!-- --Footer Content-- -->
+            
+            <!-- Footer Developer -->
+            <span id="Footer-Copyright"></span>
+            
+            <!-- Footer Cup -->
+            <svg class="Cup" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/>
+                <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                <path d="M7.5 3c0 1.3 1 1.5 1 2.8M11.5 3c0 1.3 1 1.5 1 2.8"/>
+            </svg>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="Button FAB" id="FAB" data-i18n="fab.new"></button>
+    <!-- Toast Notification -->
+    <div class="Toast" id="Toast"></div>
+
+    <!-- Task Dialog -->
+    <div class="Modal" id="Modal">
+        <!-- Modal Sheet -->
+        <div class="Sheet Glass">
+            <!-- Modal Title -->
+            <h2 id="Modal-Title"></h2>
+
+            <!-- Task Type Fieldset -->
+            <fieldset class="Task-Type">
+                <!-- Task Type -->
+                <legend data-i18n="task.type"></legend>
+
+                <!-- Task Type Buttons -->
+                <div class="SEG" id="F-Type">
+                    <button type="button" data-type="lecture" data-i18n="type.lecture"></button>
+                    <button type="button" data-type="chapter" data-i18n="type.chapter"></button>
+                    <button type="button" data-type="exam" data-i18n="type.exam"></button>
+                    <button type="button" data-type="other" data-i18n="type.other"></button>
+                </div>
+            </fieldset>
+
+            <!-- Task Subject -->
+            <label for="F-Subject" data-i18n="task.subject"></label>
+            <input id="F-Subject" data-i18n-ph="task.subjectPh" autocomplete="off">
+
+            <!-- Task Subject Chips -->
+            <div class="Chips" id="Subjects"></div>
+            <!-- Task Swatches -->
+            <div class="Swatches" id="Swatches"></div>
+            <!-- Series Box -->
+            <div id="SeriesBox">
+                <!-- Task Chapter Label -->
+                <label id="Series-Label"></label>
+                <!-- Task Chapter Chips Series -->
+                <div class="Chips" id="Series"></div>
+            </div>
+
+            <!-- Chapter Box -->
+            <div id="ChapterBox">
+                <!-- Task Chapter -->
+                <label data-i18n="task.chapter"></label>
+                <div class="Chips" id="Chapters"></div>
+            </div>
+
+            <!-- Task Teacher -->
+            <label for="F-Teacher" data-i18n="task.teacher"></label>
+            <input id="F-Teacher" data-i18n-ph="task.teacherPh" autocomplete="off">
+
+            <!-- Task Title -->
+            <label for="F-Title" data-i18n="task.title"></label>
+            <input id="F-Title" data-i18n-ph="task.titlePh" autocomplete="off">
+
+            <!-- Task Date -->
+            <label for="F-Date" data-i18n="task.date"></label>
+            <button id="F-Date" type="button" class="Pick"></button>
+
+            <!-- Date Picker -->
+            <div class="DP" id="DP"></div>
+
+            <!-- Task Notes -->
+            <label for="F-Notes" data-i18n="task.notes"></label>
+            <textarea id="F-Notes" data-i18n-ph="task.notesPh"></textarea>
+
+            <!-- Task Buttons -->
+            <div class="Row">
+                <button class="Button Danger" id="F-Delete"></button>
+                <button class="Button Ghost" id="F-Cancel" data-i18n="task.cancel"></button>
+                <button class="Button" id="F-Save" data-i18n="task.save"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Dialog -->
+    <div class="Modal" id="SettingsModal">
+        <!-- Settings Sheet -->
+        <div class="Sheet Glass Wide">
+            <!-- Settings Header -->
+            <div class="SetHead">
+                <!-- Settings Title -->
+                <h2 data-i18n="settings.title"></h2>
+                <button class="Button Ghost SM" id="Settings-Close" data-i18n="profile.close"></button>
+            </div>
+
+            <!-- --Settings Content-- -->
+
+            <!-- Settings Appearance Title -->
+            <h3 data-i18n="settings.appearance"></h3>
+
+            <!-- Settings Language -->
+            <label data-i18n="settings.language"></label>
+            <div class="SEG" id="Settings-Language"></div>
+
+            <!-- Settings Theme -->
+            <label data-i18n="settings.theme"></label>
+            <div class="SEG" id="Settings-Theme">
+                <button type="button" data-theme="light" data-i18n="settings.light"></button>
+                <button type="button" data-theme="dark" data-i18n="settings.dark"></button>
+            </div>
+
+            <!-- --Settings Color Palettes-- -->
+             
+            <!-- Settings Color Palettes Title -->
+            <h3 data-i18n="settings.colors"></h3>
+            <label data-i18n="settings.palettes"></label>
+            <div class="Palettes" id="Settings-Palettes"></div>
+            <label data-i18n="settings.custom"></label>
+
+            <!-- Settings Custom Colors -->
+            <div class="Roles" id="Settings-Roles"></div>
+            <!-- Settings Color Preview -->
+            <div class="Preview" id="Settings-Preview">
+                <!-- Settings Color Preview Title -->
+                <div class="Preview-Title" data-i18n="settings.preview"></div>
+                <!-- Settings Color Preview Row -->
+                <div class="Preview-Row">
+                    <span class="Button SM" data-i18n="task.save"></span>
+                    <span class="Button Ghost SM" data-i18n="task.cancel"></span>
+                    <span class="Chip" style="background:var(--Accent2);color:var(--On-Accent)" data-i18n="type.lecture"></span>
+                </div>
+
+                <!-- Settings Color Preview Heat -->
+                <div class="Preview-Heat">
+                    <i></i>
+                    <i class="L1"></i>
+                    <i class="L2"></i>
+                    <i class="L3"></i>
+                    <i class="L4"></i>
+                </div>
+
+                <!-- Settings Color Preview Bar -->
+                <div class="Bar">
+                    <i style="width: 68%;"></i>
+                </div>
+            </div>
+
+            <!-- Settings Color Picker -->
+            <div class="Picker" id="Settings-Picker">
+                <!-- Settings Color Picker SV -->
+                <div class="SV" id="CP-SV">
+                    <!-- Settings Color Picker SV Thumb -->
+                    <i class="Thumb" id="CP-SVT"></i>
+                </div>
+
+                <!-- Settings Color Picker Hue -->
+                <div class="Hue" id="CP-Hue">
+                    <!-- Settings Color Picker Hue Thumb -->
+                    <i class="Thumb" id="CP-HUT"></i>
+                </div>
+
+                <!-- Settings Color Picker Alpha -->
+                <div class="Hexrow">
+                    <!-- Settings Color Picker Alpha -->
+                    <span class="Hexdot" id="CP-Dot"></span><input class="Hex" id="CP-Hex" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="off">
+                </div>
+
+                <!-- Settings Color Picker Shades -->
+                <div>
+                    <label data-i18n="settings.shades"></label>
+                    <!-- Settings Color Picker Shades -->
+                    <div class="Shades" id="CP-Shades"></div>
+                </div>
+            </div>
+
+            <!-- Settings Reset Button -->
+            <div class="Row" style="justify-content:flex-start;margin-top:10px">
+                <!-- Settings Reset Button -->
+                <button class="Button Ghost SM" id="Settings-Reset" data-i18n="settings.reset"></button>
+            </div>
+
+            <!-- Settings Planner Title -->
+            <h3 data-i18n="settings.planner"></h3>
+
+            <label data-i18n="settings.weekStart"></label>
+            <!-- Settings Week Start Buttons -->
+            <div class="SEG" id="Settings-Week">
+                <button type="button" data-week="6" data-i18n="settings.sat"></button>
+                <button type="button" data-week="0" data-i18n="settings.sun"></button>
+                <button type="button" data-week="1" data-i18n="settings.mon"></button>
+            </div>
+
+            <!-- Settings Daily Goals -->
+            <label data-i18n="settings.dailyGoal"></label>
+            <input type="number" min="0" max="50" inputmode="numeric" data-i18n-ph="settings.dailyGoalPh" data-k="dailyGoal">
+
+            <!-- Settings Academic Information -->
+            <h3 id="Settings-Academic"><span data-i18n="settings.academic"></span> · <span id="Settings-Who"></span></h3>
+            <label data-i18n="settings.school"></label>
+            <input id="Settings-School" data-k="school" data-i18n-ph="settings.schoolPh" autocomplete="off">
+
+            <!-- Settings Major -->
+            <div id="MajorBox">
+                <label data-i18n="settings.major"></label>
+                <input id="Settings-Major" data-k="major" data-i18n-ph="settings.majorPh" autocomplete="off">
+            </div>
+
+            <!-- Settings Academic Level -->
+            <label data-i18n="settings.level"></label>
+        
+            <!-- Settings Academic Level Buttons -->
+            <div class="SEG" id="Settings-Level">
+                <button type="button" data-level="high" data-i18n="level.high"></button>
+                <button type="button" data-level="bachelor" data-i18n="level.bachelor"></button>
+                <button type="button" data-level="master" data-i18n="level.master"></button>
+                <button type="button" data-level="phd" data-i18n="level.phd"></button>
+            </div>
+
+            <!-- Settings Academic Year & Term -->
+            <div class="Two">
+                <!-- Settings Academic Year -->
+                <div class="Year">
+                    <label data-i18n="settings.year"></label>
+                    <!-- Settings Academic Year Input -->
+                    <input data-k="year" data-i18n-ph="settings.yearPh" autocomplete="off">
+                </div>
+                <!-- Settings Academic Term -->
+                <div class="Term">
+                    <label data-i18n="settings.term"></label>
+                    <!-- Settings Academic Term Input -->
+                    <input data-k="term" data-i18n-ph="settings.termPh" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Settings Academic Grad & GPA -->
+            <div class="Two">
+                <!-- Settings Academic Grad -->
+                <div class="Grad">
+                    <label data-i18n="settings.grad"></label>
+                    <!-- Settings Academic Grad Input -->
+                    <input data-k="grad" data-i18n-ph="settings.gradPh" autocomplete="off">
+                </div>
+                <!-- Settings Academic GPA -->
+                <div class="GPA">
+                    <label data-i18n="settings.gpa"></label>
+                    <!-- Settings Academic GPA Input -->
+                    <input data-k="gpa" data-i18n-ph="settings.gpaPh" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Settings Academic Goals -->
+            <label data-i18n="settings.goals"></label>
+            <!-- Settings Academic Goals Input -->
+            <textarea data-k="goal" data-i18n-ph="settings.goalsPh" autocomplete="off" style="min-height: 90px;"></textarea>
+        
+            <!-- Settings Academic Saving System -->
+            <h3 data-i18n="settings.data"></h3>
+            <!-- Settings Academic Saving System Buttons -->
+            <div class="Row" style="justify-content:flex-start;margin-top:10px">
+                <button class="Button Ghost" id="Export" data-i18n="settings.export"></button>
+                <button class="Button Ghost" id="Import" data-i18n="settings.import"></button>
+                <button class="Button Ghost" id="Report" data-i18n="report.btn"></button>
+                <!-- Settings File Input -->
+                <input type="file" id="File" accept=".json" hidden> 
+            </div>
+            <p class="Sub" style="white-space:normal;margin:10px 0 0" data-i18n="settings.dataNote"></p>
+        </div>
+    </div>
+
+    <!-- Report Dialog -->
+    <div class="Modal" id="ReportModal">
+        <!-- Report Sheet -->
+        <div class="Sheet Glass Wide">
+            <!-- Report Header -->
+            <div class="SetHead">
+                <!-- Report Title -->
+                <h2 data-i18n="report.title"></h2>
+                <!-- Report Close Button -->
+                <button class="Button Ghost SM" id="Report-Close" data-i18n="profile.close"></button>
+            </div>
+
+            <!-- Report Textarea -->
+            <textarea id="Report-Text" readonly spellcheck="false"></textarea>
+            <div class="Row">
+                <!-- Report Copy Button -->
+                <button class="Button" id="Report-Copy" data-i18n="report.copy"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Dialog -->
+    <div class="Modal" id="ProfileModal">
+        <!-- Profile Sheet -->
+        <div class="Sheet Glass">
+            <!-- Profile Title -->
+            <h2 data-i18n="profile.title"></h2>
+            <div class="ProfileList" id="ProfileList"></div>
+
+            <!-- Profile Name -->
+            <label data-i18n="profile.name"></label>
+            <!-- Profile Name Input -->
+            <input id="Profile-Name" data-k="name" data-i18n-ph="profile.namePh" autocomplete="off" maxlength="24">
+
+            <!-- Profile Photo -->
+            <label data-i18n="profile.photo"></label>
+            <div class="ProfilePhoto">
+                <!-- Profile Photo Image -->
+                <span class="AV Big" id="Profile-Preview"></span>
+
+                <!-- Profile Photo Buttons -->
+                <button class="Button Ghost SM" type="button" id="Photo-Pick" data-i18n="profile.choose"></button>
+                <button class="Button Ghost SM" type="button" id="Photo-Clear" data-i18n="profile.removePhoto"></button>
+                <input type="file" id="Photo-File" accept="image/*" hidden>
+            </div>
+            
+            <!-- Profile Banner -->
+            <label data-i18n="profile.banner"></label>
+            <div class="BannerPreview" id="Photo-BannerPreview"></div>
+            <div class="Sub" style="white-space:normal;margin: -4px 0 10px;" data-i18n="profile.dragHint"></div>
+            
+            <!-- Profile Banner Buttons -->
+            <div class="Photo">
+                <button class="Button Ghost SM" type="button" id="Banner-Pick" data-i18n="profile.chooseBanner"></button>
+                <button class="Button Ghost SM" type="button" id="Banner-Clear" data-i18n="profile.removeBanner"></button>
+                <input type="file" id="Banner-File" accept="image/*" hidden>
+            </div>
+
+            <div class="Row">
+                <button class="Button Ghost" id="Profile-Close" data-i18n="profile.close"></button>
+                <button class="Button" id="Profile-Add"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="Scripts/Script.js"></script>
+
+    <!-- Disable Right Click and Developer Tools -->
+    <script>
+        document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        document.addEventListener("keydown", (e) => {
+            const key = e.key.toLowerCase();
+            const isDevTools =
+                key === "f12" ||
+                (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+                (e.metaKey && e.altKey && ["i", "j", "c"].includes(key));
+            const isViewSourceOrSave = (e.ctrlKey || e.metaKey) && ["u", "s"].includes(key);
+
+            if (isDevTools || isViewSourceOrSave) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>
