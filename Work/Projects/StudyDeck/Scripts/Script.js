@@ -646,6 +646,23 @@ function renderChapters() {
         : `<span class="Sub" style="white-space:normal">${tr("task.noChapters")}</span>`;
 }
 
+function getTeachersForSubject(subject) {
+    if (!subject) return [];
+    return [...new Set(S.tasks
+        .filter(x => x.teacher && (x.subject || "").toLowerCase() === subject.toLowerCase())
+        .map(x => x.teacher.trim())
+        .filter(Boolean)
+    )];
+}
+
+function renderTeacherChips() {
+    const subj = $("#F-Subject").value.trim();
+    const teachers = getTeachersForSubject(subj);
+    $("#Teachers").innerHTML = teachers.length
+        ? teachers.map(t => `<button type="button" class="SC" data-teacher="${esc(t)}">${esc(t)}</button>`).join("")
+        : "";
+}
+
 function syncSubject(resetSwatch) {
     const name = $("#F-Subject").value.trim();
     if (name && S.colors[name] != null) form.swatch = S.colors[name];
@@ -661,6 +678,7 @@ function syncSubject(resetSwatch) {
     renderSwatches();
     renderSeries();
     renderChapters();
+    renderTeacherChips();
 }
 
 function openTask(id, date, preset) {
@@ -1144,12 +1162,13 @@ function bindEvents() {
 
     $("#F-Type").onclick = e => {
         const b = e.target.closest("button");
-        if (b) { setType(b.dataset.type); renderSeries(); renderChapters(); }
+        if (b) { setType(b.dataset.type); renderSeries(); renderChapters(); renderTeacherChips(); }
     };
     $("#F-Subject").oninput = () => syncSubject(false);
     $("#Subjects").onclick = e => { const b = e.target.closest("[data-s]"); if (b) { $("#F-Subject").value = b.dataset.s; syncSubject(true); } };
     $("#Swatches").onclick = e => { const b = e.target.closest("[data-sw]"); if (b) { form.swatch = +b.dataset.sw; renderSwatches(); } };
     $("#Series").onclick = e => { const b = e.target.closest("[data-title]"); if (b) { $("#F-Title").value = b.dataset.title; $("#F-Title").focus(); } };
+    $("#Teachers").onclick = e => { const b = e.target.closest("[data-teacher]"); if (b) { $("#F-Teacher").value = b.dataset.teacher; $("#F-Teacher").focus(); } };
     $("#F-Date").onclick = () => { const box = $("#DP"); if (!box.classList.contains("On")) renderDP(); box.classList.toggle("On"); };
     $("#DP").onclick = e => {
         const m = e.target.closest("[data-dm]"); if (m) { dp.month = new Date(dp.month.getFullYear(), dp.month.getMonth() + +m.dataset.dm, 1); return renderDP(); }
