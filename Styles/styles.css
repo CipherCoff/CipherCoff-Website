@@ -719,12 +719,12 @@ h2 {
 .HV-Deco--Top { top: -2%; right: -2%; }
 .HV-Deco--Bottom { bottom: -2%; left: -2%; }
 
-.Book { stroke: var(--Primary-Background); stroke-width: 1.5; }
-.Book.A { fill: color-mix(in srgb, var(--Primary-Accent) 75%, var(--Primary-Background)); }
-.Book.B { fill: color-mix(in srgb, #7A2E25 70%, var(--Plate)); }
-.Book.C { fill: color-mix(in srgb, #4A5638 75%, var(--Plate)); }
-.Book-Pages { fill: var(--Secondary-Accent); opacity: .75; }
-.Book-Band { fill: none; stroke: var(--Secondary-Accent); stroke-width: 1.4; opacity: .6; }
+.Book { stroke: #8A6B3F; stroke-width: 1.3; }
+.Book.A { fill: #4A2F1D; }
+.Book.B { fill: #5B1F1C; }
+.Book.C { fill: #27372A; }
+.Book-Pages { fill: #BFA87E; opacity: .8; }
+.Book-Band { fill: none; stroke: #B08D57; stroke-width: 1.5; opacity: .85; }
 
 .Crow { fill: var(--Mute); }
 .Branch { fill: none; stroke: var(--Text); stroke-width: 3; stroke-linecap: round; }
@@ -1955,3 +1955,134 @@ h1, h2, h3 { font-family: var(--Font-Title); }
 
 @keyframes loading { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+/* Draggable props: absolute, so they never change the section layout */
+.Prop {
+    position: absolute;
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    cursor: grab;
+    touch-action: none;
+    direction: ltr;
+}
+.Prop.Is-Dragging { cursor: grabbing; z-index: 3; }
+.Prop svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .5)); }
+.Prop .Prop-Gothic,
+:root[data-theme="gothic"] .Prop .Prop-Academia { display: none; }
+:root[data-theme="gothic"] .Prop .Prop-Gothic { display: block; }
+.View.Active .Prop svg { animation: prop-drop .9s .15s both; }
+.View.Active .Prop--Quill svg { animation-delay: .35s; }
+
+.Prop--About,
+.Prop--Experience { top: 14px; inset-inline-end: 6%; }
+.Prop--Letter { top: 22%; inset-inline-start: 7%; }
+.Prop--Quill { top: 58%; inset-inline-end: 7%; }
+
+.P-Paper { fill: #BFA87E; }
+.P-Gold { fill: none; stroke: #B08D57; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.P-Flame { fill: #E0A455; }
+:root[data-theme="gothic"] .P-Paper { fill: var(--Mute); }
+:root[data-theme="gothic"] .P-Gold { stroke: var(--Secondary-Accent); }
+:root[data-theme="gothic"] .P-Flame { fill: var(--Ink); }
+
+/* Fall, then two small bounces */
+@keyframes prop-drop {
+    0% { opacity: 0; transform: translateY(-120px) rotate(-12deg); animation-timing-function: ease-in; }
+    55% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
+    72% { transform: translateY(-14px) rotate(4deg); animation-timing-function: ease-in; }
+    86% { transform: translateY(0); }
+    93% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+/* No free space on small screens */
+@media (max-width: 900px), (max-height: 560px) { .Prop { display: none; } }
+
+/* Sun crosses the sky behind the cathedral */
+.HV-Cathedral .Moon { transform-origin: 200px 340px; animation: sun-arc 14s linear infinite; }
+@keyframes sun-arc {
+    0% { transform: rotate(-38deg); opacity: 0; }
+    12%, 88% { opacity: .16; }
+    100% { transform: rotate(38deg); opacity: 0; }
+}
+
+/* Crow idle: a breath, a head tilt, now and then a small hop */
+.Idle { transform-box: fill-box; transform-origin: 50% 100%; animation: crow-idle 6s ease-in-out infinite; }
+.HV-Deco g:nth-of-type(2n) .Idle,
+.Prop--Quill .Idle { animation-delay: -2.5s; }
+.Hover { animation: crow-hover 3.2s ease-in-out infinite; }
+@keyframes crow-idle {
+    0%, 40%, 100% { transform: none; }
+    20% { transform: scale(1.02, .97); }
+    48%, 60% { transform: rotate(-7deg); }
+    68% { transform: none; }
+    74% { transform: translateY(-9%); }
+    80% { transform: none; }
+}
+@keyframes crow-hover { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+    .Idle, .Hover, .HV-Cathedral .Moon { animation: none !important; }
+}
+
+/* Project preview */
+.Preview {
+    margin: auto;
+    width: min(1000px, 92vw);
+    height: min(720px, 88vh);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--Mute);
+}
+.Preview[open] { display: flex; flex-direction: column; gap: 12px; }
+.Preview::backdrop {
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.Preview-Box {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--Text);
+    background: var(--Secondary-Background);
+}
+.Preview-Bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; }
+.Preview-Frame { flex: 1; min-height: 0; }
+.Preview-Frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.Preview-Btn {
+    align-self: center;
+    padding: 10px 22px;
+    border: 1px solid var(--Text);
+    border-radius: 8px;
+    background: var(--Secondary-Background);
+    color: var(--Mute);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.Preview-Bar .Preview-Btn { padding: 4px 12px; }
+
+/* Preview motion: the box rises first, the button follows */
+.Preview[open] .Preview-Box { animation: preview-in .45s cubic-bezier(.2, .9, .3, 1.15) both; }
+.Preview[open] > a.Preview-Btn { animation: preview-btn-in .4s .28s ease-out both; }
+.Preview[open]::backdrop { animation: preview-fade .35s ease both; }
+.Preview.Is-Closing .Preview-Box,
+.Preview.Is-Closing > a.Preview-Btn { animation: preview-out .22s ease-in forwards; }
+.Preview.Is-Closing::backdrop { animation: preview-fade .22s ease reverse forwards; }
+
+.Preview-Btn { transition: translate .2s, box-shadow .2s, border-color .2s; }
+.Preview-Btn:hover,
+.Preview-Btn:focus-visible { translate: 0 -3px; border-color: var(--Mute); box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
+.Preview-Btn:active { translate: 0 0; box-shadow: none; }
+
+@keyframes preview-in { from { opacity: 0; transform: translateY(28px) scale(.94); } }
+@keyframes preview-btn-in { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes preview-out { to { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes preview-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .Preview *, .Preview::backdrop { animation: none !important; transition: none !important; }
+}
