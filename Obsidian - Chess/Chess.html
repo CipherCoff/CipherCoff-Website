@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cipher Chess</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=JetBrains+Mono&family=Cormorant+Garamond:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Styles/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="Header">
+        <h1 class="Brand">
+            <span data-i18n="app.title">Cipher Chess</span>
+            <span class="Brand-Tag" dir="ltr">alpha</span>
+        </h1>
+        <div class="Actions">
+            <button class="Pill" type="button" id="Theme-Toggle" data-i18n="app.theme">Theme</button>
+            <button class="Pill" type="button" id="Lang-Toggle" data-i18n="app.lang">العربية</button>
+        </div>
+    </header>
+
+    <main class="Game">
+        <!-- Board -->
+        <section class="Board-Area">
+            <p class="Status" id="Status" role="status"></p>
+            <div class="Board" id="Board" dir="ltr"></div>
+        </section>
+
+        <!-- Controls and Moves -->
+        <aside class="Panel">
+            <p class="Kicker" data-i18n="panel.kicker">01 — MATCH</p>
+            <div class="Field">
+                <span id="Mode-Label" data-i18n="mode.label">Opponent</span>
+                <div class="Dropdown" id="Mode">
+                    <button class="Pill Dropdown-Toggle" type="button" id="Mode-Toggle" aria-haspopup="listbox"
+                            aria-expanded="false" aria-describedby="Mode-Label">
+                        <span id="Mode-Value" data-i18n="mode.human">Two players</span>
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12l8 8 8-8"/></svg>
+                    </button>
+                    <div class="Dropdown-List" role="listbox" aria-labelledby="Mode-Label">
+                        <button type="button" role="option" aria-selected="true" data-value="human" data-i18n="mode.human">Two players</button>
+                        <button type="button" role="option" aria-selected="false" data-value="engine" data-i18n="mode.engine">Computer (black)</button>
+                    </div>
+                </div>
+            </div>
+            <div class="Actions">
+                <button class="Pill" type="button" id="New-Game" data-i18n="game.new">New game</button>
+                <button class="Pill" type="button" id="Undo" data-i18n="game.undo">Undo</button>
+                <button class="Pill" type="button" id="Flip" data-i18n="game.flip">Flip board</button>
+            </div>
+            <p class="Kicker" data-i18n="moves.kicker">02 — RECORD</p>
+            <ol class="Moves" id="Moves" dir="ltr"></ol>
+            <button class="Pill" type="button" id="Copy-PGN" data-i18n="pgn.copy">Copy PGN</button>
+        </aside>
+    </main>
+
+    <!-- Promotion Choice -->
+    <dialog class="Promotion" id="Promotion"></dialog>
+
+    <script src="Scripts/engine.js"></script>
+    <script src="Scripts/pieces.js"></script>
+    <script src="Scripts/script.js"></script>
+</body>
+</html>
