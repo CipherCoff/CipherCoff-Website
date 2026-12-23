@@ -3,9 +3,10 @@ const TIME_LIMIT_MS = 8000;
 
 const STRINGS = {
     en: {
-        "app.title": "Cipher Compiler",
+        "app.title": "Crow Compiler",
         "app.subtitle": "Write. Run. Read the result.",
         "app.theme": "Theme",
+        "footer.developer": "Developed by",
         "editor.title": "01 — Developer",
         "editor.run": "Run",
         "editor.stop": "Stop",
@@ -16,12 +17,14 @@ const STRINGS = {
         "output.clear": "Clear",
         "run.done": "Finished.",
         "run.stopped": "Stopped.",
-        "run.noPython": "Python engine did not load. Check the connection and reload."
+        "run.noPython": "Python engine did not load. Check the connection and reload.",
+        "developer": "Cipher Coff",
     },
     ar: {
-        "app.title": "مُصرِّف Cipher",
+        "app.title": "مترجم الغراب",
         "app.subtitle": "اكتب. شغِّل. اقرأ النتيجة.",
         "app.theme": "المظهر",
+        "footer.developer": "تطوير",
         "editor.title": "01 — المحرِّر",
         "editor.run": "تشغيل",
         "editor.stop": "إيقاف",
@@ -32,7 +35,8 @@ const STRINGS = {
         "output.clear": "مسح",
         "run.done": "انتهى التنفيذ.",
         "run.stopped": "أُوقف التنفيذ.",
-        "run.noPython": "تعذَّر تحميل محرك Python. تحقق من الاتصال ثم أعد التحميل."
+        "run.noPython": "تعذَّر تحميل محرك Python. تحقق من الاتصال ثم أعد التحميل.",
+        "developer": "سايفر كوف",
     }
 };
 
@@ -198,7 +202,13 @@ $("Stop-Button").onclick = () => cancelInput?.();
 $("Clear-Button").onclick = () => { cancelInput?.(); Terminal.textContent = ""; Frame.srcdoc = ""; };
 $("Terminal-Tab").onclick = () => showOutput("terminal");
 $("Preview-Tab").onclick = () => showOutput("preview");
-$("Lang-Button").onclick = () => { uiLang = uiLang === "en" ? "ar" : "en"; set("lang", uiLang); applyLanguage(); };
+$("Lang-Button").onclick = () => { uiLang = uiLang === "en" ? "ar" : "en"; set("lang", uiLang);
+    applyLanguage();
+    const Cup = $("Coffee-Cup");
+    Cup.classList.remove("Is-Flipping");
+    void Cup.getBoundingClientRect();
+    Cup.classList.add("Is-Flipping");
+};
 $("Theme-Button").onclick = () => {
     const theme = document.documentElement.dataset.theme === "cold" ? "warm" : "cold";
     document.documentElement.dataset.theme = theme;

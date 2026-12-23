@@ -40,20 +40,20 @@
 
 /* Dark Theme */
 :root[data-theme="dark"] {
-    --Primary-Background: #101010;
-    --Secondary-Background: #181818;
-    --Primary-Accent: #B0B0B0;
-    --Secondary-Accent: #D8D8D8;
-    --On-Accent: #E2E2E5;
-    --Text: #505050;
-    --Mute: #A5A5AB;
-    --Plate: #1C1C1F;
-    --Ink: #9DB3E3;
-    --Primary-Glass: rgba(36, 36, 40, .55);
-    --Secondary-Glass: rgba(38, 38, 42, .92);
-    --Line: rgba(200, 200, 208, .14);
-    --Shadow: 0 8px 32px rgba(0, 0, 0, .6);
-    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
+    --Primary-Background: #211815;
+    --Secondary-Background: #30231C;
+    --Primary-Accent: #A58A6C;
+    --Secondary-Accent: #D8C0A0;
+    --On-Accent: #211815;
+    --Text: #F0E2CE;
+    --Mute: #B8A58F;
+    --Plate: #38291F;
+    --Ink: #C8A888;
+    --Primary-Glass: rgba(65, 45, 32, .55);
+    --Secondary-Glass: rgba(48, 35, 28, .92);
+    --Line: rgba(200, 168, 136, .16);
+    --Shadow: 0 8px 32px rgba(15, 9, 5, .55);
+    --Shadow-LG: 0 16px 44px rgba(15, 9, 5, .7);
     --Radius: 6px;
     --Radius-SM: 4px;
     --Radius-LG: 8px;

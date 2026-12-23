@@ -238,6 +238,7 @@ em {
     font-weight: 700;
     letter-spacing: -.02em;
     white-space: nowrap;
+    color: var(--Primary-Accent);
 }
 
 .Brand-Text span {
@@ -553,17 +554,23 @@ h2 {
 
 /* Hero Visual */
 .Hero-Visual {
+    position: relative;
+    isolation: isolate;
     width: min(100%, 340px);
-    container-type: inline-size;
+    padding: 11%; /* Room for the books / crows around the card */
     margin-bottom: 1rem;
 }
 
 .HV-Card {
     position: relative;
+    z-index: 1;
+    container-type: inline-size;
     overflow: hidden;
     aspect-ratio: 1 / 1;
     border-radius: var(--Radius-LG);
 }
+
+.HV-Card.Glass { background: color-mix(in srgb, var(--Plate) 90%, transparent); }
 
 .HV-Grid {
     position: absolute;
@@ -694,6 +701,55 @@ h2 {
     background: repeating-linear-gradient(90deg, var(--Text) 0 .24em, transparent .24em .46em);
     opacity: .55;
 }
+
+/* Hero Decorations: books (Academia) or crows (Gothic) behind the card corners */
+.HV-Defs { position: absolute; }
+
+.HV-Deco {
+    position: absolute;
+    z-index: 0;
+    width: 50%;
+    height: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    pointer-events: none;
+    direction: ltr;
+}
+/* 11% padding of the visual = 22% of this box, so the art lines up with the card corner */
+.HV-Deco--Top { top: -2%; right: -2%; }
+.HV-Deco--Bottom { bottom: -2%; left: -2%; }
+
+.Book { stroke: var(--Primary-Background); stroke-width: 1.5; }
+.Book.A { fill: color-mix(in srgb, var(--Primary-Accent) 75%, var(--Primary-Background)); }
+.Book.B { fill: color-mix(in srgb, #7A2E25 70%, var(--Plate)); }
+.Book.C { fill: color-mix(in srgb, #4A5638 75%, var(--Plate)); }
+.Book-Pages { fill: var(--Secondary-Accent); opacity: .75; }
+.Book-Band { fill: none; stroke: var(--Secondary-Accent); stroke-width: 1.4; opacity: .6; }
+
+.Crow { fill: var(--Mute); }
+.Branch { fill: none; stroke: var(--Text); stroke-width: 3; stroke-linecap: round; }
+
+/* Cathedral */
+.HV-Cathedral {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    direction: ltr;
+}
+.HV-Cathedral .Moon { fill: var(--Secondary-Accent); opacity: .16; }
+.HV-Cathedral .Stone { fill: var(--Secondary-Background); stroke: var(--Mute); stroke-width: 1.6; stroke-linejoin: round; }
+.HV-Cathedral .Line,
+.HV-Cathedral .Tracery { fill: none; stroke: var(--Mute); stroke-width: 1.6; stroke-linecap: round; }
+.HV-Cathedral .Win { fill: color-mix(in srgb, var(--Ink) 30%, var(--Primary-Background)); stroke: var(--Mute); stroke-width: 1.2; }
+.HV-Cathedral .Door { fill: var(--Primary-Background); stroke: var(--Mute); stroke-width: 1.6; }
+
+/* The visual follows the theme */
+.HV-Crows,
+.HV-Cathedral,
+:root[data-theme="gothic"] :is(.HV-Books, .HV-Grid, .HV-Plot, .HV-Row) { display: none; }
+:root[data-theme="gothic"] .HV-Crows { display: inline; }
+:root[data-theme="gothic"] .HV-Cathedral { display: block; }
 
 .Lede {
     margin-top: 8px;
@@ -1543,6 +1599,7 @@ html.Lang-Out .Stage { filter: blur(4px); }
 [lang="ar"] :is(.Hero-Title, .Contact-Title, h2, .Project-Body h3) em {
     font-size: 1em;
     line-height: inherit;
+    font-family: var(--Font-Title);
 }
 [lang="ar"] .Kicker { margin-bottom: 14px; }
 [lang="ar"] .Contact-Title { line-height: 1.55; }
@@ -1563,10 +1620,9 @@ html.Lang-Out .Stage { filter: blur(4px); }
 /* Responsive */
 @media (min-width: 761px) {
     .Hero-Visual {
-        width: clamp(260px, min(40vw, 58vh), 460px);
-        container-type: inline-size;
+        width: clamp(300px, min(44vw, 64vh), 540px);
     }
-    .HV-Card { border-radius: 9cqw; }
+    .HV-Card { border-radius: 9%; }
     .HV-Row { bottom: 6%; }
     .HV-Grid { background-size: calc(100cqw / 15) calc(100cqw / 15); }
     .HV-Chip {

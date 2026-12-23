@@ -248,6 +248,43 @@ iframe {
     font-size: .8rem;
 }
 
+/* Footer */
+.Site-Footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem 1rem 1rem;
+    color: var(--Secondary-Text);
+    font-size: .9rem;
+}
+
+.Developer-Link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    color: var(--Primary-Text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s, transform .2s var(--Ease);
+}
+
+.Coffee-Cup {
+    width: 22px;
+    height: 22px;
+    color: var(--Primary-Accent);
+}
+
+.Coffee-Steam {
+    animation: Steam 2.6s ease-in-out infinite;
+}
+
+.Coffee-Cup.Is-Flipping {
+    animation: Cup-Flip .9s cubic-bezier(.3, .7, .3, 1);
+}
+
 /* Animations */
 header,
 .Tabs,
@@ -290,6 +327,24 @@ iframe,
 @keyframes Run-Pulse {
     to {
         opacity: .8;
+    }
+}
+
+@keyframes Steam {
+    0%, 100% {
+        opacity: .2;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes Cup-Flip {
+    from {
+        transform: rotateY(0);
+    }
+    to {
+        transform: rotateY(360deg);
     }
 }
 

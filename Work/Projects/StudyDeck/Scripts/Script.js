@@ -14,6 +14,7 @@ const SWATCHES = [
 const NEUTRAL = { bg: "rgba(133,123,110,.3)", fg: "var(--Text)" };
 
 const DEFAULT_PALETTE = { accent: "#8f6240", accent2: "#b99063", bg1: "#ebe3d4", bg2: "#d9c5a3" };
+const DEFAULT_DARK_PALETTE = { accent: "#A58A6C", accent2: "#D8C0A0", bg1: "#211815", bg2: "#30231C" };
 const PRESETS = {
     dunes: DEFAULT_PALETTE,
     misty: { accent: "#6d6a63", accent2: "#a8a49a", bg1: "#e9e7e2", bg2: "#cdc9c0" },
@@ -165,14 +166,10 @@ function applyTheme(mode, animated) {
 }
 
 function applyPalette() {
-    const p = DB.settings.palette, st = document.documentElement.style;
+    const key = document.documentElement.dataset.theme === "dark" ? "darkPalette" : "palette";
+    const p = DB.settings[key], st = document.documentElement.style;
     const names = ["--Primary-Background", "--Secondary-Background", "--Primary-Accent", "--Secondary-Accent", "--On-Accent"];
     if (!p) { names.forEach(n => st.removeProperty(n)); updateFavicon(); return; }
-    if (document.documentElement.dataset.theme === "dark") {
-        names.forEach(n => st.removeProperty(n));
-        updateFavicon();
-        return;
-    }
     st.setProperty("--Primary-Accent", p.accent);
     st.setProperty("--On-Accent", onColor(p.accent));
     st.setProperty("--Secondary-Accent", p.accent2);
@@ -181,8 +178,21 @@ function applyPalette() {
     updateFavicon();
 }
 
+function currentPalette() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    return DB.settings[dark ? "darkPalette" : "palette"] || (dark ? DEFAULT_DARK_PALETTE : DEFAULT_PALETTE);
+}
+
+function presetPalette(id) {
+    if (id === "dunes") return document.documentElement.dataset.theme === "dark" ? DEFAULT_DARK_PALETTE : null;
+    const palette = PRESETS[id];
+    return document.documentElement.dataset.theme === "dark"
+        ? { ...DEFAULT_DARK_PALETTE, accent: palette.accent, accent2: palette.accent2 }
+        : palette;
+}
+
 function updateFavicon() {
-    const color = (DB.settings.palette || DEFAULT_PALETTE).accent;
+    const color = currentPalette().accent;
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${color}'/><g fill='none' stroke='${onColor(color)}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(10 10) scale(1.8)'><path d='M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z'/><path d='M12 6.5v13'/></g></svg>`;
     let link = $('link[rel="icon"]');
     if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
@@ -875,11 +885,11 @@ bprev.addEventListener("pointermove", e => {
 const samePalette = (a, b) => ["accent", "accent2", "bg1", "bg2"].every(k => a[k].toLowerCase() === b[k].toLowerCase());
 
 function syncSettingsUI() {
-    const cur = DB.settings.palette || DEFAULT_PALETTE;
+    const cur = currentPalette();
     $("#Settings-Language").innerHTML = Object.keys(i18n.texts.meta).map(c => `<button type="button" data-lang="${c}" class="${c === i18n.code ? "On" : ""}">${i18n.texts.meta[c].name}</button>`).join("");
     $$("#Settings-Theme button").forEach(b => b.classList.toggle("On", b.dataset.theme === document.documentElement.dataset.theme));
     $("#Settings-Palettes").innerHTML = Object.keys(PRESETS).map(id => {
-        const p = PRESETS[id];
+        const p = presetPalette(id) || (document.documentElement.dataset.theme === "dark" ? DEFAULT_DARK_PALETTE : DEFAULT_PALETTE);
         return `<button type="button" class="Palette ${samePalette(p, cur) ? "On" : ""}" data-pal="${id}"><span class="Dots"><i style="background:${p.bg2}"></i><i style="background:${p.accent2}"></i><i style="background:${p.accent}"></i></span>${tr("pal." + id)}</button>`;
     }).join("");
     renderPicker();
@@ -903,7 +913,8 @@ function closeSettings() {
 }
 
 function setPalette(p) {
-    DB.settings.palette = p;
+    const key = document.documentElement.dataset.theme === "dark" ? "darkPalette" : "palette";
+    DB.settings[key] = p;
     save();
     applyPalette();
     syncSettingsUI();
@@ -915,7 +926,7 @@ const SHADES = [
     "#dcb59c", "#c98d6c", "#a05a3a", "#8d7260", "#5b4636", "#e5e8e3", "#93a199", "#5d6b64"
 ];
 const cp = { role: "accent", h: 0, s: 0, v: 0 };
-const roleColor = role => (DB.settings.palette || DEFAULT_PALETTE)[role];
+const roleColor = role => currentPalette()[role];
 
 function hsvToHex(h, s, v) {
     const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
@@ -949,7 +960,8 @@ function renderPicker() {
 }
 
 function setColor(hex, persist) {
-    DB.settings.palette = { ...(DB.settings.palette || DEFAULT_PALETTE), [cp.role]: hex };
+    const key = document.documentElement.dataset.theme === "dark" ? "darkPalette" : "palette";
+    DB.settings[key] = { ...currentPalette(), [cp.role]: hex };
     applyPalette();
     $$("#Settings-Palettes .Palette").forEach(b => b.classList.remove("On"));
     const dot = $(`#Settings-Roles [data-role="${cp.role}"] i`);
@@ -1191,7 +1203,7 @@ function bindEvents() {
     $("#SettingsModal").onclick = e => { if (e.target.id === "SettingsModal") closeSettings(); };
     $("#Settings-Language").onclick = e => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== i18n.code) setLanguage(b.dataset.lang); };
     $("#Settings-Theme").onclick = e => { const b = e.target.closest("[data-theme]"); if (b) { applyTheme(b.dataset.theme, true); syncSettingsUI(); } };
-    $("#Settings-Palettes").onclick = e => { const b = e.target.closest("[data-pal]"); if (b) setPalette(b.dataset.pal === "dunes" ? null : { ...PRESETS[b.dataset.pal] }); };
+    $("#Settings-Palettes").onclick = e => { const b = e.target.closest("[data-pal]"); if (b) setPalette(b.dataset.pal === "dunes" ? null : { ...presetPalette(b.dataset.pal) }); };
     $("#Settings-Reset").onclick = () => setPalette(null);
 
     dragOn($("#CP-SV"), (x, y) => { cp.s = x; cp.v = 1 - y; paintPicker(); setColor(hsvToHex(cp.h, cp.s, cp.v)); });
