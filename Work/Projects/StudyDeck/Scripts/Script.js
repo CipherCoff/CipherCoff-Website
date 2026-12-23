@@ -160,22 +160,24 @@ function applyTheme(mode, animated) {
         setTimeout(() => root.classList.remove("Theme-Fade"), 500);
     }
     root.dataset.theme = mode;
+    applyPalette();
     try { localStorage.setItem(KEYS.theme, mode); } catch (e) {}
 }
 
 function applyPalette() {
     const p = DB.settings.palette, st = document.documentElement.style;
-    const names = ["--User-Accent", "--User-Accent2", "--User-BG1", "--User-BG2", "--User-On", "--User-Accent-Dark", "--User-Accent2-Dark", "--User-On-Dark"];
+    const names = ["--Primary-Background", "--Secondary-Background", "--Primary-Accent", "--Secondary-Accent", "--On-Accent"];
     if (!p) { names.forEach(n => st.removeProperty(n)); updateFavicon(); return; }
-    const accentDark = mixHex(p.accent, "#ffffff", .45);
-    st.setProperty("--User-Accent", p.accent);
-    st.setProperty("--User-On", onColor(p.accent));
-    st.setProperty("--User-Accent2", p.accent2);
-    st.setProperty("--User-BG1", p.bg1);
-    st.setProperty("--User-BG2", p.bg2);
-    st.setProperty("--User-Accent-Dark", accentDark);
-    st.setProperty("--User-On-Dark", onColor(accentDark));
-    st.setProperty("--User-Accent2-Dark", mixHex(p.accent2, "#ffffff", .25));
+    if (document.documentElement.dataset.theme === "dark") {
+        names.forEach(n => st.removeProperty(n));
+        updateFavicon();
+        return;
+    }
+    st.setProperty("--Primary-Accent", p.accent);
+    st.setProperty("--On-Accent", onColor(p.accent));
+    st.setProperty("--Secondary-Accent", p.accent2);
+    st.setProperty("--Primary-Background", p.bg1);
+    st.setProperty("--Secondary-Background", p.bg2);
     updateFavicon();
 }
 
@@ -477,7 +479,7 @@ function renderDash() {
     const exams = S.tasks.filter(x => x.type === "exam" && !x.done && x.date >= today()).sort(byDateAsc).slice(0, 5);
     const examHTML = exams.map(x => {
         const n = Math.ceil((parse(x.date) - parse(today())) / 864e5);
-        return `<div class="Task" data-id="${x.id}"><div class="TT">${esc(x.title)}</div>${subjChip(x.subject)}<span class="Chip" style="background:var(--Accent);color:var(--On-Accent)">${n === 0 ? tr("dash.today") : tr("dash.days", { n })}</span></div>`;
+        return `<div class="Task" data-id="${x.id}"><div class="TT">${esc(x.title)}</div>${subjChip(x.subject)}<span class="Chip" style="background:var(--Primary-Accent);color:var(--On-Accent)">${n === 0 ? tr("dash.today") : tr("dash.days", { n })}</span></div>`;
     }).join("") || `<div class="Empty">${tr("dash.noExams")}</div>`;
 
     const body = dash.p === "weekly" ? weekHTML(s, cnt) : dash.p === "monthly" ? monthHTML(s, e, cnt) : yearHTML(s, e, cnt);

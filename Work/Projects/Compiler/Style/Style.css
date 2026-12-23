@@ -1,0 +1,307 @@
+/* Variables */
+:root {
+    color-scheme: dark;
+    --Primary-Background: #211815;
+    --Secondary-Background: #30231C;
+    --Primary-Glass: rgba(65, 45, 32, .55);
+    --Primary-Text: #F0E2CE;
+    --Secondary-Text: #C8A888;
+    --Heading-Text: #D8C0A0;
+    --Primary-Accent: #A58A6C;
+    --Text-On-Accent: #211815;
+    --Border-Hairline: rgba(216, 192, 160, .16);
+    --Focus-Ring: #D8C0A0;
+    --Shadow-Soft: 0 8px 24px rgba(0, 0, 0, .28);
+    --Font-Display: "Cormorant Garamond", Georgia, serif;
+    --Font-Body: "Inter", system-ui, sans-serif;
+    --Font-Mono: "JetBrains Mono", ui-monospace, monospace;
+    --Ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme="cold"] {
+    --Primary-Background: #101010;
+    --Secondary-Background: #181818;
+    --Primary-Glass: rgba(36, 36, 40, .55);
+    --Primary-Text: #E2E2E5;
+    --Secondary-Text: #B0B0B0;
+    --Heading-Text: #D8D8D8;
+    --Primary-Accent: #9DB3E3;
+    --Text-On-Accent: #101010;
+    --Border-Hairline: rgba(216, 216, 216, .14);
+    --Focus-Ring: #9DB3E3;
+}
+
+:root:lang(ar) {
+    --Font-Display: "Aref Ruqaa", serif;
+    --Font-Body: "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+/* Base Layout */
+:root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 15% 0, var(--Primary-Glass), transparent 55%), var(--Primary-Background);
+    color: var(--Primary-Text);
+    font: 15px/1.6 var(--Font-Body);
+}
+
+main {
+    max-width: 1280px;
+    margin: auto;
+    padding: 1rem;
+}
+
+/* Header & Controls */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: end;
+    justify-content: space-between;
+}
+
+h1 {
+    margin: 0;
+    font: 600 2rem/1.3 var(--Font-Display);
+    color: var(--Heading-Text);
+}
+
+p {
+    margin: 0;
+    color: var(--Secondary-Text);
+}
+
+.Actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+button {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--Border-Hairline);
+    border-radius: 999px;
+    background: var(--Primary-Glass);
+    color: var(--Primary-Text);
+    font: 500 .9rem var(--Font-Body);
+    cursor: pointer;
+    transition: transform .2s var(--Ease), border-color .2s, background-color .25s, color .25s;
+}
+
+button:hover:enabled {
+    transform: translateY(-1px);
+    border-color: var(--Primary-Accent);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+button[aria-selected="true"],
+.Run-Button {
+    background: var(--Primary-Accent);
+    color: var(--Text-On-Accent);
+}
+
+button:active:enabled {
+    transform: scale(.96);
+}
+
+:focus-visible {
+    outline: 2px solid var(--Focus-Ring);
+    outline-offset: 2px;
+}
+
+.Title-Row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.Stage-Badge {
+    padding: .1rem .6rem;
+    border: 1px solid var(--Primary-Accent);
+    border-radius: 999px;
+    font: .75rem var(--Font-Mono);
+    color: var(--Heading-Text);
+    animation: Badge-Glow 2.4s ease-in-out infinite;
+}
+
+/* Workspace */
+.Tabs {
+    margin: 1rem 0;
+}
+
+.Workspace {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1rem;
+}
+
+.Box {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 65vh;
+    min-height: 360px;
+    background: var(--Primary-Glass);
+    border: 1px solid var(--Border-Hairline);
+    border-radius: 8px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--Shadow-Soft);
+    overflow: hidden;
+    transition: border-color .3s, transform .3s var(--Ease);
+}
+
+.Box + .Box {
+    animation-delay: .24s;
+}
+
+.Box:focus-within {
+    border-color: var(--Primary-Accent);
+}
+
+.Box-Head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--Border-Hairline);
+}
+
+h2 {
+    margin: 0;
+    font: 600 1.3rem var(--Font-Display);
+    color: var(--Heading-Text);
+}
+
+.Editor,
+.Terminal {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 1rem;
+    font: 13px/1.7 var(--Font-Mono);
+    background: var(--Secondary-Background);
+    color: var(--Primary-Text);
+    overflow: auto;
+}
+
+.Editor {
+    width: 100%;
+    border: 0;
+    resize: none;
+    tab-size: 4;
+    white-space: pre;
+}
+
+.Terminal {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.Terminal input {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--Primary-Accent);
+    min-width: 12ch;
+}
+
+.Is-Error {
+    color: #F0A090;
+}
+
+.Is-Note {
+    color: var(--Secondary-Text);
+}
+
+iframe {
+    flex: 1;
+    border: 0;
+    width: 100%;
+    background: #fff;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.Hint {
+    padding: .25rem .75rem;
+    font-size: .8rem;
+}
+
+/* Animations */
+header,
+.Tabs,
+.Box {
+    animation: Rise-In .55s var(--Ease) both;
+}
+
+.Tabs {
+    animation-delay: .08s;
+}
+
+.Box {
+    animation-delay: .16s;
+}
+
+.Editor.Is-Entering,
+.Terminal,
+iframe,
+.Terminal span {
+    animation: Fade-In .3s var(--Ease);
+}
+
+.Run-Button:disabled {
+    animation: Run-Pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes Rise-In {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes Fade-In {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes Run-Pulse {
+    to {
+        opacity: .8;
+    }
+}
+
+@keyframes Badge-Glow {
+    50% {
+        box-shadow: 0 0 12px var(--Primary-Accent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+}

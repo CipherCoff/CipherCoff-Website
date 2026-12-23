@@ -1,32 +1,42 @@
+/* Importing Google Fonts*/
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
+
 /* Variables */
 
-/* Light Theme */
+/* Dark Academia Theme */
 :root {
-    --Vanilla: #F4EFE5;
-    --Cream: #FFF9EF;
-    --Espresso: #38291F;
-    --Walnut: #76533C;
-    --Caramel: #A77B52;
-    --Gold: #C7A77E;
+    /* Background */
+    --Primary-Background: #211815;
+    --Secondary-Background: #30231C;
 
-    --BG1: var(--Vanilla);
-    --BG2: var(--Gold);
-    --Accent: var(--Caramel);
-    --Accent2: var(--Gold);
-    --On-Accent: var(--Cream);
-    --Text: var(--Espresso);
-    --Mute: var(--Walnut);
-    --Plate: var(--Cream);
+    /* Accents */
+    --Primary-Accent: #A58A6C;
+    --Secondary-Accent: #D8C0A0;
+    --On-Accent: #F0E2CE;
 
-    --Glass: rgba(255, 249, 239, .55);
-    --Glass2: rgba(255, 249, 239, .82);
-    --Line: rgba(255, 255, 255, .75);
-    --Shadow: 0 8px 32px rgba(56, 41, 31, .15);
-    --Shadow-LG: 0 16px 44px rgba(56, 41, 31, .2);
+    /* Typography */
+    --Text: #786858;
+    --Mute: #B8A58F;
 
-    --Radius: 20px;
-    --Radius-SM: 14px;
-    --Radius-LG: 26px;
+    /* Surfaces */
+    --Plate: #38291F;
+    --Ink: #C8A888;
+
+    /* Glass */
+    --Primary-Glass: rgba(65, 45, 32, .55);
+    --Secondary-Glass: rgba(48, 35, 28, .92);
+
+    /* Borders */
+    --Line: rgba(200, 168, 136, .16);
+
+    /* Shadows */
+    --Shadow: 0 8px 32px rgba(15, 9, 5, .55);
+    --Shadow-LG: 0 16px 44px rgba(15, 9, 5, .7);
+
+    /* Radius */
+    --Radius: 6px;
+    --Radius-SM: 4px;
+    --Radius-LG: 8px;
     --Max-W: 1160px;
     --Gap: 14px;
 
@@ -35,26 +45,37 @@
     --Font-Hand: "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
     --Hand-K: 1.22; /* Handwriting runs small for its size, this scales it back up */
 
+    --Font-Title: "Cormorant Garamond", "Aref Ruqaa", Georgia, serif;
     --Ease: cubic-bezier(.2, .8, .2, 1);
     color-scheme: light;
 }
 
-/* Dark Theme */
-:root[data-theme="dark"] {
-    --BG1: #1f1812;
-    --BG2: #120d09;
-    --Accent: #C7A77E;
-    --Accent2: #A77B52;
-    --On-Accent: #F4EFE5;
-    --Text: #F4EFE5;
-    --Mute: #C7A77E;
-    --Plate: #3a2e23;
+/* Gothic Theme */
+:root[data-theme="gothic"] {
+    --Primary-Background: #101010;
+    --Secondary-Background: #181818;
 
-    --Glass: rgba(70, 55, 40, .45);
-    --Glass2: rgba(70, 55, 40, .78);
-    --Line: rgba(255, 235, 200, .12);
-    --Shadow: 0 8px 32px rgba(0, 0, 0, .4);
-    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .5);
+    --Primary-Accent: #B0B0B0;
+    --Secondary-Accent: #D8D8D8;
+    --On-Accent: #E2E2E5;
+
+    --Text: #505050;
+    --Mute: #A5A5AB;
+
+    --Plate: #1C1C1F;
+    --Ink: #9DB3E3;
+
+    --Primary-Glass: rgba(36, 36, 40, .55);
+    --Secondary-Glass: rgba(38, 38, 42, .92);
+
+    --Line: rgba(200, 200, 208, .14);
+
+    --Shadow: 0 8px 32px rgba(0, 0, 0, .6);
+    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
+
+    --Radius: 6px;
+    --Radius-SM: 4px;
+    --Radius-LG: 8px;
     color-scheme: dark;
 }
 
@@ -76,9 +97,9 @@ body {
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    background: radial-gradient(900px 600px at 10% 0%, var(--BG2), transparent 60%),
-                radial-gradient(820px 620px at 100% 100%, color-mix(in srgb, var(--Accent2) 65%, transparent), transparent 58%),
-                var(--BG1);
+    background: radial-gradient(900px 600px at 10% 0%, var(--Secondary-Background), transparent 60%),
+                radial-gradient(820px 620px at 100% 100%, color-mix(in srgb, var(--Secondary-Accent) 65%, transparent), transparent 58%),
+                var(--Primary-Background);
     background-attachment: fixed;
 }
 
@@ -93,7 +114,7 @@ body::after {
     filter: blur(70px);
     opacity: .38;
     pointer-events: none;
-    background: var(--Accent2);
+    background: var(--Secondary-Accent);
     animation: drift 24s ease-in-out infinite alternate;
 }
 
@@ -102,7 +123,7 @@ body::before { top: -120px; left: -120px; }
 body::after {
     bottom: -140px;
     right: -100px;
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     animation-delay: -10s;
     animation-direction: alternate-reverse;
 }
@@ -114,19 +135,32 @@ button { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 i { font-size: 25px; }
 
+em {
+    font-family: var(--Font-Hand);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.2em;
+    letter-spacing: 0;
+    line-height: .8;
+}
+
+:root[data-theme="gothic"] em {
+    font-family: "UnifrakturMaguntia", serif;
+}
+
 ::selection {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
 :focus-visible {
-    outline: 2px solid var(--Accent);
+    outline: 2px solid var(--Primary-Accent);
     outline-offset: 2px;
     border-radius: 8px;
 }
 
 .Glass {
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--Line);
@@ -179,9 +213,9 @@ i { font-size: 25px; }
     height: 38px;
     flex: none;
     border-radius: 30%;
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--Accent) 40%, transparent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 40%, transparent);
     transition: transform .3s var(--Ease);
     animation: breathe 5.5s ease-in-out infinite;
 }
@@ -191,8 +225,6 @@ i { font-size: 25px; }
     animation-play-state: paused;
 }
 
-.Logo .Steam { animation: steam 2.6s ease-in-out infinite; }
-.Logo .Steam.S2 { animation-delay: .9s; }
 
 .Brand-Text {
     display: flex;
@@ -248,13 +280,13 @@ i { font-size: 25px; }
 }
 
 .Tab[hidden] { display: none; }
-.Tab:hover { color: var(--Text); background: var(--Glass2); }
+.Tab:hover { color: var(--Text); background: var(--Secondary-Glass); }
 .Tab:active { transform: scale(.97); }
 
 .Tab[aria-selected="true"] {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--Accent) 34%, transparent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 34%, transparent);
 }
 
 .Header-Actions {
@@ -275,7 +307,7 @@ i { font-size: 25px; }
     padding: 0 10px;
     border: 1px solid var(--Line);
     border-radius: 999px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
     cursor: pointer;
     font-size: 11.5px;
@@ -284,14 +316,14 @@ i { font-size: 25px; }
     transition: background .22s, color .22s, transform .2s;
 }
 
-.Hdr-Btn:hover { background: var(--Glass); color: var(--Accent); transform: translateY(-1px); }
+.Hdr-Btn:hover { background: var(--Primary-Glass); color: var(--Primary-Accent); transform: translateY(-1px); }
 .Hdr-Btn:active { transform: scale(.94); }
 .Hdr-Btn .Lang-Code { line-height: 1; }
 
-.Hdr-Btn .Ico-Sun { display: none; }
-.Hdr-Btn .Ico-Moon { display: block; }
-:root[data-theme="dark"] .Hdr-Btn .Ico-Sun { display: block; }
-:root[data-theme="dark"] .Hdr-Btn .Ico-Moon { display: none; }
+.Hdr-Btn .Ico-Book { display: none; }
+.Hdr-Btn .Ico-Crow { display: block; }
+:root[data-theme="gothic"] .Hdr-Btn .Ico-Book { display: block; }
+:root[data-theme="gothic"] .Hdr-Btn .Ico-Crow { display: none; }
 
 .Burger {
     display: none;
@@ -305,20 +337,19 @@ i { font-size: 25px; }
     justify-self: end;
     border: 0;
     border-radius: 50%;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     cursor: pointer;
     transition: background .22s, transform .2s;
 }
 
-.Burger:hover { background: var(--Glass); }
+.Burger:hover { background: var(--Primary-Glass); }
 .Burger:active { transform: scale(.94); }
 
 .Burger span {
     display: block;
     width: 17px;
-    height: 2px;
+    border: var(--Text) solid 1px;
     border-radius: 2px;
-    background: var(--Text);
     transition: transform .3s var(--Ease), opacity .2s;
 }
 
@@ -341,7 +372,7 @@ i { font-size: 25px; }
     overscroll-behavior: contain;
     padding: clamp(10px, 1.5vw, 18px);
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--Accent) 35%, transparent) transparent;
+    scrollbar-color: color-mix(in srgb, var(--Primary-Accent) 35%, transparent) transparent;
 }
 
 .View[hidden] { display: none !important; }
@@ -351,13 +382,13 @@ i { font-size: 25px; }
 .View::-webkit-scrollbar { width: 10px; }
 .View::-webkit-scrollbar-track { background: transparent; }
 .View::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--Accent) 30%, transparent);
+    background: color-mix(in srgb, var(--Primary-Accent) 30%, transparent);
     background-clip: padding-box;
     border: 3px solid transparent;
     border-radius: 99px;
 }
 .View::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in srgb, var(--Accent) 55%, transparent);
+    background: color-mix(in srgb, var(--Primary-Accent) 55%, transparent);
     background-clip: padding-box;
 }
 
@@ -399,7 +430,7 @@ h2 {
     font-size: .92em;
     padding: 1px 5px;
     border-radius: 6px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -430,13 +461,13 @@ h2 {
     padding: 10px 18px;
     border: 0;
     border-radius: var(--Radius-SM);
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: -.005em;
     cursor: pointer;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--Accent) 28%, transparent);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--Primary-Accent) 28%, transparent);
     transition: transform .22s, background .25s, box-shadow .25s, color .25s;
 }
 
@@ -452,20 +483,20 @@ h2 {
 
 .Button:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--Accent) 34%, transparent);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--Primary-Accent) 34%, transparent);
 }
 
 .Button:hover::before { transform: translateX(130%); }
 .Button:active { transform: scale(.96); }
 
 .Button.Ghost {
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
     border: 1px solid var(--Line);
     box-shadow: none;
 }
 
-.Button.Ghost:hover { background: var(--Glass); box-shadow: var(--Shadow); }
+.Button.Ghost:hover { background: var(--Primary-Glass); box-shadow: var(--Shadow); }
 
 /* Home View */
 .Chip {
@@ -476,7 +507,7 @@ h2 {
     padding: 6px 14px;
     margin-bottom: clamp(6px, 1.2vw, 10px);
     border-radius: 99px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     font-size: 11.5px;
     font-weight: 700;
@@ -488,7 +519,7 @@ h2 {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     animation: pulse 2.4s ease-out infinite;
 }
 
@@ -517,8 +548,7 @@ h2 {
 .Hero-Title em {
     font-style: italic;
     font-weight: 500;
-    color: var(--accent);
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 /* Hero Visual */
@@ -539,8 +569,8 @@ h2 {
     position: absolute;
     inset: -1px;
     background-image:
-        linear-gradient(color-mix(in srgb, var(--Accent) 26%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--Accent) 26%, transparent) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--Primary-Accent) 26%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--Primary-Accent) 26%, transparent) 1px, transparent 1px);
     background-size: calc(100cqw / 15) calc(100cqw / 15);
     -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 48%, transparent 96%);
     mask-image: radial-gradient(circle at 50% 46%, #000 48%, transparent 96%);
@@ -568,7 +598,7 @@ h2 {
     stroke-linejoin: round;
 }
 
-.HV-Curve.Sin { stroke: var(--Accent); stroke-width: 4.6; }
+.HV-Curve.Sin { stroke: var(--Primary-Accent); stroke-width: 4.6; }
 
 .HV-Curve.Cos {
     stroke: var(--Text);
@@ -591,10 +621,10 @@ h2 {
     stroke-linecap: round;
 }
 
-.HV-Halo { fill: var(--Accent); fill-opacity: .22; }
+.HV-Halo { fill: var(--Primary-Accent); fill-opacity: .22; }
 
 .HV-Dot { stroke: var(--Plate); stroke-width: 3; }
-.HV-Dot.Sin { fill: var(--Accent); }
+.HV-Dot.Sin { fill: var(--Primary-Accent); }
 .HV-Dot.Cos { fill: var(--Text); }
 
 .HV-Read,
@@ -607,7 +637,7 @@ h2 {
 .HV-Read { font-size: 16px; }
 .HV-Read .K { fill: var(--Mute); }
 .HV-Read .X { fill: var(--Text); }
-.HV-Read .S { fill: var(--Accent); }
+.HV-Read .S { fill: var(--Primary-Accent); }
 
 .HV-Label {
     font-size: 15px;
@@ -635,7 +665,7 @@ h2 {
     gap: .5em;
     padding: 5px 11px;
     border-radius: 12px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     font-family: var(--Font-Mono);
     font-size: 11px;
@@ -658,7 +688,7 @@ h2 {
     border-radius: 99px;
 }
 
-.HV-Chip.C1::before { background: var(--Accent); }
+.HV-Chip.C1::before { background: var(--Primary-Accent); }
 
 .HV-Chip.C2::before {
     background: repeating-linear-gradient(90deg, var(--Text) 0 .24em, transparent .24em .46em);
@@ -693,7 +723,7 @@ h2 {
 .Fact {
     padding: 11px 14px;
     border-radius: var(--Radius-SM);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     transition: transform .22s, box-shadow .25s;
 }
@@ -717,7 +747,7 @@ h2 {
 /* Cards & Tags */
 .Card {
     border-radius: var(--Radius);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     transition: transform .22s, box-shadow .25s;
 }
@@ -734,7 +764,7 @@ h2 {
     padding: 3px 9px;
     border-radius: 99px;
     border: 1px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     font-size: 10.5px;
     font-weight: 600;
     color: var(--Mute);
@@ -759,7 +789,7 @@ h2 {
     margin-bottom: clamp(14px, 2vw, 20px);
     padding: 4px;
     border-radius: 999px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -780,20 +810,20 @@ h2 {
     transition: background .22s, color .22s, box-shadow .25s, transform .2s;
 }
 
-.Filter-Btn:hover { color: var(--Text); background: var(--Glass); }
+.Filter-Btn:hover { color: var(--Text); background: var(--Primary-Glass); }
 .Filter-Btn:active { transform: scale(.97); }
 
 .Filter-Btn[aria-pressed="true"] {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--Accent) 34%, transparent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 34%, transparent);
 }
 
 .Filter-Count {
     min-width: 1.7em;
     padding: 1px 6px;
     border-radius: 99px;
-    background: color-mix(in srgb, var(--Accent) 16%, transparent);
+    background: color-mix(in srgb, var(--Primary-Accent) 16%, transparent);
     font-family: var(--Font-Mono);
     font-size: 10px;
     font-weight: 600;
@@ -808,7 +838,7 @@ h2 {
     padding: clamp(28px, 6vw, 56px) 16px;
     border-radius: var(--Radius);
     border: 1px dashed var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     text-align: center;
 }
 
@@ -925,12 +955,12 @@ h2 {
     padding-bottom: 2px;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--Accent);
-    border-bottom: 1.5px solid color-mix(in srgb, var(--Accent) 30%, transparent);
+    color: var(--Primary-Accent);
+    border-bottom: 1.5px solid color-mix(in srgb, var(--Primary-Accent) 30%, transparent);
     transition: border-color .25s;
 }
 
-.Project-Link:hover { border-color: var(--Accent); }
+.Project-Link:hover { border-color: var(--Primary-Accent); }
 .Project-Link span { transition: transform .3s var(--Ease); }
 .Project-Link:hover span { transform: translate(2px, -2px); }
 
@@ -952,10 +982,10 @@ h2 {
     padding: 6px;
     border-radius: var(--Radius);
     border: 1px solid var(--Line);
-    background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--Accent2) 45%, transparent), transparent 62%),
-                var(--Glass2);
+    background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--Secondary-Accent) 45%, transparent), transparent 62%),
+                var(--Secondary-Glass);
     text-align: center;
-    color: color-mix(in srgb, var(--Accent) 55%, var(--Text));
+    color: color-mix(in srgb, var(--Primary-Accent) 55%, var(--Text));
 }
 
 .Portrait-Frame img {
@@ -1002,7 +1032,7 @@ h2 {
     font-family: var(--Font-Mono);
     font-size: 10.5px;
     font-weight: 600;
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 .Skill-Grid {
@@ -1046,7 +1076,7 @@ h2 {
     gap: 14px 26px;
     padding: 14px 16px;
     border-radius: var(--Radius-SM);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     transition: transform .22s, box-shadow .25s;
 }
@@ -1086,7 +1116,7 @@ h2 {
     gap: 8px;
     padding: 16px 10px 14px;
     border-radius: var(--Radius-SM);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     transition: transform .22s, box-shadow .25s;
 }
@@ -1107,8 +1137,8 @@ h2 {
     border-radius: 50%;
     background: conic-gradient(
         from -90deg,
-        var(--Accent) calc(var(--p) * 1%),
-        color-mix(in srgb, var(--Accent) 16%, transparent) 0
+        var(--Primary-Accent) calc(var(--p) * 1%),
+        color-mix(in srgb, var(--Primary-Accent) 16%, transparent) 0
     );
 }
 
@@ -1148,7 +1178,7 @@ h2 {
 .Bar-Item {
     padding: 12px 14px;
     border-radius: var(--Radius-SM);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     transition: transform .22s, box-shadow .25s;
 }
@@ -1167,13 +1197,13 @@ h2 {
     font-family: var(--Font-Mono);
     font-size: 11px;
     font-weight: 600;
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 .Bar {
     height: 7px;
     border-radius: 99px;
-    background: color-mix(in srgb, var(--Accent) 14%, transparent);
+    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
     overflow: hidden;
 }
 
@@ -1182,7 +1212,7 @@ h2 {
     height: 100%;
     width: calc(var(--p) * 1%);
     border-radius: 99px;
-    background: linear-gradient(90deg, var(--Accent2), var(--Accent));
+    background: linear-gradient(90deg, var(--Secondary-Accent), var(--Primary-Accent));
     transform-origin: left center;
 }
 
@@ -1197,7 +1227,7 @@ h2 {
     overflow: hidden;
     border-radius: var(--Radius-SM);
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
 }
 
 .Writing li + li { border-top: 1px solid var(--Line); }
@@ -1211,7 +1241,7 @@ h2 {
     transition: background .22s;
 }
 
-.Writing a:hover { background: var(--Glass); }
+.Writing a:hover { background: var(--Primary-Glass); }
 
 .Date {
     font-size: 10.5px;
@@ -1229,7 +1259,7 @@ h2 {
     transition: color .22s;
 }
 
-.Writing a:hover .WTitle { color: var(--Accent); }
+.Writing a:hover .WTitle { color: var(--Primary-Accent); }
 
 .Arrow {
     font-size: 14px;
@@ -1237,7 +1267,7 @@ h2 {
     transition: transform .3s var(--Ease), color .22s;
 }
 
-.Writing a:hover .Arrow { transform: translate(3px, -3px); color: var(--Accent); }
+.Writing a:hover .Arrow { transform: translate(3px, -3px); color: var(--Primary-Accent); }
 
 /* Contact View */
 .Contact-Inner {
@@ -1257,7 +1287,7 @@ h2 {
 .Contact-Title em {
     font-style: italic;
     font-weight: 500;
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 .Contact-Inner .Lede { margin-top: 14px; }
@@ -1267,7 +1297,7 @@ h2 {
     overflow: hidden;
     border-radius: var(--Radius);
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     text-align: start;
 }
 
@@ -1287,9 +1317,9 @@ h2 {
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 .CMeta {
@@ -1315,7 +1345,7 @@ h2 {
     transition: color .22s;
 }
 
-.CMeta a:hover { color: var(--Accent); }
+.CMeta a:hover { color: var(--Primary-Accent); }
 
 .IconButton {
     display: grid;
@@ -1325,17 +1355,17 @@ h2 {
     height: 36px;
     border-radius: 50%;
     border: 1px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Mute);
     cursor: pointer;
     transition: color .22s, background .22s, transform .2s;
 }
 
-.IconButton:hover { color: var(--Accent); background: var(--Glass2); transform: translateY(-1px); }
+.IconButton:hover { color: var(--Primary-Accent); background: var(--Secondary-Glass); transform: translateY(-1px); }
 .IconButton:active { transform: scale(.94); }
 
 .IconButton .Ico-Check { display: none; }
-.IconButton.Is-Copied { color: var(--Accent); border-color: var(--Accent); }
+.IconButton.Is-Copied { color: var(--Primary-Accent); border-color: var(--Primary-Accent); }
 .IconButton.Is-Copied .Ico-Copy { display: none; }
 .IconButton.Is-Copied .Ico-Check { display: block; }
 
@@ -1353,16 +1383,16 @@ h2 {
     height: 44px;
     border-radius: 50%;
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
     transition: transform .22s, background .22s, color .22s, box-shadow .25s;
 }
 
 .Socials a:hover {
     transform: translateY(-3px);
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--Accent) 32%, transparent);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--Primary-Accent) 32%, transparent);
 }
 
 /* Handwriting
@@ -1402,18 +1432,7 @@ h2 {
     font-weight: 700;
 }
 
-/* Accent words inside titles */
-.Hero-Title em,
-.Contact-Title em,
-h2 em,
-.Project-Body h3 em {
-    font-family: var(--Font-Hand);
-    font-style: normal;
-    font-weight: 700;
-    font-size: 1.2em;
-    letter-spacing: 0;
-    line-height: .8;
-}
+
 
 /* Tooltip */
 #Tip {
@@ -1425,7 +1444,7 @@ h2 em,
     padding: 7px 12px;
     border-radius: 10px;
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     box-shadow: var(--Shadow);
@@ -1461,14 +1480,13 @@ html.Lang-Out .Stage { filter: blur(4px); }
 
 /* Motion & Keyframes */
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-@keyframes steam { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 @keyframes drift { to { transform: translate(140px, 90px) scale(1.25); } }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes fill { from { transform: scaleX(0); } }
 
 @keyframes breathe {
-    0%, 100% { box-shadow: 0 4px 14px color-mix(in srgb, var(--Accent) 32%, transparent); }
-    50%      { box-shadow: 0 4px 22px color-mix(in srgb, var(--Accent) 58%, transparent); }
+    0%, 100% { box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 32%, transparent); }
+    50%      { box-shadow: 0 4px 22px color-mix(in srgb, var(--Primary-Accent) 58%, transparent); }
 }
 
 @keyframes hv-bob {
@@ -1477,9 +1495,9 @@ html.Lang-Out .Stage { filter: blur(4px); }
 }
 
 @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Accent) 50%, transparent); }
-    70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--Accent) 0%, transparent); }
-    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Accent) 0%, transparent); }
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 50%, transparent); }
+    70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--Primary-Accent) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 0%, transparent); }
 }
 
 @keyframes menu-in {
@@ -1507,7 +1525,7 @@ html.Lang-Out .Stage { filter: blur(4px); }
 /* Right-to-Left (Arabic) */
 [dir="rtl"] .Project-Link span { transform: none; }
 [dir="rtl"] .CMeta a { display: block; direction: ltr; unicode-bidi: plaintext; text-align: right; }
-[dir="rtl"] .Bar-Fill { transform-origin: right center; background: linear-gradient(270deg, var(--Accent2), var(--Accent)); }
+[dir="rtl"] .Bar-Fill { transform-origin: right center; background: linear-gradient(270deg, var(--Secondary-Accent), var(--Primary-Accent)); }
 [dir="rtl"] .Ring-Item,
 [dir="rtl"] .Ring span,
 [dir="rtl"] .Bar-Top span { direction: ltr; }
@@ -1598,7 +1616,7 @@ html.Lang-Out .Stage { filter: blur(4px); }
         padding: 10px;
         border-radius: 22px;
         border: 1px solid var(--Line);
-        background: var(--Glass2);
+        background: var(--Secondary-Glass);
         -webkit-backdrop-filter: blur(18px) saturate(1.4);
         backdrop-filter: blur(18px) saturate(1.4);
         box-shadow: var(--Shadow-LG);
@@ -1617,12 +1635,12 @@ html.Lang-Out .Stage { filter: blur(4px); }
         width: 100%;
         padding: 11px 14px;
         border-radius: 14px;
-        background: var(--Glass);
+        background: var(--Primary-Glass);
         font-size: 13.5px;
         text-align: start;
     }
 
-    .Tab:hover { background: var(--Glass2); }
+    .Tab:hover { background: var(--Secondary-Glass); }
 
     .View { padding: 18px 15px 22px; border-radius: 22px; }
     .Hero-Top { display: flex; flex-direction: column; gap: 5px; }
@@ -1716,9 +1734,12 @@ html.Lang-Out .Stage { filter: blur(4px); }
 }
 
 @media (max-width: 520px) {
-      .Work-Grid,
-    .Skill-Grid,
+    .Work-Grid,
     .About-Grid { grid-template-columns: 1fr; align-items: center; justify-content: center;}
+}
+
+@media (max-width: 840px) {
+    .Skill-Grid { grid-template-columns: 1fr; align-items: center; justify-content: center;}
 }
 
 @media (max-width: 520px) {
@@ -1730,3 +1751,151 @@ html.Lang-Out .Stage { filter: blur(4px); }
     .Portrait { width: 70%; justify-self: center;}
     .Portrait-Frame { aspect-ratio: 1 / 1; }
 }
+/* Theme Details */
+h1, h2, h3 { font-family: var(--Font-Title); }
+.View em[style], .View b[style], h2 em, .Hero-Title em, .Contact-Title em { color: var(--Ink) !important; }
+
+/* Gothic: a pale moon, cold mist and a vignette */
+:root[data-theme="gothic"] body::before { background: var(--Mute); width: 260px; height: 260px; filter: blur(34px); opacity: .2; }
+:root[data-theme="gothic"] .Stage { box-shadow: var(--Shadow), inset 0 0 90px rgba(0, 0, 0, .65); }
+:root[data-theme="gothic"] .Portrait-Frame { border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px; overflow: hidden; }
+
+/* Portrait follows the theme */
+.Portrait-Frame .Portrait-Gothic,
+:root[data-theme="gothic"] .Portrait-Frame .Portrait-Academia { display: none; }
+:root[data-theme="gothic"] .Portrait-Frame .Portrait-Gothic { display: block; border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px; }
+.Portrait-Frame img { object-fit: cover; }
+
+/* Project covers carry inline brown colours, so Gothic overrides them */
+:root[data-theme="gothic"] .Project { --card-a: var(--Primary-Accent) !important; --card-b: var(--Plate) !important; }
+:root[data-theme="gothic"] :focus-visible { outline-color: var(--Ink); }
+
+/* Dark Academia: candlelight and ruled paper */
+:root:not([data-theme]) body::before { background: #E0A455; animation: candle 5s ease-in-out infinite; }
+:root:not([data-theme]) .Stage { background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(217, 179, 108, .05) 31px 32px); }
+
+@keyframes candle { 0%, 100% { opacity: .3; } 40% { opacity: .42; } 55% { opacity: .26; } 75% { opacity: .38; } }
+
+/* Theme Transition */
+/* The new theme spreads from the toggle button, the script animates its clip-path */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Brand Icon follows the theme */
+.Logo .Ico-Raven,
+:root[data-theme="gothic"] .Logo .Ico-Coffee { display: none; }
+:root[data-theme="gothic"] .Logo .Ico-Raven { display: block; }
+
+/* Idle: rising steam for the coffee */
+.Logo .Steam { animation: steam 2.6s ease-in-out infinite; }
+.Logo .Steam.S2 { animation-delay: .9s; }
+
+/* Idle: the crow looks around, pecks and blinks */
+.Raven { transform-origin: 17px 28px; animation: peck 6s ease-in-out infinite; }
+.Raven-Eye { fill: var(--Primary-Background); transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+
+@keyframes steam { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes peck {
+    0%, 40%, 62%, 100% { transform: rotate(0); }
+    46%, 54% { transform: rotate(7deg); }
+    70%, 80% { transform: rotate(-16deg); }
+    75% { transform: rotate(-8deg); }
+}
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+/* Developer Notes */
+.Note-Actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+
+.Writing li.Is-Own { display: flex; align-items: center; }
+.Writing li.Is-Own a { flex: 1; min-width: 0; }
+.WTitle { overflow-wrap: anywhere; }
+
+.Note-Delete {
+    margin-inline-end: 12px;
+    border: 1px solid var(--Line);
+    border-radius: var(--Radius-SM);
+    background: transparent;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--Mute);
+    cursor: pointer;
+}
+
+.Note-Box {
+    width: min(420px, calc(100vw - 32px));
+    padding: 22px;
+    border-radius: var(--Radius-LG);
+    background: var(--Secondary-Glass);
+    color: var(--Mute);
+}
+
+.Note-Box[open] { animation: rise .35s var(--Ease); }
+
+.Note-Box::backdrop {
+    background: rgba(0, 0, 0, .45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.Note-Box form { display: grid; gap: 12px; }
+.Note-Box label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+
+.Note-Box input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--Line);
+    border-radius: var(--Radius-SM);
+    background: var(--Plate);
+    color: inherit;
+    font: inherit;
+    user-select: text;
+}
+
+/* Loading Screen */
+.Loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: var(--Primary-Background);
+    transition: opacity .45s var(--Ease), visibility .45s;
+    animation: loader-out .4s 6s forwards; /* fallback if the script never runs */
+}
+
+.Loader.Done { opacity: 0; visibility: hidden; }
+
+.Logo.Loader-Logo { width: 88px; height: 88px; }
+/* Same proportions and idle motion as the header icon, only larger */
+.Loader-Logo .Ico-Coffee { width: 51px; height: 51px; }
+.Loader-Logo .Ico-Raven { width: 56px; height: 56px; }
+
+/* Starts partway into the idle cycle, so the crow moves during a short load */
+.Loader-Logo .Raven { animation-delay: -2.2s; }
+.Loader-Logo .Raven-Eye { animation-delay: -3.4s; }
+
+.Loader-Bar {
+    width: 140px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--Line);
+}
+
+.Loader-Bar i {
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--Primary-Accent);
+    animation: loading 1.1s ease-in-out infinite;
+}
+
+@keyframes loading { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }

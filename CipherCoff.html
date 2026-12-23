@@ -3,23 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Cipher Coff — Engineer &amp; Software Developer</title>
+    <title>Cipher Coff — Engineer & Software Developer</title>
     <meta name="description" content="Cipher Coff is an engineer and software developer building reliable web products, APIs and infrastructure.">
-    <meta name="theme-color" content="#F4EFE5">
-    <meta property="og:title" content="Cipher Coff — Engineer &amp; Software Developer">
+    <meta name="theme-color" content="#101010">
+    <meta property="og:title" content="Cipher Coff — Engineer & Software Developer">
     <meta property="og:description" content="Engineer and software developer building reliable web products, APIs and infrastructure.">
     <meta property="og:type" content="website">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%23A77B52'/%3E%3Cg fill='none' stroke='%23fff8ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 40h36v18a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z'/%3E%3Cpath d='M64 44h5a8 8 0 0 1 0 16h-5'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" id="Favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%2330231C'/%3E%3Cg fill='none' stroke='%23D8C0A0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 40h36v18a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z'/%3E%3Cpath d='M64 44h5a8 8 0 0 1 0 16h-5M38 24c0 5 4 5 4 10M52 24c0 5 4 5 4 10'/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- Applies the saved theme before the first paint, so the loader starts with the right icon -->
+    <script>
+        try {
+            const theme = localStorage.getItem("theme");
+            if (theme === "gothic" || theme === "dark") document.documentElement.setAttribute("data-theme", "gothic");
+        } catch {}
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Noto+Sans+Arabic:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@400..700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Noto+Sans+Arabic:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@400..700&family=Cormorant+Garamond:wght@500;700&family=Grenze+Gotisch:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
 
     <link rel="stylesheet" href="Styles/styles.css">
 </head>
 <body>
+
+    <!-- Loading Screen -->
+    <div class="Loader" id="Loader" aria-hidden="true">
+        <span class="Logo Loader-Logo">
+            <svg class="Ico-Coffee" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-7z"></path>
+                        <path d="M20 13.5h2a4 4 0 0 1 0 8h-2"></path>
+                        <path class="Steam S1" d="M9 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
+                        <path class="Steam S2" d="M14 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
+                    </svg>
+                    <svg class="Ico-Raven" viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+                        <g class="Raven">
+                            <path d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"></path>
+                            <ellipse class="Raven-Eye" cx="13" cy="7.8" rx="1.1" ry="1.1"></ellipse>
+                        </g>
+                    </svg>
+        </span>
+        <span class="Loader-Bar"><i></i></span>
+    </div>
 
     <!-- App Shell -->
     <div class="Shell">
@@ -128,7 +155,7 @@
                     </div>
                     <div class="Fact">
                         <span data-i18n="fact.experience.label">Experience</span>
-                        <b data-since="2019-02-23">7+ years</b>
+                        <b data-since="2021-02-23">5+ years</b>
                     </div>
                 </dl>
             </section>
@@ -138,14 +165,15 @@
                 <header class="PHead">
                     <div>
                         <p class="Kicker" data-i18n="about.kicker">01 — About</p>
-                        <h2 data-i18n-html="about.title">Think in <em style="color: #8a6a52;">Systems</em>, Build with <em style="color: #b99063;">Intention</em>.</h2>
+                        <h2 data-i18n-html="about.title">Think in <em style="color: var(--Ink);">Systems</em>, Build with <em style="color: var(--Secondary-Accent);">Intention</em>.</h2>
                     </div>
                 </header>
 
                 <div class="About-Grid">
                     <div class="Portrait" aria-hidden="true">
                         <div class="Portrait-Frame">
-                            <img src="Images/Me.png" alt="Me">
+                            <img class="Portrait-Academia" src="Images/Me.png" alt="Me">
+                            <img class="Portrait-Gothic" src="Images/Coff.png" alt="Me">
                         </div>
                     </div>
 
@@ -178,7 +206,7 @@
 
                 <div class="Skill-Grid">
                     <article class="Card Skill">
-                        <h3 data-i18n-html="skill.1.title"><b style="color: #8a6a52;">01</b> - Mathematics</h3>
+                        <h3 data-i18n-html="skill.1.title"><b style="color: var(--Ink);">01</b> - Mathematics</h3>
                         <p data-i18n="skill.1.desc">Exploring mathematical concepts, analytical reasoning, and abstract problem-solving to understand patterns, relationships, and the principles behind complex systems.</p>
                         <ul class="Tags">
                             <li data-i18n="tag.algebra">Algebra</li><li data-i18n="tag.calculus">Calculus</li><li data-i18n="tag.trigonometry">Trigonometry</li><li data-i18n="tag.statistics">Statistics</li><li data-i18n="tag.logic">Mathematical Logic</li>
@@ -186,7 +214,7 @@
                     </article>
 
                     <article class="Card Skill">
-                        <h3 data-i18n-html="skill.2.title"><b style="color: #8a6a52;">02</b> - Engineering</h3>
+                        <h3 data-i18n-html="skill.2.title"><b style="color: var(--Ink);">02</b> - Engineering</h3>
                         <p data-i18n="skill.2.desc">Studying and applying engineering principles to understand, design, and improve systems, considering their structure, functionality, constraints, and interactions.</p>
                         <ul class="Tags">
                             <li data-i18n="tag.systemThinking">System Thinking</li><li data-i18n="tag.electronics">Electronics</li><li data-i18n="tag.mechanics">Mechanics</li><li data-i18n="tag.principles">Engineering Principles</li>
@@ -194,7 +222,7 @@
                     </article>
 
                     <article class="Card Skill">
-                        <h3 data-i18n-html="skill.3.title"><b style="color: #8a6a52;">03</b> - Computational Visualization</h3>
+                        <h3 data-i18n-html="skill.3.title"><b style="color: var(--Ink);">03</b> - Computational Visualization</h3>
                         <p data-i18n="skill.3.desc">Using programming and mathematical methods to transform abstract concepts, data, and computational processes into visual representations, simulations, and interactive experiences.</p>
                         <ul class="Tags">
                             <li data-i18n="tag.sciViz">Scientific Visualization</li><li>Three.js</li><li>OpenGL</li><li>NumPy</li><li>Matplotlib</li>
@@ -202,7 +230,7 @@
                     </article>
 
                     <article class="Card Skill">
-                        <h3 data-i18n-html="skill.4.title"><b style="color: #8a6a52;">04</b> - Programming & Coding</h3>
+                        <h3 data-i18n-html="skill.4.title"><b style="color: var(--Ink);">04</b> - Programming & Coding</h3>
                         <p data-i18n="skill.4.desc">Writing code to develop software, solve computational problems, and interact with technology across both software and hardware environments.</p>
                         <ul class="Tags">
                             <li>Html</li><li>CSS</li><li>Javascript</li><li>Python</li><li>Node.js</li><li>React</li><li>Git & Github</li><li>Java</li><li>C++</li>
@@ -216,7 +244,7 @@
                 <header class="PHead">
                     <div>
                         <p class="Kicker" data-i18n="work.kicker">02 — Selected work</p>
-                        <h2 data-i18n-html="work.title">Ideas <em style="color: #8a6a52;">Engineered</em>, into reality.</h2>
+                        <h2 data-i18n-html="work.title">Ideas <em style="color: var(--Ink);">Engineered</em>, into reality.</h2>
                     </div>
                     <p class="Sub" data-i18n="work.sub">A selection of projects reflecting how I approach products, engineer systems, and refine the details.</p>
                 </header>
@@ -230,20 +258,38 @@
                 </div>
 
                 <div class="Work-Grid">
-                    <article class="Card Project" data-category="websites" style="--card-a:#b99063; --card-b:#8f6240">
+                    <article class="Card Project" data-category="websites" style="--card-a:var(--Secondary-Accent); --card-b:var(--Primary-Accent)">
                         <div class="Project-Cover" aria-hidden="true">
                             <span class="Project-Index">01</span>
                             <span class="Project-Monogram">Study Deck</span>
                         </div>
                         <div class="Project-Body">
                             <div class="Project-Meta"><span data-i18n="proj.1.cat">Website</span><span>2026</span></div>
-                            <h3 data-i18n-html="proj.1.title">Study Deck — Where you meet your <em style="color: #8a6a52;">Academic</em> tools</h3>
+                            <h3 data-i18n-html="proj.1.title">Study Deck — Where you meet your <em style="color: var(--Ink);">Academic</em> tools</h3>
                             <p data-i18n="proj.1.desc">A thoughtfully designed academic workspace that brings essential study tools into one place. Built to make studying more organized, accessible, and focused, without unnecessary distractions.</p>
                             <ul class="Tags">
                                 <li>Html</li><li>CSS</li><li>Javascript</li>
                             </ul>
-                            <a class="Project-Link" href="Work/Projects/StudyDeck/StudyDeck.html" aria-label="Read more about Study Deck project" data-i18n-aria-label="proj.readMoreAria">
-                                <span data-i18n="proj.readMore">Read the case study</span> <span aria-hidden="true">↗</span>
+                            <a class="Project-Link" href="Work/Projects/StudyDeck/StudyDeck.html" aria-label="Read more about Study Deck project" data-i18n-aria-label="proj.1.readMoreAria">
+                                <span data-i18n="proj.1.readMore">Read the case study</span> <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="Card Project" data-category="websites" style="--card-a:var(--Accent); --card-b:var(--Secondary-Accent)">
+                        <div class="Project-Cover" aria-hidden="true">
+                            <span class="Project-Index">02</span>
+                            <span class="Project-Monogram">Compiler</span>
+                        </div>
+                        <div class="Project-Body">
+                            <div class="Project-Meta"><span data-i18n="proj.2.cat">Website</span><span>2026</span></div>
+                            <h3 data-i18n-html="proj.2.title">Compiler — Shape and <em style="color: var(--Ink);">Ideas</em> come alive.</h3>
+                            <p data-i18n="proj.2.desc">An interactive environment where code takes form, ideas come to life, and the boundaries between logic and creation begin to dissolve.</p>
+                            <ul class="Tags">
+                                <li>Html</li><li>CSS</li><li>Javascript</li>
+                            </ul>
+                            <a class="Project-Link" href="Work/Projects/Compiler/Cipher Compiler.html" aria-label="Read more about Compiler project" data-i18n-aria-label="proj.2.readMoreAria">
+                                <span data-i18n="proj.2.readMore">Read the case study</span> <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
@@ -260,7 +306,7 @@
                 <header class="PHead">
                     <div>
                         <p class="Kicker" data-i18n="exp.kicker">03 — Experience</p>
-                        <h2 data-i18n-html="exp.title">A look at the <em style="color: #8a6a52;">Roles</em>, that have shaped my professional journey.</h2>
+                        <h2 data-i18n-html="exp.title">A look at the <em style="color: var(--Ink);">Roles</em>, that have shaped my professional journey.</h2>
                     </div>
                 </header>
 
@@ -373,9 +419,9 @@
                             </span>
                             <div class="CMeta">
                                 <span data-i18n="contact.phoneLabel">Phone</span>
-                                <a href="tel:+201010812402" data-i18n="contact.phoneNone">+201010812402</a>
+                                <a href="tel:+201019976730" data-i18n="contact.phoneNone">+201019976730</a>
                             </div>
-                            <button class="Copy-Btn IconButton" type="button" data-copy="+201010812402" aria-label="Copy phone number" title="Copy phone" data-i18n-aria-label="contact.copyPhoneAria" data-i18n-title="contact.copyPhoneTitle">
+                            <button class="Copy-Btn IconButton" type="button" data-copy="+201019976730" aria-label="Copy phone number" title="Copy phone" data-i18n-aria-label="contact.copyPhoneAria" data-i18n-title="contact.copyPhoneTitle">
                                 <svg class="Ico-Copy" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
                                     <path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path>
@@ -424,28 +470,49 @@
                         <p class="Kicker" data-i18n="writing.kicker">Private</p>
                         <h2 data-i18n="writing.title">Notes on building things</h2>
                     </div>
-                    <p class="Sub" data-i18n-html="writing.sub">Not linked in the nav — open it with <code>#writing</code>.</p>
+                    <p class="Sub" data-i18n-html="writing.sub">Not linked in the nav — open it with #writing.</p>
                 </header>
+
+                <div class="Note-Actions">
+                    <button class="Button" type="button" id="Note-Add" data-i18n="note.add">Add change</button>
+                    <button class="Button Ghost" type="button" id="Note-Import" data-i18n="note.import">Import</button>
+                    <button class="Button Ghost" type="button" id="Note-Export" data-i18n="note.export">Export</button>
+                    <input type="file" id="Note-File" accept=".json,application/json" hidden>
+                </div>
 
                 <ul class="Writing">
                     <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item1.date">Nov 2026</span>
-                            <span class="WTitle" data-i18n="writing.item1.title">Idempotency is a product decision, not a technical one</span>
+                        <a href="Work/Projects/StudyDeck/StudyDeck.html">
+                            <span class="Date" data-i18n="writing.item1.date">Dec 2026</span>
+                            <span class="WTitle" data-i18n="writing.item1.title">Creating "StudyDeck" (Academical App)</span>
                             <span class="Arrow" aria-hidden="true">↗</span>
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <span class="Date" data-i18n="writing.item2.date">Aug 2026</span>
-                            <span class="WTitle" data-i18n="writing.item2.title">The cost of a clever abstraction</span>
+                            <span class="Date" data-i18n="writing.item2.date">Dec 2026</span>
+                            <span class="WTitle" data-i18n="writing.item2.title">Creating my own portfolio</span>
                             <span class="Arrow" aria-hidden="true">↗</span>
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <span class="Date" data-i18n="writing.item3.date">Mar 2026</span>
-                            <span class="WTitle" data-i18n="writing.item3.title">Designing for the network you wish you had</span>
+                            <span class="Date" data-i18n="writing.item3.date">Dec 2026</span>
+                            <span class="WTitle" data-i18n="writing.item3.title">Fix some of the responsive issues -> Cipher Coff Website</span>
+                            <span class="Arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="Date" data-i18n="writing.item4.date">Dec 2026</span>
+                            <span class="WTitle" data-i18n="writing.item4.title">Creating an online compiler (Project) -> Cipher Coff Website</span>
+                            <span class="Arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="Date" data-i18n="writing.item5.date">Dec 2026</span>
+                            <span class="WTitle" data-i18n="writing.item5.title">New theme system, Gothic & Dark Academic, also add some visual depends on the theme -> Cipher Coff Website</span>
                             <span class="Arrow" aria-hidden="true">↗</span>
                         </a>
                     </li>
@@ -458,16 +525,22 @@
         <header class="Topbar Glass" id="Topbar">
             <a class="Brand" id="Brand" href="#home" aria-label="Cipher Coff, home" data-i18n-aria-label="brand.aria">
                 <span class="Logo" id="Logo" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="Ico-Coffee" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-7z"></path>
                         <path d="M20 13.5h2a4 4 0 0 1 0 8h-2"></path>
                         <path class="Steam S1" d="M9 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
                         <path class="Steam S2" d="M14 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
                     </svg>
+                    <svg class="Ico-Raven" viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+                        <g class="Raven">
+                            <path d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"></path>
+                            <ellipse class="Raven-Eye" cx="13" cy="7.8" rx="1.1" ry="1.1"></ellipse>
+                        </g>
+                    </svg>
                 </span>
                 <span class="Brand-Text">
                     <b data-i18n="brand.name">Cipher Coff</b>
-                    <span data-i18n="brand.tagline">Engineer &amp; Developer</span>
+                    <span data-i18n="brand.tagline">Engineer & Developer</span>
                 </span>
             </a>
 
@@ -484,12 +557,11 @@
             <!-- Header Actions -->
             <div class="Header-Actions" id="Header-Actions">
                 <button class="Hdr-Btn" id="Theme-Toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-                    <svg class="Ico-Sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    <svg class="Ico-Book" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 6.5C10 4.8 7 4.5 3 5v14c4-.5 7-.2 9 1.5 2-1.7 5-2 9-1.5V5c-4-.5-7-.2-9 1.5zM12 6.5v14"></path>
                     </svg>
-                    <svg class="Ico-Moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    <svg class="Ico-Crow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6c4 0 7 2 8 5 1-4 5-7 10-7-2 2-2 4-3 6l3 1-4 1c-1 4-4 6-8 6l-5 3 2-5C4 13 5 9 3 6z"></path>
                     </svg>
                 </button>
                 <button class="Hdr-Btn" id="Lang-Toggle" type="button" aria-label="Change language" title="Language">
@@ -508,6 +580,20 @@
         </header>
 
     </div>
+
+    <!-- Add Change Box -->
+    <dialog class="Note-Box Glass" id="Note-Box" aria-labelledby="Note-Heading">
+        <form method="dialog" id="Note-Form">
+            <h3 id="Note-Heading" data-i18n="note.add">Add change</h3>
+            <label><span data-i18n="note.title">Title</span><input name="title" type="text" maxlength="160" required></label>
+            <label><span data-i18n="note.date">Date</span><input name="date" type="date" required></label>
+            <label><span data-i18n="note.link">Link (optional)</span><input name="link" type="text" dir="ltr"></label>
+            <div class="Actions">
+                <button class="Button" type="submit" data-i18n="note.save">Save</button>
+                <button class="Button Ghost" type="button" id="Note-Cancel" data-i18n="note.cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
 
     <!-- Scripts -->
     <script src="Scripts/Language.js"></script> <!-- Language System -->

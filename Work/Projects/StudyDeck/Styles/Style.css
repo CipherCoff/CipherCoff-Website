@@ -2,28 +2,30 @@
 
 /* Light Theme */
 :root {
-    --Misty: #cdc8bf;
-    --Fog: #ebe3d4;
-    --Dune: #d9c5a3;
-    --Clay: #a46f4c;
-    --Ferret: #5b4636;
-    --BG1: var(--User-BG1, var(--Fog));
-    --BG2: var(--User-BG2, var(--Dune));
-    --Accent: var(--User-Accent, #8f6240);
-    --Accent2: var(--User-Accent2, #b99063);
-    --On-Accent: var(--User-On, #fff8ee);
-    --Glass: rgba(255, 251, 243, .55);
-    --Glass2: rgba(255, 251, 243, .82);
-    --Line: rgba(255, 255, 255, .7);
+    --Primary-Background: #ebe3d4;
+    --Secondary-Background: #d9c5a3;
+    --Primary-Accent: #8f6240;
+    --Secondary-Accent: #b99063;
+    --On-Accent: #fff8ee;
     --Text: #3a2d22;
     --Mute: #857b6e;
+    --Plate: #e8dfd0;
+    --Ink: #5C3014;
+    --Primary-Glass: rgba(255, 251, 243, .55);
+    --Secondary-Glass: rgba(255, 251, 243, .82);
+    --Line: rgba(255, 255, 255, .7);
     --Shadow: 0 8px 32px rgba(90, 60, 25, .15);
+    --Shadow-LG: 0 16px 44px rgba(90, 60, 25, .24);
+    --Radius: 20px;
+    --Radius-SM: 14px;
+    --Radius-LG: 26px;
+    --Font-Title: "Cormorant Garamond", "Aref Ruqaa", Georgia, serif;
     --Scrim: rgba(40, 28, 15, .45);
     --L0: rgba(120, 90, 50, .1);
-    --L1: color-mix(in srgb, var(--Accent2) 55%, #fff6e6);
-    --L2: var(--Accent2);
-    --L3: var(--Accent);
-    --L4: color-mix(in srgb, var(--Accent) 72%, #000);
+    --L1: color-mix(in srgb, var(--Secondary-Accent) 55%, #fff6e6);
+    --L2: var(--Secondary-Accent);
+    --L3: var(--Primary-Accent);
+    --L4: color-mix(in srgb, var(--Primary-Accent) 72%, #000);
     --Dir: 1;
     color-scheme: light;
     box-sizing: border-box;
@@ -38,22 +40,29 @@
 
 /* Dark Theme */
 :root[data-theme="dark"] {
-    --BG1: #2a2118;
-    --BG2: #171210;
-    --Accent: var(--User-Accent-Dark, #d9a766);
-    --Accent2: var(--User-Accent2-Dark, #b98a57);
-    --On-Accent: var(--User-On-Dark, #2a1d12);
-    --Glass: rgba(70, 55, 40, .45);
-    --Glass2: rgba(70, 55, 40, .78);
-    --Line: rgba(255, 235, 200, .12);
-    --Text: #f1e6d3;
-    --Mute: #a69b8b;
-    --Shadow: 0 8px 32px rgba(0, 0, 0, .4);
+    --Primary-Background: #101010;
+    --Secondary-Background: #181818;
+    --Primary-Accent: #B0B0B0;
+    --Secondary-Accent: #D8D8D8;
+    --On-Accent: #E2E2E5;
+    --Text: #505050;
+    --Mute: #A5A5AB;
+    --Plate: #1C1C1F;
+    --Ink: #9DB3E3;
+    --Primary-Glass: rgba(36, 36, 40, .55);
+    --Secondary-Glass: rgba(38, 38, 42, .92);
+    --Line: rgba(200, 200, 208, .14);
+    --Shadow: 0 8px 32px rgba(0, 0, 0, .6);
+    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
+    --Radius: 6px;
+    --Radius-SM: 4px;
+    --Radius-LG: 8px;
+    --Font-Title: "Grenze Gotisch", "Aref Ruqaa", Georgia, serif;
     --L0: rgba(255, 235, 200, .08);
-    --L1: color-mix(in srgb, var(--Accent2) 30%, #2a2118);
-    --L2: color-mix(in srgb, var(--Accent2) 62%, #2a2118);
-    --L3: var(--Accent2);
-    --L4: var(--Accent);
+    --L1: color-mix(in srgb, var(--Secondary-Accent) 30%, #2a2118);
+    --L2: color-mix(in srgb, var(--Secondary-Accent) 62%, #2a2118);
+    --L3: var(--Secondary-Accent);
+    --L4: var(--Primary-Accent);
     color-scheme: dark;
 }
 
@@ -70,11 +79,11 @@ html {
 
 a {
     text-decoration: none;
-    color: var(--Accent)
+    color: var(--Primary-Accent)
 }
 
 ::selection {
-    background: color-mix(in srgb, var(--Accent) 35%, transparent);
+    background: color-mix(in srgb, var(--Primary-Accent) 35%, transparent);
 }
 
 body {
@@ -83,9 +92,9 @@ body {
     color: var(--Text);
     overflow-x: hidden;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
-    background: radial-gradient(900px 600px at 10% 0%, var(--BG2), transparent 60%),
-                radial-gradient(800px 600px at 100% 100%, var(--Accent2), transparent 55%),
-                var(--BG1);
+    background: radial-gradient(900px 600px at 10% 0%, var(--Secondary-Background), transparent 60%),
+                radial-gradient(800px 600px at 100% 100%, var(--Secondary-Accent), transparent 55%),
+                var(--Primary-Background);
     background-attachment: fixed;
 }
 
@@ -96,7 +105,6 @@ body {
 }
 
 .Glass {
-    background: var(--Glass);
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--Line);
@@ -119,7 +127,7 @@ h1 .P1 {
 }
 
 h1 .P2 {
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 :root[lang="ar"] h1 .P2 {
@@ -230,11 +238,11 @@ h2 {
 }
 
 .PG.L {
-    fill: var(--Accent2);
+    fill: var(--Secondary-Accent);
 }
 
 .PG.R {
-    fill: var(--Accent);
+    fill: var(--Primary-Accent);
 }
 
 .Lines path {
@@ -252,7 +260,7 @@ h2 {
 }
 
 .TP {
-    fill: var(--Accent);
+    fill: var(--Primary-Accent);
     stroke: #fff;
     stroke-width: .5;
     stroke-opacity: 0;
@@ -261,7 +269,7 @@ h2 {
 
 .Spine {
     fill: none;
-    stroke: var(--BG1);
+    stroke: var(--Primary-Background);
     stroke-width: 1.2;
     stroke-linecap: round;
     opacity: .7;
@@ -287,7 +295,7 @@ nav button {
 }
 
 nav button.On {
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
     box-shadow: 0 2px 10px rgba(90, 60, 25, .12);
 }
@@ -313,7 +321,7 @@ nav button.On {
     padding: 0;
     display: inline-grid;
     place-items: center;
-    color: var(--Accent);
+    color: var(--Primary-Accent);
 }
 
 .Chatic {
@@ -338,7 +346,7 @@ nav button.On {
     height: 48px;
     border: 0;
     border-radius: 14px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     cursor: pointer;
     padding: 0;
     align-items: center;
@@ -416,7 +424,7 @@ nav button.On {
 .Cup {
     width: 22px;
     height: 22px;
-    color: var(--Accent);
+    color: var(--Primary-Accent);
     transform-box: fill-box;
     transform-origin: center;
 }
@@ -429,24 +437,23 @@ nav button.On {
 .Button {
     position: relative;
     overflow: hidden;
-    font: inherit;
     font-size: 14px;
     font-weight: 600;
     border: 0;
     cursor: pointer;
     border-radius: 14px;
     padding: 9px 16px;
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
 .Button.Ghost {
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
 }
 
 .Button.Danger {
-    background: var(--Clay);
+    background: var(--Secondary-Accent);
     color: #fff8ee;
 }
 
@@ -509,7 +516,7 @@ textarea {
     padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Text);
     transition: border-color .2s, box-shadow .2s, background .2s;
 }
@@ -529,8 +536,8 @@ input:focus,
 textarea:focus,
 .Pick:focus-visible {
     outline: none;
-    border-color: var(--Accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--Accent) 25%, transparent);
+    border-color: var(--Primary-Accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--Primary-Accent) 25%, transparent);
 }
 
 input[type=number] {
@@ -548,7 +555,7 @@ input[type=number]::-webkit-outer-spin-button {
 .SEG button:focus-visible,
 .SC:focus-visible,
 nav button:focus-visible {
-    outline: 2px solid var(--Accent);
+    outline: 2px solid var(--Primary-Accent);
     outline-offset: 2px;
 }
 
@@ -559,7 +566,7 @@ nav button:focus-visible {
     gap: 4px;
     padding: 4px;
     border-radius: 14px;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -576,7 +583,7 @@ nav button:focus-visible {
 }
 
 .SEG button.On {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
@@ -588,7 +595,7 @@ nav button:focus-visible {
     padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Text);
     cursor: pointer;
 }
@@ -598,7 +605,7 @@ nav button:focus-visible {
     margin-top: 10px;
     padding: 12px;
     border-radius: 16px;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -623,8 +630,8 @@ nav button:focus-visible {
 }
 
 .DPD.Out { opacity: .35; }
-.DPD.Today { outline: 1.5px solid var(--Accent); }
-.DPD.Sel { background: var(--Accent); color: var(--On-Accent); }
+.DPD.Today { outline: 1.5px solid var(--Primary-Accent); }
+.DPD.Sel { background: var(--Primary-Accent); color: var(--On-Accent); }
 
 .Chips {
     display: flex;
@@ -638,7 +645,7 @@ nav button:focus-visible {
     font-size: 12px;
     font-weight: 600;
     border: 1px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Text);
     padding: 4px 11px;
     border-radius: 99px;
@@ -647,7 +654,7 @@ nav button:focus-visible {
 
 .SC.Next,
 .SC.On {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
@@ -689,13 +696,13 @@ nav button:focus-visible {
     padding-inline: 6px 12px;
     border-radius: 99px;
     border: 2px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Text);
     cursor: pointer;
 }
 
 .Palette.On {
-    border-color: var(--Accent);
+    border-color: var(--Primary-Accent);
 }
 
 .Palette i {
@@ -731,7 +738,7 @@ nav button:focus-visible {
     padding: 7px 9px;
     border-radius: 12px;
     border: 2px solid var(--Line);
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     color: var(--Text);
     cursor: pointer;
     min-width: 0;
@@ -752,8 +759,8 @@ nav button:focus-visible {
 }
 
 .Role.On {
-    border-color: var(--Accent);
-    background: var(--Glass2);
+    border-color: var(--Primary-Accent);
+    background: var(--Secondary-Glass);
     box-shadow: 0 2px 10px rgba(90, 60, 25, .12);
 }
 
@@ -762,7 +769,7 @@ nav button:focus-visible {
     padding: 14px;
     border-radius: 16px;
     border: 1px solid var(--Line);
-    background: linear-gradient(135deg, var(--BG1), var(--BG2));
+    background: linear-gradient(135deg, var(--Primary-Background), var(--Secondary-Background));
     color: var(--Text);
 }
 
@@ -804,7 +811,7 @@ nav button:focus-visible {
     gap: 12px;
     padding: 14px;
     border-radius: 18px;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -905,7 +912,7 @@ nav button:focus-visible {
     font-weight: 600;
     z-index: 60;
     transition: opacity .3s, transform .3s;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -926,7 +933,7 @@ nav button:focus-visible {
     border-radius: 14px;
     cursor: pointer;
     margin-bottom: 6px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -939,7 +946,7 @@ nav button:focus-visible {
     width: 22px;
     height: 22px;
     border-radius: 7px;
-    border: 2px solid var(--Accent2);
+    border: 2px solid var(--Secondary-Accent);
     flex: none;
     display: grid;
     place-items: center;
@@ -1057,7 +1064,7 @@ nav button:focus-visible {
     border-radius: 14px;
     padding: 6px;
     cursor: pointer;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     display: flex;
     flex-direction: column;
@@ -1065,8 +1072,8 @@ nav button:focus-visible {
 }
 
 .Day.Out { opacity: .4; }
-.Day.Sel { outline: 2px solid var(--Accent); }
-.Day.Drop { outline: 2px dashed var(--Accent); background: var(--Glass); }
+.Day.Sel { outline: 2px solid var(--Primary-Accent); }
+.Day.Drop { outline: 2px dashed var(--Primary-Accent); background: var(--Primary-Glass); }
 
 .Dnum {
     font-size: 12px;
@@ -1080,7 +1087,7 @@ nav button:focus-visible {
 }
 
 .Day.Today .Dnum {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
@@ -1280,7 +1287,7 @@ nav button:focus-visible {
 
 .Brow.Selrow {
     background: var(--L0);
-    outline: 1.5px solid var(--Accent);
+    outline: 1.5px solid var(--Primary-Accent);
 }
 
 .Board.Fresh {
@@ -1303,7 +1310,7 @@ nav button:focus-visible {
 .Chap {
     padding: 12px;
     border-radius: 16px;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
     margin-bottom: 12px;
 }
@@ -1349,7 +1356,7 @@ nav button:focus-visible {
     font-size: 11px;
     font-weight: 700;
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     color: var(--Text);
     border-radius: 8px;
     padding: 3px 8px;
@@ -1364,7 +1371,7 @@ nav button:focus-visible {
     padding: 0;
     border-radius: 8px;
     border: 1px solid var(--Line);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     cursor: pointer;
     flex: none;
 }
@@ -1398,7 +1405,7 @@ nav button:focus-visible {
 .Lbox {
     padding: 9px;
     border-radius: 12px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     display: flex;
     flex-direction: column;
@@ -1477,7 +1484,7 @@ nav button:focus-visible {
 .Banner {
     height: auto;
     aspect-ratio: 4/1;
-    background: linear-gradient(120deg, var(--Accent2), var(--Accent)) center/cover;
+    background: linear-gradient(120deg, var(--Secondary-Accent), var(--Primary-Accent)) center/cover;
 }
 
 .Hero-Body {
@@ -1493,7 +1500,7 @@ nav button:focus-visible {
     height: 104px;
     font-size: 38px;
     margin-top: -52px;
-    border: 4px solid var(--BG1);
+    border: 4px solid var(--Primary-Background);
     box-shadow: var(--Shadow);
 }
 
@@ -1549,7 +1556,7 @@ nav button:focus-visible {
 }
 
 .Ring .RT { stroke: var(--L0); }
-.Ring .RF { stroke: var(--Accent); stroke-linecap: round; transition: stroke-width .25s; }
+.Ring .RF { stroke: var(--Primary-Accent); stroke-linecap: round; transition: stroke-width .25s; }
 
 .Ring b {
     position: absolute;
@@ -1577,7 +1584,7 @@ nav button:focus-visible {
 .Fact {
     padding: 10px 12px;
     border-radius: 14px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
 }
 
@@ -1630,7 +1637,7 @@ nav button:focus-visible {
     width: 100%;
     max-width: 480px;
     padding: 22px;
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     max-height: 90vh;
     overflow: auto;
     transform: translateY(26px) scale(.97);
@@ -1677,7 +1684,7 @@ nav button:focus-visible {
     display: inline-grid;
     place-items: center;
     flex: none;
-    background: var(--Accent2);
+    background: var(--Secondary-Accent);
     color: var(--On-Accent);
     font-weight: 700;
     font-size: 14px;
@@ -1723,7 +1730,7 @@ nav button:focus-visible {
     aspect-ratio: 4/1;
     border-radius: 14px;
     margin-bottom: 10px;
-    background: linear-gradient(120deg, var(--Accent2), var(--Accent)) center/cover;
+    background: linear-gradient(120deg, var(--Secondary-Accent), var(--Primary-Accent)) center/cover;
     border: 1px solid var(--Line);
     cursor: grab;
     touch-action: none;
@@ -1741,12 +1748,12 @@ nav button:focus-visible {
     border-radius: 14px;
     margin-bottom: 6px;
     cursor: pointer;
-    background: var(--Glass);
+    background: var(--Primary-Glass);
     border: 1px solid var(--Line);
 }
 
 .Prow.On {
-    background: var(--Accent);
+    background: var(--Primary-Accent);
     color: var(--On-Accent);
 }
 
@@ -1781,10 +1788,10 @@ nav button:focus-visible {
 /* Scrollbar */
 *::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--Accent2) 65%, transparent); border: 3px solid transparent; background-clip: padding-box; border-radius: 99px; }
-*::-webkit-scrollbar-thumb:hover { background: var(--Accent); background-clip: padding-box; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--Secondary-Accent) 65%, transparent); border: 3px solid transparent; background-clip: padding-box; border-radius: 99px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--Primary-Accent); background-clip: padding-box; }
 *::-webkit-scrollbar-corner { background: transparent; }
-@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--Accent2) transparent; } }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--Secondary-Accent) transparent; } }
 
 #Tip {
     position: fixed;
@@ -1799,7 +1806,7 @@ nav button:focus-visible {
     line-height: 1.4;
     pointer-events: none;
     color: var(--Text);
-    background: var(--Glass2);
+    background: var(--Secondary-Glass);
     border: 1px solid var(--Line);
     box-shadow: var(--Shadow);
     backdrop-filter: blur(14px);
@@ -1857,12 +1864,12 @@ body::after {
     filter: blur(70px);
     opacity: .4;
     pointer-events: none;
-    background: var(--Accent2);
+    background: var(--Secondary-Accent);
     animation: drift 24s ease-in-out infinite alternate;
 }
 
 body::before { top: -120px; inset-inline-start: -120px; }
-body::after { bottom: -140px; inset-inline-end: -100px; background: var(--Accent); animation-delay: -10s; animation-direction: alternate-reverse; }
+body::after { bottom: -140px; inset-inline-end: -100px; background: var(--Primary-Accent); animation-delay: -10s; animation-direction: alternate-reverse; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes cellin { from { opacity: 0; transform: scale(.6); } }
@@ -1885,11 +1892,11 @@ body::after { bottom: -140px; inset-inline-end: -100px; background: var(--Accent
 }
 
 @keyframes pagetone {
-    0%, 50% { fill: var(--Accent); stroke-opacity: 0; }
-    58% { fill: color-mix(in srgb, var(--Accent) 70%, #fff); stroke-opacity: .7; }
-    65% { fill: color-mix(in srgb, var(--Accent2) 45%, #fff); stroke-opacity: .9; }
-    73% { fill: color-mix(in srgb, var(--Accent2) 75%, #fff); stroke-opacity: .7; }
-    82%, 100% { fill: var(--Accent2); stroke-opacity: 0; }
+    0%, 50% { fill: var(--Primary-Accent); stroke-opacity: 0; }
+    58% { fill: color-mix(in srgb, var(--Primary-Accent) 70%, #fff); stroke-opacity: .7; }
+    65% { fill: color-mix(in srgb, var(--Secondary-Accent) 45%, #fff); stroke-opacity: .9; }
+    73% { fill: color-mix(in srgb, var(--Secondary-Accent) 75%, #fff); stroke-opacity: .7; }
+    82%, 100% { fill: var(--Secondary-Accent); stroke-opacity: 0; }
 }
 
 @media (hover: hover) {
@@ -1901,7 +1908,7 @@ body::after { bottom: -140px; inset-inline-end: -100px; background: var(--Accent
     :root[dir="rtl"] .Button:hover::before { transform: translateX(-130%); }
     .Button:active { transform: scale(.96); }
     .Chip:hover, .Pill:hover, .SC:hover { transform: scale(1.06); }
-    .SC:hover { background: var(--Accent); color: var(--On-Accent); }
+    .SC:hover { background: var(--Primary-Accent); color: var(--On-Accent); }
     .MC:hover, .WD:hover, .Heat i:hover, .DPD:hover { transform: scale(1.1); position: relative; z-index: 1; }
     .DPD:hover { background: var(--L0); }
     .AV:hover { transform: rotate(-6deg) scale(1.08); }
@@ -1910,7 +1917,7 @@ body::after { bottom: -140px; inset-inline-end: -100px; background: var(--Accent
     .Palette:hover, .Swatches button:hover, .Role:hover { transform: scale(1.08); }
     .Shades button:hover { transform: scale(1.12); }
     .Ringcard:hover .RF { stroke-width: 12; }
-    nav button::after { content: ""; position: absolute; inset-inline: 26%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--Accent); transform: scaleX(0); transition: transform .25s; }
+    nav button::after { content: ""; position: absolute; inset-inline: 26%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--Primary-Accent); transform: scaleX(0); transition: transform .25s; }
     nav button:hover::after { transform: scaleX(1); }
     nav button.On::after { display: none; }
 }
@@ -1961,7 +1968,7 @@ input, textarea, .TT, .Lname, .Cname, .Pill span { unicode-bidi: plaintext; }
         min-width: 220px;
         padding: 10px;
         border-radius: 18px;
-        background: var(--Glass2);
+        background: var(--Secondary-Glass);
         border: 1px solid var(--Line);
         box-shadow: var(--Shadow);
         backdrop-filter: blur(18px);
@@ -2001,7 +2008,7 @@ input, textarea, .TT, .Lname, .Cname, .Pill span { unicode-bidi: plaintext; }
     .Task .TT { flex: 1 1 calc(100% - 40px); }
     .Task .Tag { display: none; }
     .Meta { flex: 1 1 100%; padding-inline-start: 34px; }
-    .Hero-Body { flex-direction: column; align-items: center; text-align: center; padding: 0 16px 18px; overflow: hidden; }
+    .Hero-Body { flex-direction: column; align-items: center; text-align: center; padding: 0 16px 18px; }
     .Hero-Text { flex: none; width: 100%; min-width: 0; }
     .Hero-Actions { justify-content: center; }
     .AV.XL { width: 84px; height: 84px; font-size: 30px; margin-top: -42px; }
@@ -2017,6 +2024,7 @@ input, textarea, .TT, .Lname, .Cname, .Pill span { unicode-bidi: plaintext; }
     .Modal { align-items: flex-end; padding: 0; }
     .Sheet, .Sheet.Wide { max-width: none; border-radius: 22px 22px 0 0; max-height: 92vh; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
     input, textarea { font-size: 16px; }
+    .Banner { border-top-left-radius: 25px; border-top-right-radius: 25px; }
     .FAB { inset-inline-end: 14px; padding: 12px 20px; }
     .Row .Button { flex: 1; }
     .App-footer { font-size: 14px; }
