@@ -25,7 +25,7 @@ const ReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Translations
 const I18N = {
     en: {
-        "app.title": "Obsidian", "app.theme": "Theme", "app.lang": "العربية",
+        "app.title": "Obsidian", "footer.by": "Developed by", "developer": "Cipher Coff", "app.theme": "Theme", "app.lang": "العربية",
         "panel.kicker": "01 — MATCH", "moves.kicker": "02 — RECORD",
         "mode.label": "Opponent", "mode.human": "Two players", "mode.engine": "Computer (black)",
         "game.new": "New game", "game.undo": "Undo", "game.flip": "Flip board", "pgn.copy": "Copy PGN", "pgn.done": "Copied", "pgn.fail": "Copy failed",
@@ -36,7 +36,7 @@ const I18N = {
         "piece.b": "bishop", "piece.n": "knight", "piece.p": "pawn"
     },
     ar: {
-        "app.title": "أوبسيديان", "app.theme": "المظهر", "app.lang": "English",
+        "app.title": "أوبسيديان", "footer.by": "تطوير", "developer": "سايفر كوف", "app.theme": "المظهر", "app.lang": "English",
         "panel.kicker": "01 — المباراة", "moves.kicker": "02 — السجل",
         "mode.label": "الخصم", "mode.human": "لاعبان", "mode.engine": "الحاسوب (الأسود)",
         "game.new": "مباراة جديدة", "game.undo": "تراجع", "game.flip": "اقلب الرقعة", "pgn.copy": "انسخ PGN", "pgn.done": "تم النسخ", "pgn.fail": "تعذر النسخ",

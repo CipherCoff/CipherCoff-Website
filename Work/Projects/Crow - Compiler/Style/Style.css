@@ -45,6 +45,7 @@
 
 *, *::before, *::after {
     box-sizing: inherit;
+    user-select: none;
 }
 
 body {
@@ -72,7 +73,7 @@ header {
 
 h1 {
     margin: 0;
-    font: 600 2rem/1.3 var(--Font-Display);
+    font: 600 clamp(2rem, 4vw, 2.6rem)/1.3 var(--Font-Display);
     color: var(--Heading-Text);
 }
 
@@ -155,11 +156,11 @@ button:active:enabled {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    height: 65vh;
-    min-height: 360px;
+    height: clamp(360px, 68vh, 760px);
     background: var(--Primary-Glass);
     border: 1px solid var(--Border-Hairline);
     border-radius: 8px;
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow: var(--Shadow-Soft);
     overflow: hidden;
@@ -285,7 +286,107 @@ iframe {
     animation: Cup-Flip .9s cubic-bezier(.3, .7, .3, 1);
 }
 
+/* Crow */
+.Crow-Icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--Heading-Text);
+}
+
+:root:lang(ar) .Crow-Icon { order: 1; }
+:root:lang(ar) .Stage-Badge { order: 2; }
+
+.Crow-Legs { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.Crow-Eye { fill: var(--Primary-Background); transform-origin: 46px 18px; animation: Crow-Blink 4.3s infinite; }
+.Crow-Wing { stroke: var(--Primary-Background); stroke-width: 2; }
+.Crow-Bird { transform-origin: 35px 49px; animation: Crow-Breathe 3.2s ease-in-out infinite; }
+.Crow-Head { transform-origin: 40px 29px; animation: Crow-Look 7s var(--Ease) infinite; }
+.Crow-Tail { transform-origin: 24px 42px; animation: Crow-Flick 5.5s ease-in-out infinite; }
+
+/* Surface Details */
+header {
+    padding-block: .5rem 1rem;
+    border-bottom: 1px solid var(--Border-Hairline);
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 0, var(--Primary-Glass), transparent 55%),
+        radial-gradient(ellipse at 90% 100%, var(--Primary-Glass), transparent 50%),
+        var(--Primary-Background);
+    background-attachment: fixed;
+}
+
+.Box-Head {
+    background: linear-gradient(var(--Border-Hairline), transparent);
+}
+
+.Editor { caret-color: var(--Primary-Accent); }
+.Editor, .Terminal { scrollbar-width: thin; scrollbar-color: var(--Primary-Accent) transparent; }
+
+.Box:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, .38); }
+.Box { transition: border-color .3s, box-shadow .3s; }
+
+.Site-Footer {
+    max-width: 1248px;
+    margin: auto;
+    border-top: 1px solid var(--Border-Hairline);
+}
+
+/* Tabs */
+.Tabs {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    padding: .3rem;
+    border: 1px solid var(--Border-Hairline);
+    border-radius: 28px;
+    background: var(--Secondary-Background);
+}
+
+.Tabs button,
+.Tabs button[aria-selected="true"] {
+    position: relative;
+    background: transparent;
+}
+
+.Tabs button { border-color: transparent; }
+.Tabs button[aria-selected="true"] { color: var(--Text-On-Accent); }
+
+.Tab-Indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: var(--Primary-Accent);
+    transition: transform .35s var(--Ease), width .35s var(--Ease);
+}
+
 /* Animations */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: .35s;
+}
+
+@keyframes Crow-Breathe {
+    50% { transform: translateY(-1px) scale(1.02); }
+}
+
+@keyframes Crow-Look {
+    0%, 55%, 100% { transform: rotate(0); }
+    60%, 70% { transform: rotate(-12deg); }
+    76%, 82% { transform: rotate(10deg); }
+}
+
+@keyframes Crow-Flick {
+    0%, 86%, 94%, 100% { transform: rotate(0); }
+    90%, 97% { transform: rotate(9deg); }
+}
+
+@keyframes Crow-Blink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(.1); }
+}
 header,
 .Tabs,
 .Box {

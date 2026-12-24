@@ -36,6 +36,10 @@
     box-sizing: border-box;
 }
 
+* {
+    user-select: none;
+}
+
 body {
     min-height: 100vh;
     max-width: 1060px;
@@ -311,4 +315,72 @@ body {
     color: var(--Primary-Accent);
     border: 1px solid var(--Primary-Accent);
     border-radius: 999px;
+}
+
+/* Brand Icon */
+.Brand-Icon {
+    width: 1em;
+    margin-inline-end: 6px;
+    vertical-align: -0.12em;
+    fill: none;
+    stroke: var(--Primary-Accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Release Tag Pulse */
+.Brand-Tag { animation: Tag-Pulse 2s ease-out infinite; }
+
+@keyframes Tag-Pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 60%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Brand-Tag { animation: none; }
+}
+
+/* Developer Credit */
+.Footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: 32px;
+    padding-block-start: 12px;
+    color: var(--Secondary-Text);
+    border-block-start: 1px solid var(--Line);
+}
+
+.Developer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--Primary-Accent);
+    text-decoration: none;
+}
+
+.Developer bdi {
+    color: var(--Primary-Text);
+}
+
+.Ico-Coffee {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Idle: rising steam */
+.Steam { animation: Steam 2.6s ease-in-out infinite; }
+.Steam.S2 { animation-delay: .9s; }
+
+@keyframes Steam { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .Steam { animation: none; }
 }

@@ -66,6 +66,23 @@ let escaped = false;
 
 for (const key in Code) Code[key] = get("code." + key) ?? Code[key];
 
+// Motion
+const Indicator = document.querySelector(".Tab-Indicator");
+
+function moveIndicator() {
+    const Active = document.querySelector('[data-tab][aria-selected="true"]');
+    if (!Active || !Indicator) return;
+    Indicator.style.width = Active.offsetWidth + "px";
+    Indicator.style.height = Active.offsetHeight + "px";
+    Indicator.style.transform = `translate(${Active.offsetLeft}px, ${Active.offsetTop}px)`;
+}
+
+function withTransition(update) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduced) return update();
+    document.startViewTransition(update);
+}
+
 // Output & Views
 function print(text, className = "") {
     const Line = document.createElement("span");
@@ -91,6 +108,7 @@ function showTab(tab) {
     Editor.classList.add("Is-Entering");
     Editor.setAttribute("aria-label", tab);
     Tabs.forEach((Tab) => Tab.setAttribute("aria-selected", Tab.dataset.tab === tab));
+    moveIndicator();
 }
 
 function applyLanguage() {
@@ -98,6 +116,7 @@ function applyLanguage() {
     document.documentElement.dir = uiLang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach((El) => El.textContent = STRINGS[uiLang][El.dataset.i18n]);
     $("Lang-Button").textContent = uiLang === "ar" ? "English" : "العربية";
+    moveIndicator();
 }
 
 // Runners
@@ -203,7 +222,7 @@ $("Clear-Button").onclick = () => { cancelInput?.(); Terminal.textContent = ""; 
 $("Terminal-Tab").onclick = () => showOutput("terminal");
 $("Preview-Tab").onclick = () => showOutput("preview");
 $("Lang-Button").onclick = () => { uiLang = uiLang === "en" ? "ar" : "en"; set("lang", uiLang);
-    applyLanguage();
+    withTransition(applyLanguage);
     const Cup = $("Coffee-Cup");
     Cup.classList.remove("Is-Flipping");
     void Cup.getBoundingClientRect();
@@ -211,7 +230,7 @@ $("Lang-Button").onclick = () => { uiLang = uiLang === "en" ? "ar" : "en"; set("
 };
 $("Theme-Button").onclick = () => {
     const theme = document.documentElement.dataset.theme === "cold" ? "warm" : "cold";
-    document.documentElement.dataset.theme = theme;
+    withTransition(() => { document.documentElement.dataset.theme = theme; });
     set("theme", theme);
 };
 
@@ -220,3 +239,7 @@ document.documentElement.dataset.theme = get("theme") || "warm";
 applyLanguage();
 showTab("python");
 showOutput("terminal");
+
+// Keeps the indicator aligned after font loading, wrapping and resizing
+const TabObserver = new ResizeObserver(moveIndicator);
+[$("Language-Tabs"), ...Tabs].forEach((El) => TabObserver.observe(El));
