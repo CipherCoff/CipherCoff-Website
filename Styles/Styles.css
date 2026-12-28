@@ -2025,67 +2025,10 @@ h1, h2, h3 { font-family: var(--Font-Title); }
 }
 
 /* Project preview */
-.Preview {
-    margin: auto;
-    width: min(1000px, 92vw);
-    height: min(720px, 88vh);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--Mute);
-}
-.Preview[open] { display: flex; flex-direction: column; gap: 12px; }
-.Preview::backdrop {
-    background: rgba(0, 0, 0, .45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-.Preview-Box {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid var(--Text);
-    background: var(--Secondary-Background);
-}
-.Preview-Bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; }
-.Preview-Frame { flex: 1; min-height: 0; }
-.Preview-Frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
-.Preview-Btn {
-    align-self: center;
-    padding: 10px 22px;
-    border: 1px solid var(--Text);
-    border-radius: 8px;
-    background: var(--Secondary-Background);
-    color: var(--Mute);
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-.Preview-Bar .Preview-Btn { padding: 4px 12px; }
 
 /* Preview motion: the box rises first, the button follows */
-.Preview[open] .Preview-Box { animation: preview-in .45s cubic-bezier(.2, .9, .3, 1.15) both; }
-.Preview[open] > a.Preview-Btn { animation: preview-btn-in .4s .28s ease-out both; }
-.Preview[open]::backdrop { animation: preview-fade .35s ease both; }
-.Preview.Is-Closing .Preview-Box,
-.Preview.Is-Closing > a.Preview-Btn { animation: preview-out .22s ease-in forwards; }
-.Preview.Is-Closing::backdrop { animation: preview-fade .22s ease reverse forwards; }
 
-.Preview-Btn { transition: translate .2s, box-shadow .2s, border-color .2s; }
-.Preview-Btn:hover,
-.Preview-Btn:focus-visible { translate: 0 -3px; border-color: var(--Mute); box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
-.Preview-Btn:active { translate: 0 0; box-shadow: none; }
 
-@keyframes preview-in { from { opacity: 0; transform: translateY(28px) scale(.94); } }
-@keyframes preview-btn-in { from { opacity: 0; transform: translateY(-14px); } }
-@keyframes preview-out { to { opacity: 0; transform: translateY(18px) scale(.96); } }
-@keyframes preview-fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-    .Preview *, .Preview::backdrop { animation: none !important; transition: none !important; }
-}
 
 /* Section text reveal (Scripts/Reveal.js) */
 

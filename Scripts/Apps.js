@@ -1,0 +1,124 @@
+// Cipher Coff — Terminal, Context Menu, Clock
+(() => {
+    const byId = (id) => document.getElementById(id);
+    const Root = document.documentElement;
+    const APPS = ["home", "about", "work", "experience", "contact"];
+    const langToggle = () => document.querySelector('[id^="Lang"]');
+
+    // Terminal
+    const Term = document.createElement("div");
+    Term.className = "Terminal";
+    Term.innerHTML = `<div aria-live="polite"></div><label>cipher@coff:~$ <input type="text" autocomplete="off" spellcheck="false" aria-label="Command"></label>`;
+    const Log = Term.firstElementChild;
+    const Input = Term.querySelector("input");
+    const Win = Desktop.app("terminal", Term);
+    const history = [];
+    let cursor = 0;
+
+    const print = (text) => {
+        const line = document.createElement("p");
+        line.textContent = text;
+        Log.append(line);
+    };
+    const openTerminal = () => {
+        Desktop.show(Win);
+        Input.focus({ preventScroll: true });
+    };
+
+    const COMMANDS = {
+        help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\ntheme           switch light / dark\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
+        ls: () => print([...APPS, ...[...document.querySelectorAll(".Project-Monogram")].map((el) => `"${el.textContent.trim()}"`)].join("  ")),
+        open: (arg) => {
+            const name = arg.replace(/"/g, "").toLowerCase();
+            if (APPS.includes(name)) return Desktop.open(name);
+            const card = [...document.querySelectorAll(".Project")].find((el) => el.querySelector(".Project-Monogram")?.textContent.trim().toLowerCase() === name);
+            if (card) return card.querySelector(".Project-Link").click();
+            print(`open: no such app: ${arg || "(none)"}`);
+        },
+        theme: () => byId("Theme-Toggle").click(),
+        lang: () => langToggle()?.click(),
+        whoami: () => print("Cipher Coff — Engineer & Developer"),
+        date: () => print(new Date().toString()),
+        echo: (arg) => print(arg),
+        clear: () => Log.replaceChildren(),
+        exit: () => Desktop.act(Win, "close")
+    };
+
+    print("Cipher Coff shell. Type 'help'.");
+    Input.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+            event.preventDefault();
+            cursor = Math.min(Math.max(cursor + (event.key === "ArrowUp" ? -1 : 1), 0), history.length);
+            Input.value = history[cursor] || "";
+        }
+        if (event.key !== "Enter") return;
+        const line = Input.value.trim();
+        Input.value = "";
+        if (!line) return;
+        cursor = history.push(line);
+        print(`$ ${line}`);
+        const [command, ...rest] = line.split(/\s+/);
+        if (Object.hasOwn(COMMANDS, command)) COMMANDS[command](rest.join(" "));
+        else print(`command not found: ${command}`);
+        Term.scrollTop = Term.scrollHeight;
+    });
+    Term.addEventListener("click", () => Input.focus({ preventScroll: true }));
+
+    // Context Menu
+    const Menu = document.createElement("div");
+    Menu.className = "Menu";
+    Menu.hidden = true;
+    Menu.setAttribute("role", "menu");
+    document.body.append(Menu);
+    const hide = () => (Menu.hidden = true);
+
+    document.addEventListener("contextmenu", (event) => {
+        // Links, fields, selected text and Shift+click keep the browser menu
+        if (event.shiftKey || event.target.closest("a, input, textarea") || String(getSelection())) return;
+        event.preventDefault();
+        const ar = Root.lang === "ar";
+        const win = event.target.closest(".Window");
+        const items = [
+            ...(win ? [
+                [ar ? "تصغير" : "Minimize", () => Desktop.act(win, "min")],
+                [ar ? "تكبير / استعادة" : "Maximize / Restore", () => Desktop.act(win, "max")],
+                [ar ? "إغلاق النافذة" : "Close window", () => Desktop.act(win, "close")]
+            ] : []),
+            [ar ? "فتح الطرفية" : "Open terminal", openTerminal],
+            [ar ? "تبديل المظهر" : "Switch theme", COMMANDS.theme],
+            [ar ? "English" : "العربية", COMMANDS.lang],
+            [ar ? "إغلاق كل النوافذ" : "Close all windows", Desktop.closeAll]
+        ];
+        Menu.replaceChildren(...items.map(([label, run]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.setAttribute("role", "menuitem");
+            button.textContent = label;
+            button.addEventListener("click", () => { hide(); run(); });
+            return button;
+        }));
+        Menu.hidden = false;
+        Menu.style.left = `${Math.min(event.clientX, innerWidth - Menu.offsetWidth - 8)}px`;
+        Menu.style.top = `${Math.min(event.clientY, innerHeight - Menu.offsetHeight - 8)}px`;
+        Menu.firstElementChild.focus();
+    });
+    document.addEventListener("pointerdown", (event) => { if (!Menu.contains(event.target)) hide(); });
+    window.addEventListener("blur", hide);
+    window.addEventListener("resize", hide);
+    Menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") return hide();
+        const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const list = [...Menu.children];
+        list[(list.indexOf(document.activeElement) + step + list.length) % list.length].focus();
+    });
+
+    // Menu Bar Clock
+    const Clock = document.createElement("time");
+    Clock.className = "Clock";
+    byId("Theme-Toggle").before(Clock);
+    const tick = () => (Clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+    tick();
+    setInterval(tick, 10000);
+})();

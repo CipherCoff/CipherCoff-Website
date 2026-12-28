@@ -2,14 +2,12 @@
 
 // DOM Elements
 const Tabs = [...document.querySelectorAll(".Tab")];
-const Views = [...document.querySelectorAll(".View")];
 const Nav = document.getElementById("Primary-Nav");
 const Burger = document.getElementById("Burger");
 const HeroPlot = document.querySelector(".HV-Plot");
 
 // Helpers
 const getView = (name) => document.getElementById(`View-${name.charAt(0).toUpperCase() + name.slice(1)}`);
-const visibleTabs = () => Tabs.filter((tab) => !tab.hidden);
 
 // Reads the active language straight from <html>, so it is safe to call at any point
 const currentLang = () => document.documentElement.getAttribute("lang") || "en";
@@ -128,34 +126,11 @@ function playHeroPlot() {
 }
 
 // View Switching
-function showView(name, { focus = false, updateHash = true } = {}) {
-    const target = getView(name);
-    if (!target) return;
-
-    Tabs.forEach((tab) => {
-        const selected = tab.dataset.tab === name;
-        tab.setAttribute("aria-selected", selected);
-        tab.tabIndex = selected && !tab.hidden ? 0 : -1;
-        if (selected && focus) tab.focus();
-    });
-
-    Views.forEach((view) => {
-        if (view !== target) {
-            view.classList.remove("Active");
-            view.hidden = true;
-            return;
-        }
-        view.hidden = false;
-
-        view.classList.remove("Active");
-        void view.offsetWidth;
-        view.classList.add("Active");
-        view.scrollTop = 0;
-    });
-
+function showView(name, { updateHash = true } = {}) {
+    if (!getView(name)) return;
+    Desktop.open(name);
     setMenuOpen(false);
     if (name === "home") playHeroPlot();
-    if (updateHash) history.replaceState(null, "", `#${name}`);
 }
 
 // Hash Routing
@@ -166,43 +141,9 @@ function viewNameFromHash() {
 
 // Tab Events
 Tabs.forEach((tab) => {
-    tab.addEventListener("click", () => showView(tab.dataset.tab));
-
-    // Keyboard Navigation
-    tab.addEventListener("keydown", (event) => {
-        const list = visibleTabs();
-        const index = list.indexOf(tab);
-        if (index === -1) return;
-
-        // Arrow keys mirror in right-to-left languages
-        const rtl = document.documentElement.getAttribute("dir") === "rtl";
-        let key = event.key;
-        if (rtl && (key === "ArrowLeft" || key === "ArrowRight")) {
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        }
-
-        let next;
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowDown":
-                next = (index + 1) % list.length;
-                break;
-            case "ArrowLeft":
-            case "ArrowUp":
-                next = (index - 1 + list.length) % list.length;
-                break;
-            case "Home":
-                next = 0;
-                break;
-            case "End":
-                next = list.length - 1;
-                break;
-            default:
-                return;
-        }
-
-        event.preventDefault();
-        showView(list[next].dataset.tab, { focus: true });
+    tab.addEventListener("click", () => {
+        if (Desktop.toggle(tab.dataset.tab)) showView(tab.dataset.tab);
+        else setMenuOpen(false);
     });
 });
 
@@ -371,7 +312,7 @@ function setTheme(theme) {
     if (gothic) document.documentElement.setAttribute("data-theme", "gothic");
     else document.documentElement.removeAttribute("data-theme");
 
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", gothic ? "#101010" : "#D6B08D");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", gothic ? "#12110E" : "#FCF9F3");
     updateThemeLabels();
     if (Favicon) Favicon.href = FAVICONS[gothic ? "gothic" : "academia"];
 
@@ -380,8 +321,8 @@ function setTheme(theme) {
 
 function updateThemeLabels() {
     const gothic = isGothic();
-    ThemeBtn.setAttribute("aria-label", gothic ? t("theme.toAcademia", "Switch to Dark Academia theme") : t("theme.toGothic", "Switch to Gothic theme"));
-    const title = gothic ? t("theme.academiaTitle", "Dark Academia") : t("theme.gothicTitle", "Gothic");
+    ThemeBtn.setAttribute("aria-label", gothic ? t("theme.toAcademia", "Switch to light theme") : t("theme.toGothic", "Switch to dark theme"));
+    const title = gothic ? t("theme.academiaTitle", "Light") : t("theme.gothicTitle", "Dark");
     // The tooltip moves "title" into data-tip on hover, so keep both in sync
     ThemeBtn.setAttribute("title", title);
     if (ThemeBtn.dataset.tip) ThemeBtn.dataset.tip = title;

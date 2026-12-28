@@ -1,0 +1,180 @@
+/* Tokens: Light */
+:root {
+    --Primary-Background: #FCF9F3;
+    --Secondary-Background: #F4F1EB;
+    --Primary-Accent: #725B2D;
+    --Secondary-Accent: #725B2D;
+    --On-Accent: #FCF9F3;
+    --Text: #1D1B17;
+    --Mute: rgba(29, 27, 23, .68);
+    --Plate: #ECE9E3;
+    --Ink: #725B2D;
+    --Primary-Glass: rgba(236, 233, 227, .62);
+    --Secondary-Glass: rgba(252, 249, 243, .92);
+    --Line: rgba(29, 27, 23, .12);
+    --Shadow: 0 12px 32px rgba(29, 27, 23, .07), 0 2px 6px rgba(29, 27, 23, .03);
+    --Shadow-LG: 0 24px 64px rgba(29, 27, 23, .12), 0 4px 16px rgba(29, 27, 23, .05);
+    --Radius: 12px;
+    --Radius-SM: 8px;
+    --Radius-LG: 18px;
+    --Font-Title: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+    --Window-Glass: rgba(252, 249, 243, .82);
+    --Glow-1: rgba(221, 195, 147, .34);
+    --Glow-2: rgba(236, 233, 227, .9);
+    --Glow-3: rgba(114, 91, 45, .09);
+}
+
+/* Tokens: Dark */
+:root[data-theme="gothic"] {
+    --Primary-Background: #12110E;
+    --Secondary-Background: #1E1C17;
+    --Primary-Accent: #DDC393;
+    --Secondary-Accent: #DDC393;
+    --On-Accent: #12110E;
+    --Text: #FCF9F3;
+    --Mute: rgba(252, 249, 243, .66);
+    --Plate: #28251F;
+    --Ink: #DDC393;
+    --Primary-Glass: rgba(34, 31, 26, .62);
+    --Secondary-Glass: rgba(40, 37, 31, .92);
+    --Line: rgba(252, 249, 243, .13);
+    --Shadow: 0 14px 36px rgba(0, 0, 0, .36);
+    --Shadow-LG: 0 28px 72px rgba(0, 0, 0, .48);
+    --Radius: 12px;
+    --Radius-SM: 8px;
+    --Radius-LG: 18px;
+    --Window-Glass: rgba(30, 28, 23, .84);
+    --Glow-1: rgba(114, 91, 45, .22);
+    --Glow-2: rgba(221, 195, 147, .09);
+    --Glow-3: rgba(38, 34, 28, .65);
+}
+
+/* Atmosphere */
+body {
+    background: radial-gradient(ellipse 68% 55% at 18% 12%, var(--Glow-1), transparent 70%),
+                radial-gradient(ellipse 58% 48% at 84% 24%, var(--Glow-2), transparent 68%),
+                radial-gradient(ellipse 64% 52% at 52% 86%, var(--Glow-3), transparent 72%),
+                var(--Primary-Background);
+}
+body::before, body::after { display: none; }
+:root .Stage.Glass { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.HV-Deco, .Prop { display: none; }
+
+/* Gothic Moon: stays in the open sky between the spires */
+:root .HV-Cathedral .Moon { opacity: .6; filter: drop-shadow(0 0 14px var(--Primary-Accent)); animation: moon-drift 9s ease-in-out infinite alternate; }
+@keyframes moon-drift { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
+
+/* Type */
+h1, h2, h3 { font-weight: 500; }
+:root:not([lang="ar"]) :is(h1, h2) { letter-spacing: -.03em; }
+
+/* Windows */
+.Window {
+    border-radius: var(--Radius-LG);
+    background: var(--Window-Glass);
+    box-shadow: var(--Shadow);
+    backdrop-filter: blur(28px);
+}
+.Window.Is-Focused { border-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent); }
+.Window-Bar { padding: 4px 10px; background: transparent; }
+.Window-Title { order: 2; text-align: center; font-weight: 500; }
+.Window-Bar::after { content: ""; order: 3; width: 88px; }
+
+/* Desktop Icons */
+.Desk-Icon b { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--Line); border-radius: 16px; background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(20px); font-size: 26px; }
+.Desk-Icon:hover, .Desk-Icon:focus-visible { border-color: transparent; }
+
+/* Taskbar & Controls */
+.Topbar.Glass { background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(28px); }
+.Tab.Is-Open { text-decoration: none; box-shadow: inset 0 -2px 0 var(--Line); }
+.Tab[aria-selected="true"] { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
+.Button { border-radius: var(--Radius); }
+:where(a, button, input):focus-visible { outline: 2px solid var(--Primary-Accent); outline-offset: 2px; }
+
+/* One Typeface: Inter replaces the earlier serif accents */
+:root .View :is(h1, h2, h3, p, li, b, em, .Lede, .Sub, .Project-Monogram) { font-family: var(--Font); }
+:root .View em { font-style: normal; }
+
+/* Desktop Motion */
+.Window { transition: box-shadow .3s, border-color .3s, opacity .2s; }
+.Is-Dragging .Window.Is-Focused { box-shadow: var(--Shadow-LG); opacity: .94; }
+.Desk-Icon { animation: icon-in .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+.Desk-Icon:nth-child(2) { animation-delay: .06s; }
+.Desk-Icon:nth-child(3) { animation-delay: .12s; }
+.Desk-Icon:nth-child(4) { animation-delay: .18s; }
+.Desk-Icon:nth-child(5) { animation-delay: .24s; }
+.Desk-Icon b { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.Desk-Icon:hover b { transform: translateY(-3px) scale(1.06); }
+.Desk-Icon:active b { transform: scale(.94); }
+@keyframes icon-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    :root .HV-Cathedral .Moon, .Desk-Icon { animation: none; }
+    .Window, .Desk-Icon b { transition: none; }
+}
+
+/* Icon Colors */
+:root {
+    --icon-stroke: #1D1B17;
+    --icon-fill-primary: rgba(236, 233, 227, 0.85);
+    --icon-fill-secondary: rgba(29, 27, 23, 0.08);
+    --icon-accent: #725B2D;
+    --icon-highlight: #DDC393;
+}
+:root[data-theme="gothic"] {
+    --icon-stroke: #FCF9F3;
+    --icon-fill-primary: rgba(45, 41, 35, 0.90);
+    --icon-fill-secondary: rgba(252, 249, 243, 0.09);
+    --icon-accent: #DDC393;
+    --icon-highlight: #725B2D;
+}
+
+/* Menu Bar on top */
+.Topbar { order: -1; max-width: 1080px; width: calc(100% - 24px); margin-inline: auto; border-radius: 9999px; }
+.Tab { border-radius: 9999px; font-size: 13px; }
+.Clock { display: flex; align-items: center; gap: 8px; font: 12px "JetBrains Mono", monospace; color: var(--Mute); white-space: nowrap; }
+.Clock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary-Accent); }
+.Eyebrow, .HV-Chip { letter-spacing: .06em; text-transform: uppercase; border-radius: 9999px; }
+
+/* Desktop Icons */
+.Desk-Icon b { padding: 0; border: 0; background: none; box-shadow: none; }
+.Desk-Icon b svg { width: 56px; height: 56px; }
+.Desk-Icon.Is-Open::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--Primary-Accent); }
+
+/* Window Buttons */
+.Window-Bar button { order: 1; position: relative; width: 26px; height: 32px; padding: 0; font-size: 0; background: none; --Dot: color-mix(in srgb, var(--Text) 25%, transparent); }
+.Window-Bar button:hover { background: none; }
+.Window-Bar [data-act="close"] { order: 0; --Dot: #725B2D; }
+.Window-Bar [data-act="min"] { --Dot: #DDC393; }
+.Window-Bar button::before, .Window-Bar button::after { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; transition: transform .35s cubic-bezier(.34, 1.8, .5, 1), opacity .2s, box-shadow .3s; }
+.Window-Bar button::before { content: ""; background: var(--Dot); }
+.Window-Bar button::after { content: "−"; display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; color: #1D1B17; opacity: 0; transform: scale(.3) rotate(-90deg); }
+.Window-Bar [data-act="close"]::after { content: "×"; color: #FCF9F3; }
+.Window-Bar [data-act="max"]::after { content: "+"; color: var(--Text); }
+.Window-Bar:hover button::after, .Window-Bar button:focus-visible::after { opacity: 1; transform: none; }
+.Window-Bar button:is(:hover, :focus-visible)::before { transform: scale(1.35); box-shadow: 0 0 0 4px color-mix(in srgb, var(--Dot) 25%, transparent); }
+.Window-Bar button:is(:hover, :focus-visible)::after { transform: scale(1.25) rotate(90deg); }
+.Window-Bar [data-act="max"]:hover::after { transform: scale(1.25) rotate(180deg); }
+.Window-Bar button:active::before { transform: scale(.75); }
+
+/* Terminal */
+.Terminal { height: 100%; overflow: auto; padding: 14px 18px; direction: ltr; text-align: left; font: 13px/1.7 "JetBrains Mono", monospace; color: var(--Text); cursor: text; }
+.Terminal p { white-space: pre-wrap; font: inherit; margin: 0; }
+.Terminal label { display: flex; gap: 8px; color: var(--Ink); }
+.Terminal input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--Text); font: inherit; }
+
+/* Context Menu */
+.Menu { position: fixed; z-index: 2000; min-width: 210px; padding: 6px; display: grid; border: 1px solid var(--Line); border-radius: 12px; background: var(--Secondary-Glass); box-shadow: var(--Shadow-LG); backdrop-filter: blur(20px); animation: menu-in .18s cubic-bezier(.22, 1, .36, 1); }
+.Menu[hidden] { display: none; }
+.Menu button { border: 0; border-radius: 8px; padding: 8px 12px; background: none; color: var(--Text); font: 13px var(--Font); text-align: start; cursor: pointer; }
+.Menu button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
+@keyframes menu-in { from { opacity: 0; transform: scale(.94); } }
+
+@media (max-width: 760px) { .Clock { display: none; } }
+@media (prefers-reduced-motion: reduce) { .Menu { animation: none; } .Window-Bar button::before, .Window-Bar button::after { transition: none; } }
+
+.Shell { grid-template-rows: auto minmax(0, 1fr); }
+:root .View span { font-family: var(--Font); }
+.Desk-Icons { gap: 2px; padding-block: 8px; }
+.Desk-Icon { padding-block: 4px; }
+.Desk-Icon b, .Desk-Icon b svg { width: 46px; height: 46px; }
