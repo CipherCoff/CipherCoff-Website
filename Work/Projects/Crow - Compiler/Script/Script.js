@@ -83,6 +83,35 @@ function withTransition(update) {
     document.startViewTransition(update);
 }
 
+// Theme Transition
+const THEME_MS = 750;
+let themeTransition = null;
+
+// Spreads the new theme as a growing circle that starts at the theme button
+function switchTheme(theme) {
+    const Root = document.documentElement;
+    const apply = () => { Root.dataset.theme = theme; set("theme", theme); };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+
+    const rect = $("Theme-Button").getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    Root.classList.add("Is-Theming");
+    const transition = document.startViewTransition(apply);
+    themeTransition = transition;
+    transition.ready.then(() => {
+        Root.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: THEME_MS, easing: "cubic-bezier(.7, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+    }).catch(() => {}); // A skipped transition still applies the theme
+    transition.finished.finally(() => {
+        if (themeTransition === transition) Root.classList.remove("Is-Theming");
+    });
+}
+
 // Output & Views
 function print(text, className = "") {
     const Line = document.createElement("span");
@@ -230,8 +259,7 @@ $("Lang-Button").onclick = () => { uiLang = uiLang === "en" ? "ar" : "en"; set("
 };
 $("Theme-Button").onclick = () => {
     const theme = document.documentElement.dataset.theme === "cold" ? "warm" : "cold";
-    withTransition(() => { document.documentElement.dataset.theme = theme; });
-    set("theme", theme);
+    switchTheme(theme);
 };
 
 // Init

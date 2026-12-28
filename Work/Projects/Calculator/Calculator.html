@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cipher Calculator</title>
+<meta name="claude:search" content="A calculator with operator precedence, parentheses and percent. It has keyboard input, warm Dark Academia and cold Gothic themes, and English and Arabic layouts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&family=JetBrains+Mono&family=Noto+Sans+Arabic:wght@400;500&display=swap">
+<style>
+/* Tokens */
+:root {
+    --Primary-Background: #211815;
+    --Secondary-Background: #30231C;
+    --Primary-Accent: #A58A6C;
+    --Secondary-Accent: #D8C0A0;
+    --On-Accent: #F0E2CE;
+    --Mute: #B8A58F;
+    --Plate: #38291F;
+    --Primary-Glass: rgba(65, 45, 32, .55);
+    --Line: rgba(200, 168, 136, .16);
+    --Shadow-LG: 0 16px 44px rgba(15, 9, 5, .7);
+    --Ease: cubic-bezier(.2, .8, .2, 1);
+    color-scheme: dark;
+}
+:root[data-theme="gothic"] {
+    --Primary-Background: #101010;
+    --Secondary-Background: #181818;
+    --Primary-Accent: #9DB3E3;
+    --Secondary-Accent: #D8D8D8;
+    --On-Accent: #E2E2E5;
+    --Mute: #A5A5AB;
+    --Plate: #1C1C1F;
+    --Primary-Glass: rgba(36, 36, 40, .55);
+    --Line: rgba(200, 200, 208, .14);
+    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
+}
+
+/* Base */
+* { box-sizing: border-box; margin: 0; }
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+html, body { min-height: 100%; }
+body {
+    display: grid;
+    place-items: center;
+    padding: 20px 14px;
+    background: radial-gradient(circle at 20% 10%, var(--Secondary-Background), transparent 60%), var(--Primary-Background);
+    color: var(--On-Accent);
+    font-family: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+/* Shell */
+.Shell { width: min(100%, 380px); }
+.Bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 14px; }
+.Title { font: 600 1.7rem "Cormorant Garamond", "Aref Ruqaa", Georgia, serif; color: var(--Secondary-Accent); }
+.Tools { display: flex; gap: 6px; }
+.Card {
+    padding: 16px;
+    background: var(--Primary-Glass);
+    border: 1px solid var(--Line);
+    border-radius: 8px;
+    box-shadow: var(--Shadow-LG);
+    backdrop-filter: blur(16px);
+}
+
+/* Display */
+.Screen {
+    direction: ltr;
+    text-align: right;
+    padding: 14px;
+    margin-block-end: 12px;
+    background: var(--Plate);
+    border: 1px solid var(--Line);
+    border-radius: 6px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.Expression { display: block; min-height: 2.6rem; font-size: 1.7rem; overflow-x: auto; white-space: nowrap; }
+.Result { display: block; min-height: 1.4rem; color: var(--Mute); font-family: inherit; }
+
+/* Controls */
+.Keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; direction: ltr; }
+button {
+    min-height: 48px;
+    border: 1px solid var(--Line);
+    border-radius: 6px;
+    background: var(--Primary-Glass);
+    color: var(--On-Accent);
+    font: 500 1.1rem "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform .2s var(--Ease), border-color .2s var(--Ease);
+}
+button:hover { transform: translateY(-1px); border-color: var(--Primary-Accent); }
+button:active { transform: translateY(1px); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--Secondary-Accent); outline-offset: 2px; }
+.Tools button { min-height: 44px; padding-inline: 14px; border-radius: 999px; font-size: .85rem; }
+.Key--Operator { color: var(--Primary-Accent); font-size: 1.35rem; }
+.Key--Equals { grid-column: span 2; background: var(--Plate); border-color: var(--Primary-Accent); }
+
+/* Developer Credit */
+.Credit { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-block-start: 18px; color: var(--Mute); font-size: .95rem; }
+.Credit a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--Secondary-Accent); text-underline-offset: 4px; }
+.Cup { width: 32px; height: 32px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.Steam { animation: Steam 2.4s ease-in-out infinite; }
+.Steam:nth-of-type(2) { animation-delay: .4s; }
+@keyframes Steam {
+    0% { opacity: 0; transform: translateY(2px); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-3px); }
+}
+.Note { min-height: 1.2rem; text-align: center; color: var(--Mute); font-size: .85rem; }
+
+/* Motion */
+.Bar, .Card, footer { animation: Rise .6s var(--Ease) backwards; }
+.Card { animation-delay: .1s; }
+footer { animation-delay: .2s; }
+.Keys button { animation: Rise .4s var(--Ease) backwards; animation-delay: calc(var(--i) * 20ms + .15s); }
+@keyframes Rise { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* RTL */
+[dir="rtl"] .Title { line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="Shell">
+    <!-- Header -->
+    <header class="Bar">
+        <h1 class="Title" data-i18n="app.title">Calculator</h1>
+        <div class="Tools">
+            <button type="button" id="Theme-Toggle"></button>
+            <button type="button" id="Language-Toggle"></button>
+        </div>
+    </header>
+
+    <!-- Calculator -->
+    <section class="Card">
+        <div class="Screen">
+            <output class="Expression" id="Expression">0</output>
+            <output class="Result" id="Result" aria-live="polite"></output>
+        </div>
+        <div class="Keys" id="Keys"></div>
+    </section>
+
+    <!-- Developer Credit -->
+    <footer>
+        <p class="Credit">
+            <span data-i18n="credit.text">Developed by Claude and managed by</span>
+            <a id="Developer-Link" href="#" rel="noopener">
+                <bdi dir="ltr">Cipher Coff</bdi>
+                <svg class="Cup" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="Steam" d="M9 7.500c-1.5-2 1.5-2.5 0-4.5"/>
+                    <path class="Steam" d="M13 7.500c-1.5-2 1.5-2.5 0-4.5"/>
+                    
+                    <path d="M4 10h14v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM18 11h1a3 3 0 0 1 0 6h-1.500"/>
+                </svg>
+            </a>
+        </p>
+        <p class="Note" id="Note" role="status"></p>
+    </footer>
+</main>
+
+<script>
+// DOM Elements
+const Root = document.documentElement;
+const Expression = document.getElementById("Expression");
+const Result = document.getElementById("Result");
+const Keys = document.getElementById("Keys");
+const ThemeToggle = document.getElementById("Theme-Toggle");
+const LanguageToggle = document.getElementById("Language-Toggle");
+const DeveloperLink = document.getElementById("Developer-Link");
+const Note = document.getElementById("Note");
+
+// Constants
+const DEVELOPER_URL = "../../../CipherCoff.html";
+const KEY_LABELS = ["C", "(", ")", "⌫", "7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "%", "+", "±", "="];
+const MAX_LENGTH = 80;
+const REVEAL_MS = 650;
+const STRINGS = {
+    en: {
+        "app.title": "Calculator", "credit.text": "Developed by Claude and managed by",
+        "theme.gothic": "Gothic", "theme.academia": "Academia", "language.other": "العربية",
+        "error.zero": "Cannot divide by zero", "error.syntax": "Incomplete expression", "error.range": "Number is too large",
+        "link.missing": "The developer link has not been set yet.",
+        "key.clear": "Clear", "key.delete": "Delete last", "key.sign": "Change sign"
+    },
+    ar: {
+        "app.title": "الآلة الحاسبة", "credit.text": "طوّرها Claude ويديرها",
+        "theme.gothic": "قوطي", "theme.academia": "أكاديمي", "language.other": "English",
+        "error.zero": "لا يمكن القسمة على صفر", "error.syntax": "العبارة غير مكتملة", "error.range": "العدد أكبر من اللازم",
+        "link.missing": "لم يُضَف رابط المطوّر بعد.",
+        "key.clear": "مسح الكل", "key.delete": "حذف الأخير", "key.sign": "تغيير الإشارة"
+    }
+};
+
+// State
+let expression = "";
+let language = "en";
+let errorKey = "";
+let solved = false;
+
+// Helpers
+const translate = (key) => STRINGS[language][key];
+const isOperator = (char) => "+−×÷".includes(char) && char !== "";
+function readStored(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+}
+function store(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Preferences are optional */ }
+}
+
+// True only when one "−( … )" pair wraps the whole expression
+function isNegated(text) {
+    if (!text.startsWith("−(") || !text.endsWith(")")) return false;
+    let depth = 0;
+    for (let i = 1; i < text.length - 1; i++) {
+        if (text[i] === "(") depth++;
+        if (text[i] === ")") depth--;
+        if (depth === 0) return false;
+    }
+    return true;
+}
+
+// Evaluation (own parser, so typed text is never executed as code)
+function evaluate(text) {
+    const source = text.replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/");
+    const tokens = source.match(/(\d+\.?\d*|\.\d+)(e[+-]?\d+)?|[-+*\/%()]/g) || [];
+    if (tokens.join("") !== source) throw new Error("error.syntax");
+    let index = 0;
+
+    function sum() {
+        let value = product();
+        while (tokens[index] === "+" || tokens[index] === "-") {
+            value = tokens[index++] === "+" ? value + product() : value - product();
+        }
+        return value;
+    }
+    function product() {
+        let value = unary();
+        while (tokens[index] === "*" || tokens[index] === "/") {
+            const operator = tokens[index++];
+            const next = unary();
+            if (operator === "/" && next === 0) throw new Error("error.zero");
+            value = operator === "*" ? value * next : value / next;
+        }
+        return value;
+    }
+    function unary() {
+        if (tokens[index] === "-") { index++; return -unary(); }
+        let value;
+        const token = tokens[index++];
+        if (token === "(") {
+            value = sum();
+            if (tokens[index++] !== ")") throw new Error("error.syntax");
+        } else {
+            value = Number(token);
+        }
+        while (tokens[index] === "%") { index++; value /= 100; }
+        return value;
+    }
+
+    const total = sum();
+    if (index !== tokens.length) throw new Error("error.syntax");
+    if (!Number.isFinite(total)) throw new Error("error.range");
+    return String(Number(total.toPrecision(12))).replace(/-/g, "−");
+}
+
+// Input
+function press(label) {
+    errorKey = "";
+    if (label === "C") expression = "";
+    else if (label === "⌫") expression = solved && expression.includes("e") ? "" : expression.slice(0, -1);
+    else if (label === "=") {
+        if (!expression) return;
+        try {
+            expression = evaluate(expression);
+            solved = true;
+        } catch (error) {
+            errorKey = error.message;
+        }
+        render();
+        return;
+    } else if (label === "±") {
+        if (expression) expression = isNegated(expression) ? expression.slice(2, -1) : `−(${expression})`;
+    } else if (expression.length < MAX_LENGTH) {
+        if (solved && /[\d.(]/.test(label)) expression = "";
+        const end = expression.slice(-1);
+        const number = expression.split(/[+−×÷()%]/).pop();
+        if (label === "." && /[.e]/.test(number)) return;
+        if ("+×÷%".includes(label) && (!end || end === "(")) return;
+        if ("+×÷".includes(label) && expression.endsWith("(−")) return;
+        if (label === ")" && (!/[\d.)%]$/.test(expression) || expression.split("(").length <= expression.split(")").length)) return;
+        if (isOperator(label) && isOperator(end) && !(label === "−" && "×÷".includes(end))) {
+            expression = expression.replace(/[+−×÷]+$/, "");
+        }
+        if ((label === "(" && /[\d.)%]/.test(end) && end) || (/[\d.]/.test(label) && /[)%]/.test(end))) {
+            expression += "×";
+        }
+        expression += label;
+    }
+    solved = false;
+    render();
+}
+
+// Rendering
+function render() {
+    Expression.textContent = expression || "0";
+    Expression.scrollLeft = Expression.scrollWidth;
+    let preview = "";
+    if (errorKey) preview = translate(errorKey);
+    else if (!solved && expression) {
+        try { preview = `= ${evaluate(expression)}`; } catch { /* Still typing */ }
+    }
+    Result.textContent = preview;
+    if (errorKey) Expression.animate?.({ translate: ["0", "-6px", "6px", "-3px", "0"] }, 300);
+    else if (solved) Expression.animate?.({ opacity: [0, 1], translate: ["0 8px", "0"] }, 250);
+    Result.dir = errorKey && language === "ar" ? "rtl" : "ltr";
+}
+
+// Theme & Language
+function setTheme(theme) {
+    Root.dataset.theme = theme;
+    ThemeToggle.textContent = translate(theme === "gothic" ? "theme.academia" : "theme.gothic");
+    store("theme", theme);
+}
+function setLanguage(next) {
+    language = next;
+    Root.lang = next;
+    Root.dir = next === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((node) => node.textContent = translate(node.dataset.i18n));
+    Keys.querySelectorAll("[data-aria]").forEach((key) => key.setAttribute("aria-label", translate(key.dataset.aria)));
+    LanguageToggle.textContent = translate("language.other");
+    Note.textContent = "";
+    setTheme(Root.dataset.theme || "academia");
+    store("language", next);
+    render();
+}
+
+// Keypad
+const ARIA_KEYS = { "C": "key.clear", "⌫": "key.delete", "±": "key.sign" };
+KEY_LABELS.forEach((label) => {
+    const Key = document.createElement("button");
+    Key.type = "button";
+    Key.textContent = label;
+    if ("÷×−+".includes(label)) Key.className = "Key--Operator";
+    if (label === "=") Key.className = "Key--Equals";
+    if (ARIA_KEYS[label]) Key.dataset.aria = ARIA_KEYS[label];
+    Key.addEventListener("click", () => press(label));
+    Key.style.setProperty("--i", Keys.childElementCount);
+    Keys.append(Key);
+});
+
+// Listeners
+// Mouse clicks must not focus a key, or Enter would repeat it instead of solving
+Keys.addEventListener("mousedown", (event) => event.preventDefault());
+document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if ((event.key === "Enter" || event.key === " ") && event.target.closest("a, button")) return;
+    const aliases = { "*": "×", "/": "÷", "-": "−", "Enter": "=", "Backspace": "⌫", "Escape": "C" };
+    const label = aliases[event.key] || event.key;
+    if (!KEY_LABELS.includes(label) && label !== "C") return;
+    event.preventDefault();
+    press(label);
+});
+ThemeToggle.addEventListener("click", () => {
+    const next = Root.dataset.theme === "gothic" ? "academia" : "gothic";
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setTheme(next);
+        return;
+    }
+    const box = ThemeToggle.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setTheme(next)).ready.then(() => {
+        Root.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: REVEAL_MS, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+        );
+    }).catch(() => { /* A skipped transition still applies the theme */ });
+});
+LanguageToggle.addEventListener("click", () => setLanguage(language === "en" ? "ar" : "en"));
+DeveloperLink.addEventListener("click", (event) => {
+    if (DEVELOPER_URL) return;
+    event.preventDefault();
+    Note.textContent = translate("link.missing");
+});
+
+// Start
+if (DEVELOPER_URL) DeveloperLink.href = DEVELOPER_URL;
+Root.dataset.theme = readStored("theme") || "academia";
+setLanguage(readStored("language") === "ar" ? "ar" : "en");
+</script>
+</body>
+</html>

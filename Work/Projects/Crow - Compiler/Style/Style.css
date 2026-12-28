@@ -45,7 +45,6 @@
 
 *, *::before, *::after {
     box-sizing: inherit;
-    user-select: none;
 }
 
 body {
@@ -322,6 +321,7 @@ body {
 }
 
 .Editor { caret-color: var(--Primary-Accent); }
+::selection { background: var(--Primary-Accent); color: var(--Text-On-Accent); }
 .Editor, .Terminal { scrollbar-width: thin; scrollbar-color: var(--Primary-Accent) transparent; }
 
 .Box:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, .38); }
@@ -332,6 +332,8 @@ body {
     margin: auto;
     border-top: 1px solid var(--Border-Hairline);
 }
+
+.Developer-Link:hover { transform: translateY(-1px); color: var(--Heading-Text); }
 
 /* Tabs */
 .Tabs {
@@ -360,6 +362,14 @@ body {
     border-radius: 999px;
     background: var(--Primary-Accent);
     transition: transform .35s var(--Ease), width .35s var(--Ease);
+}
+
+/* Theme Transition */
+/* The new theme spreads from the button, the script animates its clip-path */
+:root.Is-Theming::view-transition-old(root),
+:root.Is-Theming::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 /* Animations */
