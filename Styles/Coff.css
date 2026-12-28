@@ -17,17 +17,11 @@
     --Radius: 12px;
     --Radius-SM: 8px;
     --Radius-LG: 18px;
-    --Font: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
     --Font-Title: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
     --Window-Glass: rgba(252, 249, 243, .82);
     --Glow-1: rgba(221, 195, 147, .34);
     --Glow-2: rgba(236, 233, 227, .9);
     --Glow-3: rgba(114, 91, 45, .09);
-    --icon-stroke: #1D1B17;
-    --icon-fill-primary: rgba(236, 233, 227, 0.85);
-    --icon-fill-secondary: rgba(29, 27, 23, 0.08);
-    --icon-accent: #725B2D;
-    --icon-highlight: #DDC393;
 }
 
 /* Dark */
@@ -53,66 +47,25 @@
     --Glow-1: rgba(114, 91, 45, .22);
     --Glow-2: rgba(221, 195, 147, .09);
     --Glow-3: rgba(38, 34, 28, .65);
-    --icon-stroke: #FCF9F3;
-    --icon-fill-primary: rgba(45, 41, 35, 0.90);
-    --icon-fill-secondary: rgba(252, 249, 243, 0.09);
-    --icon-accent: #DDC393;
-    --icon-highlight: #725B2D;
 }
 
 /* Atmosphere */
 body {
-    background:
-        radial-gradient(ellipse 68% 55% at 18% 12%, var(--Glow-1), transparent 70%),
-        radial-gradient(ellipse 58% 48% at 84% 24%, var(--Glow-2), transparent 68%),
-        radial-gradient(ellipse 64% 52% at 52% 86%, var(--Glow-3), transparent 72%),
-        var(--Primary-Background);
+    background: radial-gradient(ellipse 68% 55% at 18% 12%, var(--Glow-1), transparent 70%),
+                radial-gradient(ellipse 58% 48% at 84% 24%, var(--Glow-2), transparent 68%),
+                radial-gradient(ellipse 64% 52% at 52% 86%, var(--Glow-3), transparent 72%),
+                var(--Primary-Background);
 }
+body::before, body::after { display: none; }
+:root .Stage.Glass { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
 
-body::before,
-body::after {
-    display: none;
-}
-
-:root .Stage.Glass {
-    border: 0;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-}
-
-.HV-Deco,
-.Prop {
-    display: none;
-}
-
-/* Gothic Moon */
-:root .HV-Cathedral .Moon {
-    opacity: .6;
-    filter: drop-shadow(0 0 14px var(--Primary-Accent));
-    animation: moon-drift 9s ease-in-out infinite alternate;
-}
-
-@keyframes moon-drift {
-    from {
-        transform: translateY(5px);
-    }
-
-    to {
-        transform: translateY(-5px);
-    }
-}
+/* Gothic Moon: stays in the open sky between the spires */
+:root .HV-Cathedral .Moon { opacity: .6; filter: drop-shadow(0 0 14px var(--Primary-Accent)); animation: moon-drift 9s ease-in-out infinite alternate; }
+@keyframes moon-drift { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
 
 /* Type */
-h1,
-h2,
-h3 {
-    font-weight: 500;
-}
-
-:root:not([lang="ar"]) :is(h1, h2) {
-    letter-spacing: -.03em;
-}
+h1, h2, h3 { font-weight: 500; }
+:root:not([lang="ar"]) :is(h1, h2) { letter-spacing: -.03em; }
 
 /* Windows */
 .Window {
@@ -120,370 +73,148 @@ h3 {
     background: var(--Window-Glass);
     box-shadow: var(--Shadow);
     backdrop-filter: blur(28px);
-    transition: box-shadow .3s, border-color .3s, opacity .2s;
 }
-
-.Window.Is-Focused {
-    border-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent);
-}
-
-.Window-Bar {
-    padding: 4px 10px;
-    background: transparent;
-}
-
-.Window-Title {
-    order: 2;
-    text-align: center;
-    font-weight: 500;
-}
-
-.Window-Bar::after {
-    content: "";
-    order: 3;
-    width: 88px;
-}
+.Window.Is-Focused { border-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent); }
+.Window-Bar { padding: 4px 10px; background: transparent; }
+.Window-Title { order: 2; text-align: center; font-weight: 500; }
+.Window-Bar::after { content: ""; order: 3; width: 88px; }
 
 /* Desktop Icons */
-.Desk-Icons {
-    gap: 2px;
-    padding-block: 8px;
-}
-
-.Desk-Icon {
-    padding-block: 4px;
-    animation: icon-in .5s cubic-bezier(.22, 1, .36, 1) backwards;
-}
-
-.Desk-Icon:nth-child(2) {
-    animation-delay: .06s;
-}
-
-.Desk-Icon:nth-child(3) {
-    animation-delay: .12s;
-}
-
-.Desk-Icon:nth-child(4) {
-    animation-delay: .18s;
-}
-
-.Desk-Icon:nth-child(5) {
-    animation-delay: .24s;
-}
-
-.Desk-Icon:hover,
-.Desk-Icon:focus-visible {
-    border-color: transparent;
-}
-
-.Desk-Icon b {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    border: 0;
-    border-radius: 16px;
-    background: none;
-    box-shadow: none;
-    font-size: 26px;
-    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
-}
-
-.Desk-Icon b svg {
-    width: 46px;
-    height: 46px;
-}
-
-.Desk-Icon:hover b {
-    transform: translateY(-3px) scale(1.06);
-}
-
-.Desk-Icon:active b {
-    transform: scale(.94);
-}
-
-.Desk-Icon.Is-Open::after {
-    content: "";
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--Primary-Accent);
-}
-
-@keyframes icon-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-}
+.Desk-Icon b { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--Line); border-radius: 16px; background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(20px); font-size: 26px; }
+.Desk-Icon:hover, .Desk-Icon:focus-visible { border-color: transparent; }
 
 /* Taskbar & Controls */
-.Topbar {
-    order: -1;
-    max-width: 1080px;
-    width: calc(100% - 24px);
-    margin-inline: auto;
-    border-radius: 9999px;
-}
+.Topbar.Glass { background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(28px); }
+.Tab.Is-Open { text-decoration: none; box-shadow: inset 0 -2px 0 var(--Line); }
+.Tab[aria-selected="true"] { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
+.Button { border-radius: var(--Radius); }
+:where(a, button, input):focus-visible { outline: 2px solid var(--Primary-Accent); outline-offset: 2px; }
 
-.Topbar.Glass {
-    background: var(--Primary-Glass);
-    box-shadow: var(--Shadow);
-    backdrop-filter: blur(28px);
-}
+/* One Typeface: Inter replaces the earlier serif accents */
+:root .View :is(h1, h2, h3, p, li, b, em, .Lede, .Sub, .Project-Monogram) { font-family: var(--Font); }
 
-.Tab {
-    border-radius: 9999px;
-    font-size: 13px;
-}
 
-.Tab.Is-Open {
-    text-decoration: none;
-    box-shadow: inset 0 -2px 0 var(--Line);
-}
-
-.Tab[aria-selected="true"] {
-    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
-    color: var(--Ink);
-}
-
-.Clock {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 12px "JetBrains Mono", monospace;
-    color: var(--Mute);
-    white-space: nowrap;
-}
-
-.Clock::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--Primary-Accent);
-}
-
-.Eyebrow,
-.HV-Chip {
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    border-radius: 9999px;
-}
-
-.Button {
-    border-radius: var(--Radius);
-}
-
-:where(a, button, input):focus-visible {
-    outline: 2px solid var(--Primary-Accent);
-    outline-offset: 2px;
-}
-
-/* Typography Overrides */
-:root .View :is(h1, h2, h3, p, li, b, em, .Lede, .Sub, .Project-Monogram) {
-    font-family: var(--Font);
-}
-
-:root .View em {
-    font-style: normal;
-}
-
-:root .View span {
-    font-family: var(--Font);
-}
-
-/* Window Buttons */
-.Window-Bar button {
-    order: 1;
-    position: relative;
-    width: 26px;
-    height: 32px;
-    padding: 0;
-    font-size: 0;
-    background: none;
-    --Dot: color-mix(in srgb, var(--Text) 25%, transparent);
-}
-
-.Window-Bar button:hover {
-    background: none;
-}
-
-.Window-Bar [data-act="close"] {
-    order: 0;
-    --Dot: #725B2D;
-}
-
-.Window-Bar [data-act="min"] {
-    --Dot: #DDC393;
-}
-
-.Window-Bar button::before,
-.Window-Bar button::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 14px;
-    height: 14px;
-    margin: -7px;
-    border-radius: 50%;
-    transition: transform .35s cubic-bezier(.34, 1.8, .5, 1), opacity .2s, box-shadow .3s;
-}
-
-.Window-Bar button::before {
-    content: "";
-    background: var(--Dot);
-}
-
-.Window-Bar button::after {
-    content: "−";
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-    color: #1D1B17;
-    opacity: 0;
-    transform: scale(.3) rotate(-90deg);
-}
-
-.Window-Bar [data-act="close"]::after {
-    content: "×";
-    color: #FCF9F3;
-}
-
-.Window-Bar [data-act="max"]::after {
-    content: "+";
-    color: var(--Text);
-}
-
-.Window-Bar:hover button::after,
-.Window-Bar button:focus-visible::after {
-    opacity: 1;
-    transform: none;
-}
-
-.Window-Bar button:is(:hover, :focus-visible)::before {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--Dot) 25%, transparent);
-}
-
-.Window-Bar button:is(:hover, :focus-visible)::after {
-    transform: scale(1.25) rotate(90deg);
-}
-
-.Window-Bar [data-act="max"]:hover::after {
-    transform: scale(1.25) rotate(180deg);
-}
-
-.Window-Bar button:active::before {
-    transform: scale(.75);
-}
-
-/* Terminal */
-.Terminal {
-    height: 100%;
-    overflow: auto;
-    padding: 14px 18px;
-    direction: ltr;
-    text-align: left;
-    font: 13px/1.7 "JetBrains Mono", monospace;
-    color: var(--Text);
-    cursor: text;
-}
-
-.Terminal p {
-    white-space: pre-wrap;
-    font: inherit;
-    margin: 0;
-}
-
-.Terminal label {
-    display: flex;
-    gap: 8px;
-    color: var(--Ink);
-}
-
-.Terminal input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    outline: 0;
-    background: none;
-    color: var(--Text);
-    font: inherit;
-}
-
-/* Context Menu */
-.Menu {
-    position: fixed;
-    z-index: 2000;
-    min-width: 210px;
-    padding: 6px;
-    display: grid;
-    border: 1px solid var(--Line);
-    border-radius: 12px;
-    background: var(--Secondary-Glass);
-    box-shadow: var(--Shadow-LG);
-    backdrop-filter: blur(20px);
-    animation: menu-in .18s cubic-bezier(.22, 1, .36, 1);
-}
-
-.Menu[hidden] {
-    display: none;
-}
-
-.Menu button {
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 12px;
-    background: none;
-    color: var(--Text);
-    font: 13px var(--Font);
-    text-align: start;
-    cursor: pointer;
-}
-
-.Menu button:is(:hover, :focus-visible) {
-    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
-    color: var(--Ink);
-}
-
-@keyframes menu-in {
-    from {
-        opacity: 0;
-        transform: scale(.94);
-    }
-}
-
-/* Layout & Motion */
-.Shell {
-    grid-template-rows: auto minmax(0, 1fr);
-}
-
-.Is-Dragging .Window.Is-Focused {
-    box-shadow: var(--Shadow-LG);
-    opacity: .94;
-}
-
-@media (max-width: 760px) {
-    .Clock {
-        display: none;
-    }
-}
+/* Desktop Motion */
+.Window { transition: box-shadow .3s, border-color .3s, opacity .2s; }
+.Is-Dragging .Window.Is-Focused { box-shadow: var(--Shadow-LG); opacity: .94; }
+.Desk-Icon { animation: icon-in .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+.Desk-Icon:nth-child(2) { animation-delay: .06s; }
+.Desk-Icon:nth-child(3) { animation-delay: .12s; }
+.Desk-Icon:nth-child(4) { animation-delay: .18s; }
+.Desk-Icon:nth-child(5) { animation-delay: .24s; }
+.Desk-Icon b { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.Desk-Icon:hover b { transform: translateY(-3px) scale(1.06); }
+.Desk-Icon:active b { transform: scale(.94); }
+@keyframes icon-in { from { opacity: 0; transform: translateY(10px); } }
 
 @media (prefers-reduced-motion: reduce) {
-    :root .HV-Cathedral .Moon,
-    .Desk-Icon,
-    .Menu {
-        animation: none;
-    }
-
-    .Window,
-    .Desk-Icon b,
-    .Window-Bar button::before,
-    .Window-Bar button::after {
-        transition: none;
-    }
+    :root .HV-Cathedral .Moon, .Desk-Icon { animation: none; }
+    .Window, .Desk-Icon b { transition: none; }
 }
+
+/* Icon Colors */
+:root {
+    --icon-stroke: #1D1B17;
+    --icon-fill-primary: rgba(236, 233, 227, 0.85);
+    --icon-fill-secondary: rgba(29, 27, 23, 0.08);
+    --icon-accent: #725B2D;
+    --icon-highlight: #DDC393;
+}
+:root[data-theme="gothic"] {
+    --icon-stroke: #FCF9F3;
+    --icon-fill-primary: rgba(45, 41, 35, 0.90);
+    --icon-fill-secondary: rgba(252, 249, 243, 0.09);
+    --icon-accent: #DDC393;
+    --icon-highlight: #725B2D;
+}
+
+/* Menu Bar on top */
+.Topbar { order: -1; max-width: 1080px; width: calc(100% - 24px); margin-inline: auto; border-radius: 9999px; }
+.Tab { border-radius: 9999px; font-size: 13px; }
+.Clock { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; font: 11px/1.35 "JetBrains Mono", "Noto Sans Arabic", monospace; color: var(--Mute); white-space: nowrap; }
+.Clock span { grid-column: 2; }
+.Clock b { color: var(--Text); font-weight: 600; }
+.Clock::before { content: ""; grid-row: span 2; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary-Accent); }
+.Eyebrow { letter-spacing: .06em; text-transform: uppercase; border-radius: 9999px; }
+
+/* Desktop Icons */
+.Desk-Icon b { padding: 0; border: 0; background: none; box-shadow: none; }
+.Desk-Icon b svg { width: 56px; height: 56px; }
+.Desk-Icon.Is-Open::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--Primary-Accent); }
+
+/* Window Buttons: symbols fade in together, the pointed dot brightens */
+.Window-Bar button { order: 1; position: relative; width: 24px; height: 32px; padding: 0; font-size: 0; background: none; --Dot: color-mix(in srgb, var(--Text) 25%, transparent); }
+.Window-Bar button:hover { background: none; }
+.Window-Bar [data-act="close"] { order: 0; --Dot: #725B2D; }
+.Window-Bar [data-act="min"] { --Dot: #DDC393; }
+.Window-Bar button::before, .Window-Bar button::after { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; transition: opacity .16s ease, filter .16s ease, transform .16s ease; }
+.Window-Bar button::before { content: ""; background: var(--Dot); }
+.Window-Bar button::after { content: "−"; display: grid; place-items: center; font: 600 12px/1 var(--Font); color: #1D1B17; opacity: 0; }
+.Window-Bar [data-act="close"]::after { content: "×"; color: #FCF9F3; }
+.Window-Bar [data-act="max"]::after { content: "+"; color: var(--Text); }
+.Window-Bar:hover button::after, .Window-Bar button:focus-visible::after { opacity: .65; }
+.Window-Bar button:is(:hover, :focus-visible)::after { opacity: 1; }
+.Window-Bar button:hover::before { filter: brightness(1.12); transform: scale(1.08); }
+.Window-Bar button:active::before { filter: brightness(.85); transform: scale(.94); }
+
+/* Terminal */
+.Terminal { height: 100%; overflow: auto; padding: 14px 18px; direction: ltr; text-align: left; font: 13px/1.7 "JetBrains Mono", monospace; color: var(--Text); cursor: text; }
+.Terminal p { white-space: pre-wrap; font: inherit; margin: 0; }
+.Terminal label { display: flex; gap: 8px; color: var(--Ink); }
+.Terminal input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--Text); font: inherit; }
+
+/* Context Menu */
+.Menu { position: fixed; z-index: 2000; min-width: 210px; padding: 6px; display: grid; border: 1px solid var(--Line); border-radius: 12px; background: var(--Secondary-Glass); box-shadow: var(--Shadow-LG); backdrop-filter: blur(20px); animation: menu-in .18s cubic-bezier(.22, 1, .36, 1); }
+.Menu[hidden] { display: none; }
+.Menu button { border: 0; border-radius: 8px; padding: 8px 12px; background: none; color: var(--Text); font: 13px var(--Font); text-align: start; cursor: pointer; }
+.Menu button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
+@keyframes menu-in { from { opacity: 0; transform: scale(.94); } }
+
+@media (max-width: 760px) { .Clock { margin-inline-start: auto; } .Brand-Text { display: none; } }
+@media (prefers-reduced-motion: reduce) { .Menu { animation: none; } .Window-Bar button::before, .Window-Bar button::after { transition: none; } }
+
+.Shell { grid-template-rows: auto minmax(0, 1fr); }
+:root .View span { font-family: var(--Font); }
+.Desk-Icons { gap: 2px; padding-block: 8px; }
+.Desk-Icon { padding-block: 4px; }
+.Desk-Icon b, .Desk-Icon b svg { width: 46px; height: 46px; }
+
+/* Text animations stay inside their window */
+.Window-Body { overflow: hidden; isolation: isolate; transform: translateZ(0); }
+.Window-Bar { position: relative; z-index: 3; }
+.Ink-Pen { position: absolute; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) { .Window-Bar button::before { transition: none; } }
+
+/* Emphasis: handwriting in Light, blackletter in Dark */
+:root:root :is(.View, .Project-Info) em { font-family: "Caveat", "Aref Ruqaa", cursive !important; font-style: normal; font-weight: 700; font-size: 1.18em; letter-spacing: 0; }
+:root:root[data-theme="gothic"] :is(.View, .Project-Info) em { font-family: "Grenze Gotisch", "Reem Kufi", serif !important; }
+
+/* Mathematics: a typeface made for formulas */
+:root:root :is(.HV-Label, .HV-Chip, .HV-Plot text) { font-family: "STIX Two Text", "Cambria Math", serif; font-style: italic; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* New windows fit beside the desktop icons */
+@media (min-width: 761px) { .Window:not(.Is-Max) { width: min(960px, calc(100% - 270px)); } }
+
+/* Decor and props drawn like the icons: rounded outline over two-tone fills */
+:is(.Prop, .HV-Deco) :is(path, rect, circle, ellipse, polygon, line) { stroke: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+:is(.Prop, .HV-Deco) [fill]:not([fill="none"]) { fill: var(--icon-fill-primary); }
+:root:root :is(.P-Paper, .Book.A, .Book.C) { fill: var(--icon-fill-primary); }
+:root:root :is(.Book.B, .Book-Pages) { fill: var(--icon-fill-secondary); opacity: 1; }
+:root:root :is(.P-Gold, .Book-Band) { stroke: var(--icon-accent); }
+:root:root .P-Flame { fill: var(--icon-fill-secondary); stroke: var(--icon-accent); }
+:root:root .HV-Deco .Crow { fill: color-mix(in srgb, var(--icon-stroke) 16%, var(--icon-fill-primary)); }
+
+/* Boot Screen: a terminal in both themes */
+:root:root .Loader { display: block; background: #0E0D0B; }
+.Boot { margin: 0; height: 100%; overflow: hidden; padding: max(20px, env(safe-area-inset-top)) 22px 20px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; white-space: pre-wrap; font: clamp(11px, 1.5vw, 14px)/1.65 "JetBrains Mono", monospace; color: #CFC7B5; }
+.Boot span { display: block; }
+.Boot b { color: #DDC393; font-weight: 600; }
+.Boot span:last-child::after { content: "▌"; color: #DDC393; animation: boot-caret .8s steps(1) infinite; }
+@keyframes boot-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .Boot span::after { animation: none; } }
+
+/* Short screens: keep every desktop icon in one column, clear of the windows */
+.Desk-Icons { flex-wrap: nowrap; overflow-y: auto; width: 124px; }
+.Desk-Icon { flex: none; }
+@media (max-height: 700px) { .Desk-Icons { gap: 0; } .Desk-Icon { gap: 0; font-size: 11px; } .Desk-Icon b, .Desk-Icon b svg { width: 30px; height: 30px; } }
