@@ -3,7 +3,6 @@
 // DOM Elements
 const Tabs = [...document.querySelectorAll(".Tab")];
 const Nav = document.getElementById("Primary-Nav");
-const Burger = document.getElementById("Burger");
 const HeroPlot = document.querySelector(".HV-Plot");
 
 // Helpers
@@ -23,12 +22,6 @@ function t(key, fallback = "", vars = {}) {
 }
 
 // Navigation & Menu
-function setMenuOpen(open) {
-    Nav.classList.toggle("Open", open);
-    Burger.setAttribute("aria-expanded", open);
-    Burger.setAttribute("aria-label", open ? t("menu.close", "Close menu") : t("menu.open", "Open menu"));
-}
-
 // Hero Plot Animation
 // Geometry mirrors the SVG: a 400 x 400 viewBox split into 15 x 15 grid cells
 const HERO_UNIT = 400 / 15;
@@ -129,7 +122,6 @@ function playHeroPlot() {
 function showView(name, { updateHash = true } = {}) {
     if (!getView(name)) return;
     Desktop.open(name);
-    setMenuOpen(false);
     if (name === "home") playHeroPlot();
 }
 
@@ -143,7 +135,6 @@ function viewNameFromHash() {
 Tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
         if (Desktop.toggle(tab.dataset.tab)) showView(tab.dataset.tab);
-        else setMenuOpen(false);
     });
 });
 
@@ -154,21 +145,8 @@ window.addEventListener("hashchange", () => {
 
 showView(viewNameFromHash(), { updateHash: false });
 
-// Mobile Menu Events
-Burger.addEventListener("click", () => {
-    setMenuOpen(Burger.getAttribute("aria-expanded") !== "true");
-});
-
 // Global Key & Click Handlers
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenuOpen(false);
-});
-
 document.addEventListener("click", (event) => {
-    if (Nav.classList.contains("Open") && !event.target.closest(".Topbar")) {
-        setMenuOpen(false);
-    }
-
     const trigger = event.target.closest("[data-goto]");
     if (trigger) {
         event.preventDefault();
@@ -418,7 +396,6 @@ function applyLang(lang) {
 
     translatePage(lang);
     updateThemeLabels();
-    setMenuOpen(Nav.classList.contains("Open"));
     renderExperience();
     renderNotes();
     try { localStorage.setItem("lang", lang); } catch {}
@@ -668,7 +645,7 @@ applyLang(LANGS.includes(savedLang) ? savedLang : "en");
     const loader = document.getElementById("Loader");
     if (!loader) return;
 
-    const LOADER_MIN_MS = 1400;
+    const LOADER_MIN_MS = 2600;
     const LOADER_MAX_MS = 5000;
 
     function hideLoader() {
