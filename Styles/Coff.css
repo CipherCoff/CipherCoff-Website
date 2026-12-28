@@ -1,4 +1,4 @@
-/* Tokens: Light */
+/* Light */
 :root {
     --Primary-Background: #FCF9F3;
     --Secondary-Background: #F4F1EB;
@@ -24,7 +24,7 @@
     --Glow-3: rgba(114, 91, 45, .09);
 }
 
-/* Tokens: Dark */
+/* Dark */
 :root[data-theme="gothic"] {
     --Primary-Background: #12110E;
     --Secondary-Background: #1E1C17;
