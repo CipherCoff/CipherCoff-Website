@@ -35,6 +35,8 @@
             if (card) return card.querySelector(".Project-Link").click();
             print(`open: no such app: ${arg || "(none)"}`);
         },
+        // Hidden command: absent from help and ls
+        coff: (arg) => (arg.toLowerCase() === "writing" ? Desktop.open("writing") : print("coff: nothing brewing")),
         theme: () => byId("Theme-Toggle").click(),
         lang: () => langToggle()?.click(),
         whoami: () => print("Cipher Coff — Engineer & Developer"),
@@ -118,7 +120,16 @@
     const Clock = document.createElement("time");
     Clock.className = "Clock";
     byId("Theme-Toggle").before(Clock);
-    const tick = () => (Clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+    const tick = () => {
+        const now = new Date();
+        const locale = Root.lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+        const time = document.createElement("b");
+        const date = document.createElement("span");
+        time.textContent = now.toLocaleTimeString(Root.lang === "ar" ? locale : "en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+        date.textContent = now.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+        Clock.replaceChildren(time, date);
+    };
     tick();
-    setInterval(tick, 10000);
+    setInterval(tick, 5000);
+    new MutationObserver(tick).observe(Root, { attributeFilter: ["lang"] });
 })();

@@ -21,7 +21,6 @@
     const Pen = document.createElement("span");
     Pen.className = "Ink-Pen";
     Pen.setAttribute("aria-hidden", "true");
-    document.body.append(Pen);
 
     const jobs = new Map(); // element -> state
     let observer = null;
@@ -69,7 +68,11 @@
         const box = range.getBoundingClientRect();
         if (!box.height) return;
         const rtl = getComputedStyle(node.parentElement).direction === "rtl";
-        Pen.style.transform = `translate(${rtl ? box.left - 2 : box.right}px, ${box.top}px)`;
+        // The pen lives inside its window, so it is clipped and stacked with it
+        const host = node.parentElement.closest(".Window-Body") || document.body;
+        if (Pen.parentElement !== host) host.append(Pen);
+        const frameBox = host.getBoundingClientRect();
+        Pen.style.transform = `translate(${(rtl ? box.left - 2 : box.right) - frameBox.left}px, ${box.top - frameBox.top}px)`;
         Pen.style.height = `${box.height}px`;
         Pen.classList.add("On");
     }

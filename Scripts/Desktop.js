@@ -121,6 +121,24 @@ const Desktop = (() => {
         win.style.top = `${Math.min(Math.max(y, 0), Stage.clientHeight - 44)}px`;
     };
 
+    // Section content scales with its window, within readable limits
+    const fitter = new ResizeObserver((entries) => entries.forEach(({ target, contentRect }) => {
+        const view = target.querySelector(".View");
+        const { width, height } = contentRect;
+        if (!view || !width) return;
+        const scale = width < 600 ? 0.92 : Math.min(Math.max(Math.min(width / 1100, height / 640), 0.76), 1.12);
+        view.style.zoom = scale.toFixed(3);
+    }));
+
+    // A project is laid out on a larger page, then shrunk to fit its window
+    const projectFitter = new ResizeObserver((entries) => entries.forEach(({ target, contentRect }) => {
+        const { width, height } = contentRect;
+        if (!width) return;
+        const scale = width < 600 ? 1 : Math.min(Math.max(Math.min(width / 1200, height / 640), 0.65), 1);
+        const size = `${100 / scale}%`;
+        Object.assign(target.firstElementChild.style, { width: size, height: size, transform: `scale(${scale})` });
+    }));
+
     function create(name, title, content) {
         const win = document.createElement("div");
         const offset = (Windows.size % 6) * STEP;
@@ -175,6 +193,7 @@ const Desktop = (() => {
 
         Stage.append(win);
         Windows.set(name, win);
+        fitter.observe(win.querySelector(".Window-Body"));
         relabel();
         return win;
     }
@@ -211,6 +230,20 @@ const Desktop = (() => {
         Icons.append(icon);
     });
 
+    // What a project section needs to match the portfolio
+    function appearance() {
+        const state = { theme: Root.dataset.theme === "gothic" ? "dark" : "light", lang: Root.lang || "en" };
+        try {
+            state.storedTheme = localStorage.getItem("theme") || "";
+            state.storedLang = localStorage.getItem("lang") || "";
+        } catch {}
+        return state;
+    }
+
+    new MutationObserver(() => {
+        Stage.querySelectorAll("iframe[src]").forEach((frame) => frame.contentWindow.postMessage(appearance(), "*"));
+    }).observe(Root, { attributeFilter: ["lang", "data-theme"] });
+
     // Each project opens as its own window
     function openProject(link) {
         const card = link.closest(".Project");
@@ -223,19 +256,17 @@ const Desktop = (() => {
             const info = document.createElement("div");
             info.className = "Project-Info";
             info.append(card.querySelector("h3").cloneNode(true), card.querySelector("p").cloneNode(true));
-            const external = document.createElement("a");
-            external.href = href;
-            external.target = "_blank";
-            external.rel = "noopener";
-            external.dataset.word = "tab";
-            info.append(external);
             const frame = document.createElement("iframe");
             frame.title = title;
-            win = create(key, title, [info, frame]);
+            const holder = document.createElement("div");
+            holder.className = "Project-Stage";
+            holder.append(frame);
+            win = create(key, title, [info, holder]);
+            projectFitter.observe(holder);
             win.classList.add("Window--Project");
         }
         const frame = win.querySelector("iframe");
-        if (!frame.getAttribute("src")) frame.src = href;
+        if (!frame.getAttribute("src")) frame.src = `${href}?${new URLSearchParams({ embed: 1, ...appearance() })}`;
         show(win);
     }
 
