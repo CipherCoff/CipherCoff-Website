@@ -326,37 +326,9 @@ em {
 :root[data-theme="gothic"] .Hdr-Btn .Ico-Book { display: block; }
 :root[data-theme="gothic"] .Hdr-Btn .Ico-Crow { display: none; }
 
-.Burger {
-    display: none;
-    flex: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 36px;
-    height: 36px;
-    justify-self: end;
-    border: 0;
-    border-radius: 50%;
-    background: var(--Secondary-Glass);
-    cursor: pointer;
-    transition: background .22s, transform .2s;
-}
 
-.Burger:hover { background: var(--Primary-Glass); }
-.Burger:active { transform: scale(.94); }
 
-.Burger span {
-    display: block;
-    width: 17px;
-    border: var(--Text) solid 1px;
-    border-radius: 2px;
-    transition: transform .3s var(--Ease), opacity .2s;
-}
 
-.Burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.Burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.Burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* Stage & Views */
 .Stage {
@@ -1658,43 +1630,19 @@ html.Lang-Out .Stage { filter: blur(4px); }
     .Brand-Text b { font-size: 13px; }
 
     .Header-Actions { margin-inline-start: auto; gap: 5px; }
-    .Burger { display: flex; width: 36px; height: 36px; margin-inline-start: 0; }
+
+    .Topbar { flex-wrap: wrap; }
 
     .Tabs {
-        position: absolute;
-        inset-inline-start: auto;
-        inset-inline-end: 0;
-        bottom: calc(100% + 10px);
-        display: none;
-        grid-template-columns: 1fr;
-        gap: 6px;
-        margin: 0;
-        padding: 10px;
-        border-radius: 22px;
-        border: 1px solid var(--Line);
-        background: var(--Secondary-Glass);
-        -webkit-backdrop-filter: blur(18px) saturate(1.4);
-        backdrop-filter: blur(18px) saturate(1.4);
-        box-shadow: var(--Shadow-LG);
-        overflow: visible;
-        transform-origin: bottom center;
-        justify-self: auto;
-        max-width: 16rem;
-    }
-
-    .Tabs.Open {
-        display: grid;
-        animation: menu-in .24s var(--Ease) both;
-    }
-
-    .Tab {
+        order: 3;
+        display: flex;
         width: 100%;
-        padding: 11px 14px;
-        border-radius: 14px;
-        background: var(--Primary-Glass);
-        font-size: 13.5px;
-        text-align: start;
+        margin: 0;
+        overflow-x: auto;
     }
+
+
+    .Tab { flex: none; }
 
     .Tab:hover { background: var(--Secondary-Glass); }
 
