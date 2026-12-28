@@ -22,7 +22,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Noto+Sans+Arabic:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@400..700&family=Cormorant+Garamond:wght@500;700&family=Grenze+Gotisch:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..700&family=Noto+Sans+Arabic:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@400..700&family=Cormorant+Garamond:wght@500;700&family=Grenze+Gotisch:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
 
     <link rel="stylesheet" href="Styles/Styles.css">
@@ -33,22 +33,9 @@
 
     <!-- Loading Screen -->
     <div class="Loader" id="Loader" aria-hidden="true">
-        <span class="Logo Loader-Logo">
-            <svg class="Ico-Coffee" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-7z"></path>
-                        <path d="M20 13.5h2a4 4 0 0 1 0 8h-2"></path>
-                        <path class="Steam S1" d="M9 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
-                        <path class="Steam S2" d="M14 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
-                    </svg>
-                    <svg class="Ico-Raven" viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
-                        <g class="Raven">
-                            <path d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"></path>
-                            <ellipse class="Raven-Eye" cx="13" cy="7.8" rx="1.1" ry="1.1"></ellipse>
-                        </g>
-                    </svg>
-        </span>
-        <span class="Loader-Bar"><i></i></span>
+        <pre class="Boot" id="Boot-Log" dir="ltr"></pre>
     </div>
+    <script src="Scripts/Boot.js"></script> <!-- Boot log -->
 
     <!-- App Shell -->
     <div class="Shell">
@@ -357,7 +344,7 @@
                         </div>
                         <div class="Project-Body">
                             <div class="Project-Meta"><span data-i18n="proj.3.cat">Game Website</span><span>2026</span></div>
-                            <h3 data-i18n-html="proj.3.title">Obsidian — Where strategy <em style="color: var(--Ink);">Cuts</em> like glass.</h3>
+                            <h3 data-i18n-html="proj.3.title" data-i18n-html="proj.3.title">Obsidian — Where strategy <em style="color: var(--Ink);">Cuts</em> like glass.</h3>
                             <p data-i18n="proj.3.desc">Chess platform for those who prefer the dark squares. A place of quiet intensity, sharp calculation, and elegant brutality — where every move is deliberate and every game feels like a ritual.</p>
                             <ul class="Tags">
                                 <li>Html</li><li>CSS</li><li>Javascript</li>
@@ -556,7 +543,7 @@
                         <p class="Kicker" data-i18n="writing.kicker">Private</p>
                         <h2 data-i18n="writing.title">Notes on building things</h2>
                     </div>
-                    <p class="Sub" data-i18n-html="writing.sub">Not linked in the nav — open it with #writing.</p>
+                    <p class="Sub" data-i18n-html="writing.sub">Not linked in the nav — run coff writing in the terminal.</p>
                 </header>
 
                 <div class="Note-Actions">
@@ -618,18 +605,8 @@
         <header class="Topbar Glass" id="Topbar">
             <a class="Brand" id="Brand" href="#home" aria-label="Cipher Coff, home" data-i18n-aria-label="brand.aria">
                 <span class="Logo" id="Logo" aria-hidden="true">
-                    <svg class="Ico-Coffee" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-7z"></path>
-                        <path d="M20 13.5h2a4 4 0 0 1 0 8h-2"></path>
-                        <path class="Steam S1" d="M9 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
-                        <path class="Steam S2" d="M14 4.5c0 1.6 1.2 1.9 1.2 3.4"></path>
-                    </svg>
-                    <svg class="Ico-Raven" viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
-                        <g class="Raven">
-                            <path d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"></path>
-                            <ellipse class="Raven-Eye" cx="13" cy="7.8" rx="1.1" ry="1.1"></ellipse>
-                        </g>
-                    </svg>
+                    <svg class="Ico-Coffee" width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1"/><path class="Steam S1" d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path class="Steam S2" d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5"/><path d="M16.746 16.726a3 3 0 1 0 .252 -5.555"/></svg>
+                    <svg class="Ico-Raven" width="24" height="24" viewBox="0 0 32 32" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><g class="Raven"><path style="fill:currentColor;fill-opacity:.16" d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"/><path d="M13 14c4 0 8 3 10 8M14 18c2.5 .5 4.500 2 6 4"/><circle class="Raven-Eye" cx="13" cy="7.800" r="1.100" style="fill:currentColor;stroke:none"/></g></svg>
                 </span>
                 <span class="Brand-Text">
                     <b data-i18n="brand.name">Cipher Coff</b>
@@ -664,11 +641,6 @@
                     </svg>
                     <span class="Lang-Code">EN</span>
                 </button>
-                <button class="Burger" id="Burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="Primary-Nav">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
         </header>
 
@@ -697,5 +669,6 @@
     <script src="Scripts/Reveal.js"></script> <!-- Section text reveal -->
     <script src="Scripts/Decor.js"></script> <!-- Draggable theme props -->
 
+    <script src="Scripts/Glyphs.js"></script> <!-- Page icons -->
 </body>
 </html>
