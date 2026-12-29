@@ -1,11 +1,14 @@
 // Cipher Coff — Terminal, Context Menu, Clock
 (() => {
+    // -1- Shared Helpers
+
     const byId = (id) => document.getElementById(id);
     const Root = document.documentElement;
     const APPS = ["home", "about", "work", "experience", "contact"];
     const langToggle = () => document.querySelector('[id^="Lang"]');
 
-    // Terminal
+    // -2- Terminal
+
     const Term = document.createElement("div");
     Term.className = "Terminal";
     Term.innerHTML = `<div aria-live="polite"></div><label>cipher@coff:~$ <input type="text" autocomplete="off" spellcheck="false" aria-label="Command"></label>`;
@@ -15,18 +18,25 @@
     const history = [];
     let cursor = 0;
 
+    // 2.1 - Print
+    // Adds one line of output to the terminal.
+
     const print = (text) => {
         const line = document.createElement("p");
         line.textContent = text;
         Log.append(line);
     };
+
+    // 2.2 - Open Terminal
+    // Shows the terminal window and focuses its input.
+
     const openTerminal = () => {
         Desktop.show(Win);
         Input.focus({ preventScroll: true });
     };
 
     const COMMANDS = {
-        help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\ntheme           switch light / dark\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
+        help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\ntheme           switch Dark Academia / Gothic\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
         ls: () => print([...APPS, ...[...document.querySelectorAll(".Project-Monogram")].map((el) => `"${el.textContent.trim()}"`)].join("  ")),
         open: (arg) => {
             const name = arg.replace(/"/g, "").toLowerCase();
@@ -66,7 +76,8 @@
     });
     Term.addEventListener("click", () => Input.focus({ preventScroll: true }));
 
-    // Context Menu
+    // -3- Context Menu
+
     const Menu = document.createElement("div");
     Menu.className = "Menu";
     Menu.hidden = true;
@@ -116,10 +127,15 @@
         list[(list.indexOf(document.activeElement) + step + list.length) % list.length].focus();
     });
 
-    // Menu Bar Clock
+    // -4- Menu Bar Clock
+
     const Clock = document.createElement("time");
     Clock.className = "Clock";
     byId("Theme-Toggle").before(Clock);
+
+    // 4.1 - Update Clock
+    // Writes the current time and date in the active language.
+
     const tick = () => {
         const now = new Date();
         const locale = Root.lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
