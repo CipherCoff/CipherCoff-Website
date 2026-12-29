@@ -1,25 +1,62 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap");
 
-/* Projects inside the portfolio */
+/* -1- Projects inside the portfolio */
 :root[data-embed][data-theme] {
-    --Primary-Background: #FCF9F3; --Secondary-Background: #F4F1EB;
-    --Primary-Accent: #725B2D; --Secondary-Accent: #725B2D; --On-Accent: #FCF9F3; --Text-On-Accent: #FCF9F3;
-    --Text: #1D1B17; --Primary-Text: #1D1B17; --Heading-Text: #1D1B17; --Ink: #725B2D;
-    --Mute: rgba(29,27,23,.68); --Secondary-Text: rgba(29,27,23,.68);
-    --Plate: #ECE9E3; --Primary-Glass: rgba(236,233,227,.62); --Secondary-Glass: rgba(252,249,243,.92);
-    --Line: rgba(29,27,23,.12); --Border-Hairline: rgba(29,27,23,.12);
-    --Square-Light: #ECE9E3; --Square-Dark: #B9A47A;
-    --Font: "Inter", "Noto Sans Arabic", sans-serif; --Font-Title: var(--Font); --Font-Body: var(--Font); --Font-Display: var(--Font);
-    --icon-stroke: #1D1B17; --icon-fill-primary: #ECE9E3; --icon-fill-secondary: #DDC393; --icon-accent: #725B2D;
+    --Primary-Background: #FCF9F3;
+    --Secondary-Background: #F4F1EB;
+    --Primary-Accent: #725B2D;
+    --Secondary-Accent: #725B2D;
+    --On-Accent: #FCF9F3;
+    --Text-On-Accent: #FCF9F3;
+    --Text: #1D1B17;
+    --Primary-Text: #1D1B17;
+    --Heading-Text: #1D1B17;
+    --Ink: #725B2D;
+    --Mute: rgba(29,27,23,.68);
+    --Secondary-Text: rgba(29,27,23,.68);
+    --Plate: #ECE9E3;
+    --Primary-Glass: rgba(236,233,227,.62);
+    --Secondary-Glass: rgba(252,249,243,.92);
+    --Line: rgba(29,27,23,.12);
+    --Border-Hairline: rgba(29,27,23,.12);
+    --Square-Light: #ECE9E3;
+    --Square-Dark: #B9A47A;
+    --Font: "Inter", "Noto Sans Arabic", sans-serif;
+    --Font-Title: var(--Font);
+    --Font-Body: var(--Font);
+    --Font-Display: var(--Font);
+    --icon-stroke: #1D1B17;
+    --icon-fill-primary: #ECE9E3;
+    --icon-fill-secondary: #DDC393;
+    --icon-accent: #725B2D;
 }
+
 :root[data-embed]:is([data-theme="dark"], [data-theme="gothic"], [data-theme="cold"]) {
-    --Primary-Background: #12110E; --Secondary-Background: #1E1C17;
-    --Primary-Accent: #DDC393; --Secondary-Accent: #DDC393; --On-Accent: #12110E; --Text-On-Accent: #12110E;
-    --Text: #FCF9F3; --Primary-Text: #FCF9F3; --Heading-Text: #FCF9F3; --Ink: #DDC393;
-    --Mute: rgba(252,249,243,.66); --Secondary-Text: rgba(252,249,243,.66);
-    --Plate: #28251F; --Primary-Glass: rgba(34,31,26,.62); --Secondary-Glass: rgba(40,37,31,.92);
-    --Line: rgba(252,249,243,.13); --Border-Hairline: rgba(252,249,243,.13);
-    --Square-Light: #8C8575; --Square-Dark: #3A3529;
-    --icon-stroke: #FCF9F3; --icon-fill-primary: #2D2923; --icon-fill-secondary: rgba(252,249,243,.09); --icon-accent: #DDC393;
+    --Primary-Background: #101114;
+    --Secondary-Background: #191B20;
+    --Primary-Accent: #9DB4DD;
+    --Secondary-Accent: #9DB4DD;
+    --On-Accent: #0B192C;
+    --Text-On-Accent: #0B192C;
+    --Text: #F2F4F8;
+    --Primary-Text: #F2F4F8;
+    --Heading-Text: #F2F4F8;
+    --Ink: #9DB4DD;
+    --Mute: rgba(242,244,248,.66);
+    --Secondary-Text: rgba(242,244,248,.66);
+    --Plate: #23262D;
+    --Primary-Glass: rgba(30,32,38,.62);
+    --Secondary-Glass: rgba(35,38,45,.92);
+    --Line: rgba(242,244,248,.13);
+    --Border-Hairline: rgba(242,244,248,.13);
+    --Square-Light: #7C8798;
+    --Square-Dark: #1D2C46;
+    --icon-stroke: #F2F4F8;
+    --icon-fill-primary: #23262D;
+    --icon-fill-secondary: rgba(242,244,248,.09);
+    --icon-accent: #9DB4DD;
 }
-:root[data-embed] :is(#Theme-Toggle, #Theme-Button, #Lang-Toggle, #Lang-Button, #Language, #Settings-Theme) { display: none; }
+
+:root[data-embed] :is(#Theme-Toggle, #Theme-Button, #Lang-Toggle, #Lang-Button, #Language, #Settings-Theme) {
+    display: none;
+}
