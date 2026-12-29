@@ -1,5 +1,7 @@
 // Projects shown as sections follow the portfolio's theme and language
 (() => {
+    // -1- Initialization
+
     const query = new URLSearchParams(location.search);
     if (!query.has("embed")) return;
     const Root = document.documentElement;
@@ -7,7 +9,11 @@
     let timers = [];
     Root.dataset.embed = "";
 
-    // Each project switches through its own control, so its own translations and redraws run
+    // -2- Functions
+
+    // 2.1 - Apply Appearance
+    // Matches the project theme and language to the portfolio.
+
     function apply() {
         const dark = ["dark", "gothic", "cold"].includes(Root.dataset.theme);
         const themeControl = document.querySelector("#Theme-Toggle, #Theme-Button");
@@ -23,18 +29,25 @@
         }
     }
 
-    // The projects share storage with the portfolio, so its own choices are put back
+    // 2.2 - Restore Storage
+    // Puts back the portfolio's saved choices.
+
     function restore() {
         Object.entries({ theme: state.storedTheme, lang: state.storedLang }).forEach(([key, value]) => {
             try { if (value) localStorage.setItem(key, value); } catch {}
         });
     }
 
+    // 2.3 - Sync
+    // Applies the appearance and retries while the project loads.
+
     function sync() {
         timers.forEach(clearTimeout);
         apply();
         timers = [setTimeout(apply, 900), setTimeout(apply, 2000), setTimeout(restore, 2200)];
     }
+
+    // -3- Event Listeners
 
     window.addEventListener("message", (event) => {
         if (event.source !== window.parent || !event.data?.theme) return;
