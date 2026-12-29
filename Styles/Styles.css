@@ -1,9 +1,7 @@
-/* Importing Google Fonts*/
+/* -1- Importing Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
 
-/* Variables */
-
-/* Dark Academia Theme */
+/* -2- Dark Academia Theme */
 :root {
     /* Background */
     --Primary-Background: #211815;
@@ -50,7 +48,7 @@
     color-scheme: light;
 }
 
-/* Gothic Theme */
+/* -3- Gothic Theme */
 :root[data-theme="gothic"] {
     --Primary-Background: #101010;
     --Secondary-Background: #181818;
@@ -79,7 +77,7 @@
     color-scheme: dark;
 }
 
-/* Base Layout */
+/* -4- Base Layout */
 *, *::before, *::after {
     box-sizing: border-box;
     user-select: none;
@@ -98,8 +96,8 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     background: radial-gradient(900px 600px at 10% 0%, var(--Secondary-Background), transparent 60%),
-                radial-gradient(820px 620px at 100% 100%, color-mix(in srgb, var(--Secondary-Accent) 65%, transparent), transparent 58%),
-                var(--Primary-Background);
+        radial-gradient(820px 620px at 100% 100%, color-mix(in srgb, var(--Secondary-Accent) 65%, transparent), transparent 58%),
+        var(--Primary-Background);
     background-attachment: fixed;
 }
 
@@ -118,7 +116,10 @@ body::after {
     animation: drift 24s ease-in-out infinite alternate;
 }
 
-body::before { top: -120px; left: -120px; }
+body::before {
+    top: -120px;
+    left: -120px;
+}
 
 body::after {
     bottom: -140px;
@@ -128,12 +129,33 @@ body::after {
     animation-direction: alternate-reverse;
 }
 
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-img, svg { display: block; max-width: 100%; }
-button { font: inherit; color: inherit; }
-a { color: inherit; text-decoration: none; }
-i { font-size: 25px; }
+h1, h2, h3, p, ul, ol, dl, dd {
+    margin: 0;
+}
+
+ul, ol {
+    padding: 0;
+    list-style: none;
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+i {
+    font-size: 25px;
+}
 
 em {
     font-family: var(--Font-Hand);
@@ -167,7 +189,7 @@ em {
     box-shadow: var(--Shadow);
 }
 
-/* Shell */
+/* -5- Shell */
 .Shell {
     position: relative;
     z-index: 1;
@@ -183,9 +205,11 @@ em {
     gap: var(--Gap);
 }
 
-.Stage, .Topbar { min-width: 0; }
+.Stage, .Topbar {
+    min-width: 0;
+}
 
-/* Header & Navigation */
+/* -6- Header & Navigation */
 .Topbar {
     position: relative;
     display: grid;
@@ -225,7 +249,6 @@ em {
     animation-play-state: paused;
 }
 
-
 .Brand-Text {
     display: flex;
     flex-direction: column;
@@ -263,7 +286,9 @@ em {
     -webkit-overflow-scrolling: touch;
 }
 
-.Tabs::-webkit-scrollbar { display: none; }
+.Tabs::-webkit-scrollbar {
+    display: none;
+}
 
 .Tab {
     flex: none;
@@ -280,9 +305,18 @@ em {
     transition: background .22s, color .22s, box-shadow .25s, transform .2s;
 }
 
-.Tab[hidden] { display: none; }
-.Tab:hover { color: var(--Text); background: var(--Secondary-Glass); }
-.Tab:active { transform: scale(.97); }
+.Tab[hidden] {
+    display: none;
+}
+
+.Tab:hover {
+    color: var(--Text);
+    background: var(--Secondary-Glass);
+}
+
+.Tab:active {
+    transform: scale(.97);
+}
 
 .Tab[aria-selected="true"] {
     background: var(--Primary-Accent);
@@ -317,20 +351,37 @@ em {
     transition: background .22s, color .22s, transform .2s;
 }
 
-.Hdr-Btn:hover { background: var(--Primary-Glass); color: var(--Primary-Accent); transform: translateY(-1px); }
-.Hdr-Btn:active { transform: scale(.94); }
-.Hdr-Btn .Lang-Code { line-height: 1; }
+.Hdr-Btn:hover {
+    background: var(--Primary-Glass);
+    color: var(--Primary-Accent);
+    transform: translateY(-1px);
+}
 
-.Hdr-Btn .Ico-Book { display: none; }
-.Hdr-Btn .Ico-Crow { display: block; }
-:root[data-theme="gothic"] .Hdr-Btn .Ico-Book { display: block; }
-:root[data-theme="gothic"] .Hdr-Btn .Ico-Crow { display: none; }
+.Hdr-Btn:active {
+    transform: scale(.94);
+}
 
+.Hdr-Btn .Lang-Code {
+    line-height: 1;
+}
 
+.Hdr-Btn .Ico-Book {
+    display: none;
+}
 
+.Hdr-Btn .Ico-Crow {
+    display: block;
+}
 
+:root[data-theme="gothic"] .Hdr-Btn .Ico-Book {
+    display: block;
+}
 
-/* Stage & Views */
+:root[data-theme="gothic"] .Hdr-Btn .Ico-Crow {
+    display: none;
+}
+
+/* -7- Stage & Views */
 .Stage {
     position: relative;
     min-height: 0;
@@ -348,18 +399,33 @@ em {
     scrollbar-color: color-mix(in srgb, var(--Primary-Accent) 35%, transparent) transparent;
 }
 
-.View[hidden] { display: none !important; }
-.View:focus-visible { outline: none; }
-.View.Active { animation: rise .45s var(--Ease) both; }
+.View[hidden] {
+    display: none !important;
+}
 
-.View::-webkit-scrollbar { width: 10px; }
-.View::-webkit-scrollbar-track { background: transparent; }
+.View:focus-visible {
+    outline: none;
+}
+
+.View.Active {
+    animation: rise .45s var(--Ease) both;
+}
+
+.View::-webkit-scrollbar {
+    width: 10px;
+}
+
+.View::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 .View::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--Primary-Accent) 30%, transparent);
     background-clip: padding-box;
     border: 3px solid transparent;
     border-radius: 99px;
 }
+
 .View::-webkit-scrollbar-thumb:hover {
     background: color-mix(in srgb, var(--Primary-Accent) 55%, transparent);
     background-clip: padding-box;
@@ -373,7 +439,7 @@ em {
     justify-content: safe center;
 }
 
-/* Shared Typography & Layout */
+/* -8- Shared Typography & Layout */
 .Kicker {
     font-size: 11.5px;
     font-weight: 700;
@@ -423,7 +489,7 @@ h2 {
     border-top: 1px solid var(--Line);
 }
 
-/* Controls & Buttons */
+/* -9- Controls & Buttons */
 .Button {
     position: relative;
     overflow: hidden;
@@ -459,8 +525,13 @@ h2 {
     box-shadow: 0 10px 26px color-mix(in srgb, var(--Primary-Accent) 34%, transparent);
 }
 
-.Button:hover::before { transform: translateX(130%); }
-.Button:active { transform: scale(.96); }
+.Button:hover::before {
+    transform: translateX(130%);
+}
+
+.Button:active {
+    transform: scale(.96);
+}
 
 .Button.Ghost {
     background: var(--Secondary-Glass);
@@ -469,9 +540,12 @@ h2 {
     box-shadow: none;
 }
 
-.Button.Ghost:hover { background: var(--Primary-Glass); box-shadow: var(--Shadow); }
+.Button.Ghost:hover {
+    background: var(--Primary-Glass);
+    box-shadow: var(--Shadow);
+}
 
-/* Home View */
+/* -10- Home View */
 .Chip {
     display: inline-flex;
     align-items: center;
@@ -524,7 +598,7 @@ h2 {
     color: var(--Primary-Accent);
 }
 
-/* Hero Visual */
+/* -11- Hero Visual */
 .Hero-Visual {
     position: relative;
     isolation: isolate;
@@ -542,13 +616,14 @@ h2 {
     border-radius: var(--Radius-LG);
 }
 
-.HV-Card.Glass { background: color-mix(in srgb, var(--Plate) 90%, transparent); }
+.HV-Card.Glass {
+    background: color-mix(in srgb, var(--Plate) 90%, transparent);
+}
 
 .HV-Grid {
     position: absolute;
     inset: -1px;
-    background-image:
-        linear-gradient(color-mix(in srgb, var(--Primary-Accent) 26%, transparent) 1px, transparent 1px),
+    background-image: linear-gradient(color-mix(in srgb, var(--Primary-Accent) 26%, transparent) 1px, transparent 1px),
         linear-gradient(90deg, color-mix(in srgb, var(--Primary-Accent) 26%, transparent) 1px, transparent 1px);
     background-size: calc(100cqw / 15) calc(100cqw / 15);
     -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 48%, transparent 96%);
@@ -577,7 +652,10 @@ h2 {
     stroke-linejoin: round;
 }
 
-.HV-Curve.Sin { stroke: var(--Primary-Accent); stroke-width: 4.6; }
+.HV-Curve.Sin {
+    stroke: var(--Primary-Accent);
+    stroke-width: 4.6;
+}
 
 .HV-Curve.Cos {
     stroke: var(--Text);
@@ -600,11 +678,23 @@ h2 {
     stroke-linecap: round;
 }
 
-.HV-Halo { fill: var(--Primary-Accent); fill-opacity: .22; }
+.HV-Halo {
+    fill: var(--Primary-Accent);
+    fill-opacity: .22;
+}
 
-.HV-Dot { stroke: var(--Plate); stroke-width: 3; }
-.HV-Dot.Sin { fill: var(--Primary-Accent); }
-.HV-Dot.Cos { fill: var(--Text); }
+.HV-Dot {
+    stroke: var(--Plate);
+    stroke-width: 3;
+}
+
+.HV-Dot.Sin {
+    fill: var(--Primary-Accent);
+}
+
+.HV-Dot.Cos {
+    fill: var(--Text);
+}
 
 .HV-Read,
 .HV-Label {
@@ -613,10 +703,21 @@ h2 {
     user-select: none;
 }
 
-.HV-Read { font-size: 16px; }
-.HV-Read .K { fill: var(--Mute); }
-.HV-Read .X { fill: var(--Text); }
-.HV-Read .S { fill: var(--Primary-Accent); }
+.HV-Read {
+    font-size: 16px;
+}
+
+.HV-Read .K {
+    fill: var(--Mute);
+}
+
+.HV-Read .X {
+    fill: var(--Text);
+}
+
+.HV-Read .S {
+    fill: var(--Primary-Accent);
+}
 
 .HV-Label {
     font-size: 15px;
@@ -667,15 +768,20 @@ h2 {
     border-radius: 99px;
 }
 
-.HV-Chip.C1::before { background: var(--Primary-Accent); }
+.HV-Chip.C1::before {
+    background: var(--Primary-Accent);
+}
 
 .HV-Chip.C2::before {
     background: repeating-linear-gradient(90deg, var(--Text) 0 .24em, transparent .24em .46em);
     opacity: .55;
 }
 
-/* Hero Decorations: books (Academia) or crows (Gothic) behind the card corners */
-.HV-Defs { position: absolute; }
+/* -12- Hero Decorations */
+/* books or crows behind the card corners */
+.HV-Defs {
+    position: absolute;
+}
 
 .HV-Deco {
     position: absolute;
@@ -687,21 +793,59 @@ h2 {
     pointer-events: none;
     direction: ltr;
 }
+
 /* 11% padding of the visual = 22% of this box, so the art lines up with the card corner */
-.HV-Deco--Top { top: -2%; right: -2%; }
-.HV-Deco--Bottom { bottom: -2%; left: -2%; }
+.HV-Deco--Top {
+    top: -2%;
+    right: -2%;
+}
 
-.Book { stroke: #8A6B3F; stroke-width: 1.3; }
-.Book.A { fill: #4A2F1D; }
-.Book.B { fill: #5B1F1C; }
-.Book.C { fill: #27372A; }
-.Book-Pages { fill: #BFA87E; opacity: .8; }
-.Book-Band { fill: none; stroke: #B08D57; stroke-width: 1.5; opacity: .85; }
+.HV-Deco--Bottom {
+    bottom: -2%;
+    left: -2%;
+}
 
-.Crow { fill: var(--Mute); }
-.Branch { fill: none; stroke: var(--Text); stroke-width: 3; stroke-linecap: round; }
+.Book {
+    stroke: #8A6B3F;
+    stroke-width: 1.3;
+}
 
-/* Cathedral */
+.Book.A {
+    fill: #4A2F1D;
+}
+
+.Book.B {
+    fill: #5B1F1C;
+}
+
+.Book.C {
+    fill: #27372A;
+}
+
+.Book-Pages {
+    fill: #BFA87E;
+    opacity: .8;
+}
+
+.Book-Band {
+    fill: none;
+    stroke: #B08D57;
+    stroke-width: 1.5;
+    opacity: .85;
+}
+
+.Crow {
+    fill: var(--Mute);
+}
+
+.Branch {
+    fill: none;
+    stroke: var(--Text);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* -13- Cathedral */
 .HV-Cathedral {
     position: absolute;
     inset: 0;
@@ -709,19 +853,53 @@ h2 {
     height: 100%;
     direction: ltr;
 }
-.HV-Cathedral .Moon { fill: var(--Secondary-Accent); opacity: .16; }
-.HV-Cathedral .Stone { fill: var(--Secondary-Background); stroke: var(--Mute); stroke-width: 1.6; stroke-linejoin: round; }
-.HV-Cathedral .Line,
-.HV-Cathedral .Tracery { fill: none; stroke: var(--Mute); stroke-width: 1.6; stroke-linecap: round; }
-.HV-Cathedral .Win { fill: color-mix(in srgb, var(--Ink) 30%, var(--Primary-Background)); stroke: var(--Mute); stroke-width: 1.2; }
-.HV-Cathedral .Door { fill: var(--Primary-Background); stroke: var(--Mute); stroke-width: 1.6; }
 
-/* The visual follows the theme */
+.HV-Cathedral .Moon {
+    fill: var(--Secondary-Accent);
+    opacity: .16;
+}
+
+.HV-Cathedral .Stone {
+    fill: var(--Secondary-Background);
+    stroke: var(--Mute);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+.HV-Cathedral .Line,
+.HV-Cathedral .Tracery {
+    fill: none;
+    stroke: var(--Mute);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.HV-Cathedral .Win {
+    fill: color-mix(in srgb, var(--Ink) 30%, var(--Primary-Background));
+    stroke: var(--Mute);
+    stroke-width: 1.2;
+}
+
+.HV-Cathedral .Door {
+    fill: var(--Primary-Background);
+    stroke: var(--Mute);
+    stroke-width: 1.6;
+}
+
+/* -14- The visual follows the theme */
 .HV-Crows,
 .HV-Cathedral,
-:root[data-theme="gothic"] :is(.HV-Books, .HV-Grid, .HV-Plot, .HV-Row) { display: none; }
-:root[data-theme="gothic"] .HV-Crows { display: inline; }
-:root[data-theme="gothic"] .HV-Cathedral { display: block; }
+:root[data-theme="gothic"] :is(.HV-Books, .HV-Grid, .HV-Plot, .HV-Row) {
+    display: none;
+}
+
+:root[data-theme="gothic"] .HV-Crows {
+    display: inline;
+}
+
+:root[data-theme="gothic"] .HV-Cathedral {
+    display: block;
+}
 
 .Lede {
     margin-top: 8px;
@@ -731,8 +909,15 @@ h2 {
     color: var(--Mute);
 }
 
-.Lede b { color: var(--Text); font-weight: 600; }
-.Lede.Center { margin-inline: auto; text-align: center; }
+.Lede b {
+    color: var(--Text);
+    font-weight: 600;
+}
+
+.Lede.Center {
+    margin-inline: auto;
+    text-align: center;
+}
 
 .Actions {
     display: flex;
@@ -772,7 +957,7 @@ h2 {
     letter-spacing: -.01em;
 }
 
-/* Cards & Tags */
+/* -15- Cards & Tags */
 .Card {
     border-radius: var(--Radius);
     background: var(--Secondary-Glass);
@@ -799,14 +984,14 @@ h2 {
     white-space: nowrap;
 }
 
-/* Work View */
+/* -16- Work View */
 .Work-Grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--Gap);
 }
 
-/* Work Filters */
+/* -17- Work Filters */
 .Filter-Bar {
     display: flex;
     flex-wrap: wrap;
@@ -838,8 +1023,14 @@ h2 {
     transition: background .22s, color .22s, box-shadow .25s, transform .2s;
 }
 
-.Filter-Btn:hover { color: var(--Text); background: var(--Primary-Glass); }
-.Filter-Btn:active { transform: scale(.97); }
+.Filter-Btn:hover {
+    color: var(--Text);
+    background: var(--Primary-Glass);
+}
+
+.Filter-Btn:active {
+    transform: scale(.97);
+}
 
 .Filter-Btn[aria-pressed="true"] {
     background: var(--Primary-Accent);
@@ -859,8 +1050,13 @@ h2 {
     text-align: center;
 }
 
-.Filter-Btn[aria-pressed="true"] .Filter-Count { background: rgba(255, 255, 255, .22); }
-.Filter-Btn.Is-Empty:not([aria-pressed="true"]) { opacity: .6; }
+.Filter-Btn[aria-pressed="true"] .Filter-Count {
+    background: rgba(255, 255, 255, .22);
+}
+
+.Filter-Btn.Is-Empty:not([aria-pressed="true"]) {
+    opacity: .6;
+}
 
 .Work-Empty {
     padding: clamp(28px, 6vw, 56px) 16px;
@@ -870,7 +1066,9 @@ h2 {
     text-align: center;
 }
 
-.Work-Empty[hidden] { display: none; }
+.Work-Empty[hidden] {
+    display: none;
+}
 
 .Work-Empty h3 {
     margin-bottom: 4px;
@@ -893,8 +1091,13 @@ h2 {
     overflow: hidden;
 }
 
-.Project[hidden] { display: none; }
-.Project.Pop { animation: rise .4s var(--Ease) backwards; }
+.Project[hidden] {
+    display: none;
+}
+
+.Project.Pop {
+    animation: rise .4s var(--Ease) backwards;
+}
 
 .Project-Cover {
     position: relative;
@@ -905,7 +1108,7 @@ h2 {
     padding: 12px 16px;
     overflow: hidden;
     background: radial-gradient(90% 100% at 15% 0%, var(--card-a), transparent 70%),
-                linear-gradient(140deg, var(--card-a), var(--card-b));
+        linear-gradient(140deg, var(--card-a), var(--card-b));
 }
 
 .Project-Cover::after {
@@ -916,7 +1119,9 @@ h2 {
     transition: transform .8s var(--Ease);
 }
 
-.Project:hover .Project-Cover::after { transform: translateX(-10px); }
+.Project:hover .Project-Cover::after {
+    transform: translateX(-10px);
+}
 
 .Project-Index {
     position: relative;
@@ -939,7 +1144,9 @@ h2 {
     transition: transform .4s var(--Ease);
 }
 
-.Project:hover .Project-Monogram { transform: translateX(4px); }
+.Project:hover .Project-Monogram {
+    transform: translateX(4px);
+}
 
 .Project-Body {
     display: flex;
@@ -988,11 +1195,19 @@ h2 {
     transition: border-color .25s;
 }
 
-.Project-Link:hover { border-color: var(--Primary-Accent); }
-.Project-Link span { transition: transform .3s var(--Ease); }
-.Project-Link:hover span { transform: translate(2px, -2px); }
+.Project-Link:hover {
+    border-color: var(--Primary-Accent);
+}
 
-/* About View */
+.Project-Link span {
+    transition: transform .3s var(--Ease);
+}
+
+.Project-Link:hover span {
+    transform: translate(2px, -2px);
+}
+
+/* -18- About View */
 .About-Grid {
     display: grid;
     grid-template-columns: .62fr 1.38fr;
@@ -1011,16 +1226,15 @@ h2 {
     border-radius: var(--Radius);
     border: 1px solid var(--Line);
     background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--Secondary-Accent) 45%, transparent), transparent 62%),
-                var(--Secondary-Glass);
+        var(--Secondary-Glass);
     text-align: center;
     color: color-mix(in srgb, var(--Primary-Accent) 55%, var(--Text));
 }
 
 .Portrait-Frame img {
-  border-radius: var(--Radius);
-  width: 100%;
-  height: 100%;
-  
+    border-radius: var(--Radius);
+    width: 100%;
+    height: 100%;
 }
 
 .Portrait-Frame span {
@@ -1089,9 +1303,11 @@ h2 {
     color: var(--Mute);
 }
 
-.Skill .Tags { margin-bottom: 0; }
+.Skill .Tags {
+    margin-bottom: 0;
+}
 
-/* Experience View */
+/* -19- Experience View */
 .Timeline {
     display: flex;
     flex-direction: column;
@@ -1109,9 +1325,22 @@ h2 {
     transition: transform .22s, box-shadow .25s;
 }
 
-.When { display: flex; flex-direction: column; gap: 2px; }
-.When b { font-size: 12.5px; font-weight: 700; }
-.When span { font-size: 11.5px; font-weight: 600; color: var(--Mute); }
+.When {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.When b {
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.When span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--Mute);
+}
 
 .What h3 {
     margin-bottom: 3px;
@@ -1120,7 +1349,10 @@ h2 {
     letter-spacing: -.018em;
 }
 
-.What h3 span { font-weight: 500; color: var(--Mute); }
+.What h3 span {
+    font-weight: 500;
+    color: var(--Mute);
+}
 
 .What p {
     max-width: 66ch;
@@ -1129,7 +1361,7 @@ h2 {
     color: var(--Mute);
 }
 
-/* Skills: Rings */
+/* -20- Skills - Rings */
 .Ring-Grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1167,7 +1399,7 @@ h2 {
         from -90deg,
         var(--Primary-Accent) calc(var(--p) * 1%),
         color-mix(in srgb, var(--Primary-Accent) 16%, transparent) 0
-    );
+        );
 }
 
 .Ring::before {
@@ -1196,7 +1428,7 @@ h2 {
     color: var(--Mute);
 }
 
-/* Skills: Bars */
+/* -21- Skills - Bars */
 .Bar-List {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1219,7 +1451,11 @@ h2 {
     margin-bottom: 8px;
 }
 
-.Bar-Top b { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.Bar-Top b {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
 
 .Bar-Top span {
     font-family: var(--Font-Mono);
@@ -1244,13 +1480,27 @@ h2 {
     transform-origin: left center;
 }
 
-.View.Active .Bar-Fill { animation: fill .9s var(--Ease) both; }
-.View.Active .Ring-Item { animation: rise .5s var(--Ease) both; }
-.View.Active .Ring-Item:nth-child(2) { animation-delay: .06s; }
-.View.Active .Ring-Item:nth-child(3) { animation-delay: .12s; }
-.View.Active .Ring-Item:nth-child(4) { animation-delay: .18s; }
+.View.Active .Bar-Fill {
+    animation: fill .9s var(--Ease) both;
+}
 
-/* Writing View */
+.View.Active .Ring-Item {
+    animation: rise .5s var(--Ease) both;
+}
+
+.View.Active .Ring-Item:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.View.Active .Ring-Item:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.View.Active .Ring-Item:nth-child(4) {
+    animation-delay: .18s;
+}
+
+/* -22- Writing View */
 .Writing {
     overflow: hidden;
     border-radius: var(--Radius-SM);
@@ -1258,7 +1508,9 @@ h2 {
     background: var(--Secondary-Glass);
 }
 
-.Writing li + li { border-top: 1px solid var(--Line); }
+.Writing li + li {
+    border-top: 1px solid var(--Line);
+}
 
 .Writing a {
     display: grid;
@@ -1269,7 +1521,9 @@ h2 {
     transition: background .22s;
 }
 
-.Writing a:hover { background: var(--Primary-Glass); }
+.Writing a:hover {
+    background: var(--Primary-Glass);
+}
 
 .Date {
     font-size: 10.5px;
@@ -1287,7 +1541,9 @@ h2 {
     transition: color .22s;
 }
 
-.Writing a:hover .WTitle { color: var(--Primary-Accent); }
+.Writing a:hover .WTitle {
+    color: var(--Primary-Accent);
+}
 
 .Arrow {
     font-size: 14px;
@@ -1295,9 +1551,12 @@ h2 {
     transition: transform .3s var(--Ease), color .22s;
 }
 
-.Writing a:hover .Arrow { transform: translate(3px, -3px); color: var(--Primary-Accent); }
+.Writing a:hover .Arrow {
+    transform: translate(3px, -3px);
+    color: var(--Primary-Accent);
+}
 
-/* Contact View */
+/* -23- Contact View */
 .Contact-Inner {
     max-width: 700px;
     margin-inline: auto;
@@ -1318,7 +1577,9 @@ h2 {
     color: var(--Primary-Accent);
 }
 
-.Contact-Inner .Lede { margin-top: 14px; }
+.Contact-Inner .Lede {
+    margin-top: 14px;
+}
 
 .Contact-Card {
     margin-top: 22px;
@@ -1336,7 +1597,9 @@ h2 {
     padding: 12px 14px;
 }
 
-.Contact-Row + .Contact-Row { border-top: 1px solid var(--Line); }
+.Contact-Row + .Contact-Row {
+    border-top: 1px solid var(--Line);
+}
 
 .CI {
     display: grid;
@@ -1373,7 +1636,9 @@ h2 {
     transition: color .22s;
 }
 
-.CMeta a:hover { color: var(--Primary-Accent); }
+.CMeta a:hover {
+    color: var(--Primary-Accent);
+}
 
 .IconButton {
     display: grid;
@@ -1389,13 +1654,32 @@ h2 {
     transition: color .22s, background .22s, transform .2s;
 }
 
-.IconButton:hover { color: var(--Primary-Accent); background: var(--Secondary-Glass); transform: translateY(-1px); }
-.IconButton:active { transform: scale(.94); }
+.IconButton:hover {
+    color: var(--Primary-Accent);
+    background: var(--Secondary-Glass);
+    transform: translateY(-1px);
+}
 
-.IconButton .Ico-Check { display: none; }
-.IconButton.Is-Copied { color: var(--Primary-Accent); border-color: var(--Primary-Accent); }
-.IconButton.Is-Copied .Ico-Copy { display: none; }
-.IconButton.Is-Copied .Ico-Check { display: block; }
+.IconButton:active {
+    transform: scale(.94);
+}
+
+.IconButton .Ico-Check {
+    display: none;
+}
+
+.IconButton.Is-Copied {
+    color: var(--Primary-Accent);
+    border-color: var(--Primary-Accent);
+}
+
+.IconButton.Is-Copied .Ico-Copy {
+    display: none;
+}
+
+.IconButton.Is-Copied .Ico-Check {
+    display: block;
+}
 
 .Socials {
     display: flex;
@@ -1423,9 +1707,8 @@ h2 {
     box-shadow: 0 8px 20px color-mix(in srgb, var(--Primary-Accent) 32%, transparent);
 }
 
-/* Handwriting
-   Used for the personal voice only: intros, accent words, principles, captions.
-   Dense reading text (descriptions, paragraphs, UI) stays in Inter for legibility. */
+/* -24- Handwriting */
+/* Used for the personal voice only: intros, accent words, principles, captions. Dense reading text (descriptions, paragraphs, UI) stays in Inter for legibility. */
 .Lede,
 .Sub,
 .Principles [data-i18n],
@@ -1440,7 +1723,9 @@ h2 {
     line-height: 1.5;
 }
 
-.Lede b { font-weight: 700; }
+.Lede b {
+    font-weight: 700;
+}
 
 .Sub {
     font-size: calc(13.5px * var(--Hand-K));
@@ -1460,9 +1745,7 @@ h2 {
     font-weight: 700;
 }
 
-
-
-/* Tooltip */
+/* -25- Tooltip */
 #Tip {
     position: fixed;
     left: 0;
@@ -1491,7 +1774,7 @@ h2 {
     transform: none;
 }
 
-/* Language Switch */
+/* -26- Language Switch */
 .Stage,
 .Topbar {
     transition: opacity .38s var(--Ease), transform .38s var(--Ease), filter .38s var(--Ease);
@@ -1504,41 +1787,110 @@ html.Lang-Out .Topbar {
     transition-duration: .22s;
 }
 
-html.Lang-Out .Stage { filter: blur(4px); }
+html.Lang-Out .Stage {
+    filter: blur(4px);
+}
 
-/* Motion & Keyframes */
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-@keyframes drift { to { transform: translate(140px, 90px) scale(1.25); } }
-@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-@keyframes fill { from { transform: scaleX(0); } }
+/* -27- Motion & Keyframes */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate(140px, 90px) scale(1.25);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
+    }
+}
+
+@keyframes fill {
+    from {
+        transform: scaleX(0);
+    }
+}
 
 @keyframes breathe {
-    0%, 100% { box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 32%, transparent); }
-    50%      { box-shadow: 0 4px 22px color-mix(in srgb, var(--Primary-Accent) 58%, transparent); }
+    0%, 100% {
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--Primary-Accent) 32%, transparent);
+    }
+
+    50% {
+        box-shadow: 0 4px 22px color-mix(in srgb, var(--Primary-Accent) 58%, transparent);
+    }
 }
 
 @keyframes hv-bob {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-3px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
 }
 
 @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 50%, transparent); }
-    70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--Primary-Accent) 0%, transparent); }
-    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 0%, transparent); }
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 50%, transparent);
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px color-mix(in srgb, var(--Primary-Accent) 0%, transparent);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 0%, transparent);
+    }
 }
 
 @keyframes menu-in {
-    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+    }
 }
 
 @media (hover: hover) {
-    .Card:hover { transform: translateY(-3px); box-shadow: var(--Shadow-LG); }
-    .Fact:hover { transform: translateY(-2px); box-shadow: var(--Shadow); }
-    .Timeline .Row:hover { transform: translateX(4px); box-shadow: var(--Shadow); }
-    [dir="rtl"] .Timeline .Row:hover { transform: translateX(-4px); }
-    .Ring-Item:hover { transform: translateY(-3px); box-shadow: var(--Shadow); }
-    .Bar-Item:hover { transform: translateY(-2px); box-shadow: var(--Shadow); }
+    .Card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--Shadow-LG);
+    }
+
+    .Fact:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--Shadow);
+    }
+
+    .Timeline .Row:hover {
+        transform: translateX(4px);
+        box-shadow: var(--Shadow);
+    }
+
+    [dir="rtl"] .Timeline .Row:hover {
+        transform: translateX(-4px);
+    }
+
+    .Ring-Item:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--Shadow);
+    }
+
+    .Bar-Item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--Shadow);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1547,56 +1899,115 @@ html.Lang-Out .Stage { filter: blur(4px); }
         animation-iteration-count: 1 !important;
         transition-duration: .001ms !important;
     }
-    body::before, body::after { animation: none; }
+
+    body::before, body::after {
+        animation: none;
+    }
 }
 
-/* Right-to-Left (Arabic) */
-[dir="rtl"] .Project-Link span { transform: none; }
-[dir="rtl"] .CMeta a { display: block; direction: ltr; unicode-bidi: plaintext; text-align: right; }
-[dir="rtl"] .Bar-Fill { transform-origin: right center; background: linear-gradient(270deg, var(--Secondary-Accent), var(--Primary-Accent)); }
+/* -28- Right-to-Left */
+[dir="rtl"] .Project-Link span {
+    transform: none;
+}
+
+[dir="rtl"] .CMeta a {
+    display: block;
+    direction: ltr;
+    unicode-bidi: plaintext;
+    text-align: right;
+}
+
+[dir="rtl"] .Bar-Fill {
+    transform-origin: right center;
+    background: linear-gradient(270deg, var(--Secondary-Accent), var(--Primary-Accent));
+}
+
 [dir="rtl"] .Ring-Item,
 [dir="rtl"] .Ring span,
-[dir="rtl"] .Bar-Top span { direction: ltr; }
+[dir="rtl"] .Bar-Top span {
+    direction: ltr;
+}
 
-/* Arabic Handwriting */
+/* -29- Arabic Handwriting */
 :root[lang="ar"] {
     --Font-Hand: "Aref Ruqaa", "Noto Sans Arabic", serif;
     --Hand-K: 1.05;
 }
 
-/* Arabic Typography */
 /* Letter-spacing breaks Arabic letter joining, and slanted Arabic is not a real style */
-[lang="ar"] * { letter-spacing: 0 !important; }
-[lang="ar"] em { font-style: normal; font-weight: 700; }
+[lang="ar"] * {
+    letter-spacing: 0 !important;
+}
+
+[lang="ar"] em {
+    font-style: normal;
+    font-weight: 700;
+}
+
 [lang="ar"] :is(.Hero-Title, .Contact-Title, h2, .Project-Body h3) em {
     font-size: 1em;
     line-height: inherit;
     font-family: var(--Font-Title);
 }
-[lang="ar"] .Kicker { margin-bottom: 14px; }
-[lang="ar"] .Contact-Title { line-height: 1.55; }
-[lang="ar"] .Principles li { font-family: var(--Font); font-size: 14.5px; }
-[lang="ar"] .Hero-Title { line-height: 1.32; }
-[lang="ar"] h2 { line-height: 1.4; }
-[lang="ar"] h3 { line-height: 1.5; }
+
+[lang="ar"] .Kicker {
+    margin-bottom: 14px;
+}
+
+[lang="ar"] .Contact-Title {
+    line-height: 1.55;
+}
+
+[lang="ar"] .Principles li {
+    font-family: var(--Font);
+    font-size: 14.5px;
+}
+
+[lang="ar"] .Hero-Title {
+    line-height: 1.32;
+}
+
+[lang="ar"] h2 {
+    line-height: 1.4;
+}
+
+[lang="ar"] h3 {
+    line-height: 1.5;
+}
+
 [lang="ar"] .Lede,
 [lang="ar"] .About-Copy p,
 [lang="ar"] .Skill p,
 [lang="ar"] .Project-Body p,
 [lang="ar"] .What p,
-[lang="ar"] .Sub { line-height: 1.95; }
+[lang="ar"] .Sub {
+    line-height: 1.95;
+}
+
 [lang="ar"] .Kicker,
 [lang="ar"] .Chip,
-[lang="ar"] .Fact span { font-weight: 600; }
+[lang="ar"] .Fact span {
+    font-weight: 600;
+}
 
-/* Responsive */
+/* -30- Responsive */
 @media (min-width: 761px) {
     .Hero-Visual {
         width: clamp(300px, min(44vw, 64vh), 540px);
     }
-    .HV-Card { border-radius: 9%; }
-    .HV-Row { bottom: 6%; }
-    .HV-Grid { background-size: calc(100cqw / 15) calc(100cqw / 15); }
+
+    .HV-Card {
+        border-radius: 9%;
+    }
+
+    .HV-Row {
+        bottom: 6%;
+    }
+
+    .HV-Grid {
+        background-size: calc(100cqw / 15) calc(100cqw / 15);
+    }
+
     .HV-Chip {
         padding: 1.25cqw 3.3cqw;
         border-radius: 3.3cqw;
@@ -1605,19 +2016,35 @@ html.Lang-Out .Stage { filter: blur(4px); }
 }
 
 @media (max-width: 1000px) {
-    .Ring-Grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .Bar-List { grid-template-columns: 1fr; }
+    .Ring-Grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .Bar-List {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 900px) {
-    .Brand { padding-inline-end: 4px; }
-    .Tab { padding: 9px 13px; font-size: 13px; }
+    .Brand {
+        padding-inline-end: 4px;
+    }
+
+    .Tab {
+        padding: 9px 13px;
+        font-size: 13px;
+    }
 }
 
 @media (max-width: 760px) {
-    .HV-Chip.C3 { display: none; }
+    .HV-Chip.C3 {
+        display: none;
+    }
 
-    .Shell { padding: 8px; gap: 8px; }
+    .Shell {
+        padding: 8px;
+        gap: 8px;
+    }
 
     .Topbar {
         display: flex;
@@ -1625,13 +2052,27 @@ html.Lang-Out .Stage { filter: blur(4px); }
         padding: 8px 12px;
     }
 
-    .Logo { width: 34px; height: 34px; }
-    .Brand { padding-inline-end: 2px; }
-    .Brand-Text b { font-size: 13px; }
+    .Logo {
+        width: 34px;
+        height: 34px;
+    }
 
-    .Header-Actions { margin-inline-start: auto; gap: 5px; }
+    .Brand {
+        padding-inline-end: 2px;
+    }
 
-    .Topbar { flex-wrap: wrap; }
+    .Brand-Text b {
+        font-size: 13px;
+    }
+
+    .Header-Actions {
+        margin-inline-start: auto;
+        gap: 5px;
+    }
+
+    .Topbar {
+        flex-wrap: wrap;
+    }
 
     .Tabs {
         order: 3;
@@ -1641,146 +2082,444 @@ html.Lang-Out .Stage { filter: blur(4px); }
         overflow-x: auto;
     }
 
+    .Tab {
+        flex: none;
+    }
 
-    .Tab { flex: none; }
+    .Tab:hover {
+        background: var(--Secondary-Glass);
+    }
 
-    .Tab:hover { background: var(--Secondary-Glass); }
+    .View {
+        padding: 18px 15px 22px;
+        border-radius: 22px;
+    }
 
-    .View { padding: 18px 15px 22px; border-radius: 22px; }
-    .Hero-Top { display: flex; flex-direction: column; gap: 5px; }
-    .Hero-Copy { display: contents; }
-    .Hero-Top .Chip { order: 0; }
-    .Hero-Top .Hero-Title { order: 1; }
-    .Hero-Top .Hero-Visual { order: 2; align-self: center; width: min(100%, 340px); margin-block: 14px 6px; }
-    .Hero-Top .Lede { order: 3; }
-    .Hero-Top .Actions { order: 4; }
-    .Sub { max-width: none; }
-    .Actions .Button { flex: 1 1 auto; }
+    .Hero-Top {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .Hero-Copy {
+        display: contents;
+    }
+
+    .Hero-Top .Chip {
+        order: 0;
+    }
+
+    .Hero-Top .Hero-Title {
+        order: 1;
+    }
+
+    .Hero-Top .Hero-Visual {
+        order: 2;
+        align-self: center;
+        width: min(100%, 340px);
+        margin-block: 14px 6px;
+    }
+
+    .Hero-Top .Lede {
+        order: 3;
+    }
+
+    .Hero-Top .Actions {
+        order: 4;
+    }
+
+    .Sub {
+        max-width: none;
+    }
+
+    .Actions .Button {
+        flex: 1 1 auto;
+    }
 
     /* Smaller type on mobile */
-    .Hero-Title { font-size: clamp(1.45rem, 6.6vw, 1.9rem); }
-    h2 { font-size: clamp(1.2rem, 5.6vw, 1.5rem); }
-    .Contact-Title { font-size: clamp(1.5rem, 7vw, 1.9rem); }
-    .Lede { font-size: calc(13px * var(--Hand-K)); }
-    .Sub { font-size: calc(12px * var(--Hand-K)); }
-    .Kicker, .Chip { font-size: 10.5px; }
-    .Brand-Text b { font-size: 12.5px; }
-    .Brand-Text span { font-size: 10px; }
-    .Tab { font-size: 13px; }
-    .Button { padding: 9px 16px; font-size: 13px; }
-    .Fact span { font-size: 10px; }
-    .Fact b { font-size: 13.5px; }
-    .Filter-Btn { padding: 7px 12px; font-size: 12px; }
-    .Filter-Count { font-size: 9.5px; }
-    .Work-Empty h3 { font-size: 14px; }
-    .Work-Empty p { font-size: 12.5px; }
-    .About-Copy p { font-size: 13px; }
-    .Principles [data-i18n] { font-size: calc(12px * var(--Hand-K)); }
-    .Skill h3 { font-size: 13.5px; }
-    .Skill p { font-size: 12.5px; }
-    .Tags li { font-size: 10px; }
-    .Project-Meta { font-size: 10px; }
-    .Project-Body h3 { font-size: 14px; }
-    .Project-Body p { font-size: 12.5px; }
-    .Project-Monogram { font-size: calc(1.25rem * var(--Hand-K)); }
-    .Project-Link { font-size: 12px; }
-    .When b { font-size: 12px; }
-    .When span { font-size: 11px; }
-    .What h3 { font-size: 13.5px; }
-    .What p { font-size: 12.5px; }
-    .Ring-Item b { font-size: 11.5px; }
-    .Ring span { font-size: 14px; }
-    .Bar-Top b { font-size: 12px; }
-    .Bar-Top span { font-size: 10.5px; }
-    .Date { font-size: 10px; }
-    .WTitle { font-size: 13.5px; }
-    .CMeta > span { font-size: 9.5px; }
+    .Hero-Title {
+        font-size: clamp(1.45rem, 6.6vw, 1.9rem);
+    }
 
-    .Facts { grid-template-columns: 1fr; margin-top: 1rem;}
+    h2 {
+        font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+    }
+
+    .Contact-Title {
+        font-size: clamp(1.5rem, 7vw, 1.9rem);
+    }
+
+    .Lede {
+        font-size: calc(13px * var(--Hand-K));
+    }
+
+    .Sub {
+        font-size: calc(12px * var(--Hand-K));
+    }
+
+    .Kicker, .Chip {
+        font-size: 10.5px;
+    }
+
+    .Brand-Text b {
+        font-size: 12.5px;
+    }
+
+    .Brand-Text span {
+        font-size: 10px;
+    }
+
+    .Tab {
+        font-size: 13px;
+    }
+
+    .Button {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .Fact span {
+        font-size: 10px;
+    }
+
+    .Fact b {
+        font-size: 13.5px;
+    }
+
+    .Filter-Btn {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .Filter-Count {
+        font-size: 9.5px;
+    }
+
+    .Work-Empty h3 {
+        font-size: 14px;
+    }
+
+    .Work-Empty p {
+        font-size: 12.5px;
+    }
+
+    .About-Copy p {
+        font-size: 13px;
+    }
+
+    .Principles [data-i18n] {
+        font-size: calc(12px * var(--Hand-K));
+    }
+
+    .Skill h3 {
+        font-size: 13.5px;
+    }
+
+    .Skill p {
+        font-size: 12.5px;
+    }
+
+    .Tags li {
+        font-size: 10px;
+    }
+
+    .Project-Meta {
+        font-size: 10px;
+    }
+
+    .Project-Body h3 {
+        font-size: 14px;
+    }
+
+    .Project-Body p {
+        font-size: 12.5px;
+    }
+
+    .Project-Monogram {
+        font-size: calc(1.25rem * var(--Hand-K));
+    }
+
+    .Project-Link {
+        font-size: 12px;
+    }
+
+    .When b {
+        font-size: 12px;
+    }
+
+    .When span {
+        font-size: 11px;
+    }
+
+    .What h3 {
+        font-size: 13.5px;
+    }
+
+    .What p {
+        font-size: 12.5px;
+    }
+
+    .Ring-Item b {
+        font-size: 11.5px;
+    }
+
+    .Ring span {
+        font-size: 14px;
+    }
+
+    .Bar-Top b {
+        font-size: 12px;
+    }
+
+    .Bar-Top span {
+        font-size: 10.5px;
+    }
+
+    .Date {
+        font-size: 10px;
+    }
+
+    .WTitle {
+        font-size: 13.5px;
+    }
+
+    .CMeta > span {
+        font-size: 9.5px;
+    }
+
+    .Facts {
+        grid-template-columns: 1fr;
+        margin-top: 1rem;
+    }
+
     .Facts .Fact {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 10px;
     }
-    .Facts .Fact span { margin-bottom: 0; }
 
-    .Timeline .Row { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; }
-    .When { flex-direction: row; align-items: center; gap: 8px; }
-    .When b::after { content: " ·"; }
+    .Facts .Fact span {
+        margin-bottom: 0;
+    }
 
-    .Writing a { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 14px; }
-    .Date { grid-column: 1 / -1; }
-    .Arrow { grid-row: 2; grid-column: 2; }
+    .Timeline .Row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 14px;
+    }
 
-    .Contact-Row { padding: 11px 12px; gap: 11px; }
-    .CI { width: 36px; height: 36px; border-radius: 11px; }
-    .CMeta a { font-size: 13px; }
-    .Socials a { width: 42px; height: 42px; }
+    .When {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .When b::after {
+        content: " ·";
+    }
+
+    .Writing a {
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        padding: 13px 14px;
+    }
+
+    .Date {
+        grid-column: 1 / -1;
+    }
+
+    .Arrow {
+        grid-row: 2;
+        grid-column: 2;
+    }
+
+    .Contact-Row {
+        padding: 11px 12px;
+        gap: 11px;
+    }
+
+    .CI {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .CMeta a {
+        font-size: 13px;
+    }
+
+    .Socials a {
+        width: 42px;
+        height: 42px;
+    }
 }
 
 @media (max-width: 420px) {
-    .Brand-Text b { font-size: 12px; }
-    .Hero-Title { font-size: clamp(1.35rem, 6.8vw, 1.6rem); }
-    .Lede { font-size: calc(12.5px * var(--Hand-K)); }
-    .Ring { width: 68px; height: 68px; }
-    .Actions .Button { width: 100%; }
-    .Tabs { grid-template-columns: 1fr; }
+    .Brand-Text b {
+        font-size: 12px;
+    }
+
+    .Hero-Title {
+        font-size: clamp(1.35rem, 6.8vw, 1.6rem);
+    }
+
+    .Lede {
+        font-size: calc(12.5px * var(--Hand-K));
+    }
+
+    .Ring {
+        width: 68px;
+        height: 68px;
+    }
+
+    .Actions .Button {
+        width: 100%;
+    }
+
+    .Tabs {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-height: 500px) {
-    .Hero-Visual { display: none; }
+    .Hero-Visual {
+        display: none;
+    }
 }
 
 @media (max-height: 460px) {
-    .Facts { display: none; }
-    .View { padding: clamp(6px, 1vw, 10px); }
+    .Facts {
+        display: none;
+    }
+
+    .View {
+        padding: clamp(6px, 1vw, 10px);
+    }
 }
 
 @media (max-width: 520px) {
     .Work-Grid,
-    .About-Grid { grid-template-columns: 1fr; align-items: center; justify-content: center;}
+    .About-Grid {
+        grid-template-columns: 1fr;
+        align-items: center;
+        justify-content: center;
+    }
 }
 
 @media (max-width: 840px) {
-    .Skill-Grid { grid-template-columns: 1fr; align-items: center; justify-content: center;}
+    .Skill-Grid {
+        grid-template-columns: 1fr;
+        align-items: center;
+        justify-content: center;
+    }
 }
 
 @media (max-width: 520px) {
-    .Filter-Bar { width: 100%; border-radius: 22px; }
-    .Filter-Btn { flex: 1 1 auto; justify-content: center; }
+    .Filter-Bar {
+        width: 100%;
+        border-radius: 22px;
+    }
+
+    .Filter-Btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
 }
 
 @media (max-width: 520px) {
-    .Portrait { width: 70%; justify-self: center;}
-    .Portrait-Frame { aspect-ratio: 1 / 1; }
+    .Portrait {
+        width: 70%;
+        justify-self: center;
+    }
+
+    .Portrait-Frame {
+        aspect-ratio: 1 / 1;
+    }
 }
-/* Theme Details */
-h1, h2, h3 { font-family: var(--Font-Title); }
-.View em[style], .View b[style], h2 em, .Hero-Title em, .Contact-Title em { color: var(--Ink) !important; }
 
-/* Gothic: a pale moon, cold mist and a vignette */
-:root[data-theme="gothic"] body::before { background: var(--Mute); width: 260px; height: 260px; filter: blur(34px); opacity: .2; }
-:root[data-theme="gothic"] .Stage { box-shadow: var(--Shadow), inset 0 0 90px rgba(0, 0, 0, .65); }
-:root[data-theme="gothic"] .Portrait-Frame { border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px; overflow: hidden; }
+/* -31- Theme Details */
+h1, h2, h3 {
+    font-family: var(--Font-Title);
+}
 
-/* Portrait follows the theme */
+.View em[style], .View b[style], h2 em, .Hero-Title em, .Contact-Title em {
+    color: var(--Ink) !important;
+}
+
+/* -32- Gothic */
+/* a pale moon, cold mist and a vignette */
+:root[data-theme="gothic"] body::before {
+    background: var(--Mute);
+    width: 260px;
+    height: 260px;
+    filter: blur(34px);
+    opacity: .2;
+}
+
+:root[data-theme="gothic"] .Stage {
+    box-shadow: var(--Shadow), inset 0 0 90px rgba(0, 0, 0, .65);
+}
+
+:root[data-theme="gothic"] .Portrait-Frame {
+    border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px;
+    overflow: hidden;
+}
+
+/* -33- Portrait follows the theme */
 .Portrait-Frame .Portrait-Gothic,
-:root[data-theme="gothic"] .Portrait-Frame .Portrait-Academia { display: none; }
-:root[data-theme="gothic"] .Portrait-Frame .Portrait-Gothic { display: block; border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px; }
-.Portrait-Frame img { object-fit: cover; }
+:root[data-theme="gothic"] .Portrait-Frame .Portrait-Academia {
+    display: none;
+}
+
+:root[data-theme="gothic"] .Portrait-Frame .Portrait-Gothic {
+    display: block;
+    border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px;
+}
+
+.Portrait-Frame img {
+    object-fit: cover;
+}
 
 /* Project covers carry inline brown colours, so Gothic overrides them */
-:root[data-theme="gothic"] .Project { --card-a: var(--Primary-Accent) !important; --card-b: var(--Plate) !important; }
-:root[data-theme="gothic"] :focus-visible { outline-color: var(--Ink); }
+:root[data-theme="gothic"] .Project {
+    --card-a: var(--Primary-Accent) !important;
+    --card-b: var(--Plate) !important;
+}
 
-/* Dark Academia: candlelight and ruled paper */
-:root:not([data-theme]) body::before { background: #E0A455; animation: candle 5s ease-in-out infinite; }
-:root:not([data-theme]) .Stage { background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(217, 179, 108, .05) 31px 32px); }
+:root[data-theme="gothic"] :focus-visible {
+    outline-color: var(--Ink);
+}
 
-@keyframes candle { 0%, 100% { opacity: .3; } 40% { opacity: .42; } 55% { opacity: .26; } 75% { opacity: .38; } }
+/* -34- Dark Academia - Candlelight */
+/* candlelight and ruled paper */
+:root:not([data-theme]) body::before {
+    background: #E0A455;
+    animation: candle 5s ease-in-out infinite;
+}
 
-/* Theme Transition */
+:root:not([data-theme]) .Stage {
+    background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(217, 179, 108, .05) 31px 32px);
+}
+
+@keyframes candle {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    40% {
+        opacity: .42;
+    }
+
+    55% {
+        opacity: .26;
+    }
+
+    75% {
+        opacity: .38;
+    }
+}
+
 /* The new theme spreads from the toggle button, the script animates its clip-path */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -1788,34 +2527,100 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     mix-blend-mode: normal;
 }
 
-/* Brand Icon follows the theme */
+/* -35- Brand Icon follows the theme */
 .Logo .Ico-Raven,
-:root[data-theme="gothic"] .Logo .Ico-Coffee { display: none; }
-:root[data-theme="gothic"] .Logo .Ico-Raven { display: block; }
-
-/* Idle: rising steam for the coffee */
-.Logo .Steam { animation: steam 2.6s ease-in-out infinite; }
-.Logo .Steam.S2 { animation-delay: .9s; }
-
-/* Idle: the crow looks around, pecks and blinks */
-.Raven { transform-origin: 17px 28px; animation: peck 6s ease-in-out infinite; }
-.Raven-Eye { fill: var(--Primary-Background); transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
-
-@keyframes steam { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
-@keyframes peck {
-    0%, 40%, 62%, 100% { transform: rotate(0); }
-    46%, 54% { transform: rotate(7deg); }
-    70%, 80% { transform: rotate(-16deg); }
-    75% { transform: rotate(-8deg); }
+:root[data-theme="gothic"] .Logo .Ico-Coffee {
+    display: none;
 }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 
-/* Developer Notes */
-.Note-Actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+:root[data-theme="gothic"] .Logo .Ico-Raven {
+    display: block;
+}
 
-.Writing li.Is-Own { display: flex; align-items: center; }
-.Writing li.Is-Own a { flex: 1; min-width: 0; }
-.WTitle { overflow-wrap: anywhere; }
+/* -36- Idle - Coffee Steam */
+/* rising steam for the coffee */
+.Logo .Steam {
+    animation: steam 2.6s ease-in-out infinite;
+}
+
+.Logo .Steam.S2 {
+    animation-delay: .9s;
+}
+
+/* -37- Idle - Crow */
+/* the crow looks around, pecks and blinks */
+.Raven {
+    transform-origin: 17px 28px;
+    animation: peck 6s ease-in-out infinite;
+}
+
+.Raven-Eye {
+    fill: var(--Primary-Background);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4s infinite;
+}
+
+@keyframes steam {
+    0%, 100% {
+        opacity: .2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes peck {
+    0%, 40%, 62%, 100% {
+        transform: rotate(0);
+    }
+
+    46%, 54% {
+        transform: rotate(7deg);
+    }
+
+    70%, 80% {
+        transform: rotate(-16deg);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes blink {
+    0%, 92%, 100% {
+        transform: scaleY(1);
+    }
+
+    96% {
+        transform: scaleY(.1);
+    }
+}
+
+/* -38- Developer Notes */
+.Note-Actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.Writing li.Is-Own {
+    display: flex;
+    align-items: center;
+}
+
+.Writing li.Is-Own a {
+    flex: 1;
+    min-width: 0;
+}
+
+.WTitle {
+    overflow-wrap: anywhere;
+}
 
 .Note-Delete {
     margin-inline-end: 12px;
@@ -1836,7 +2641,9 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     color: var(--Mute);
 }
 
-.Note-Box[open] { animation: rise .35s var(--Ease); }
+.Note-Box[open] {
+    animation: rise .35s var(--Ease);
+}
 
 .Note-Box::backdrop {
     background: rgba(0, 0, 0, .45);
@@ -1844,8 +2651,17 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     backdrop-filter: blur(6px);
 }
 
-.Note-Box form { display: grid; gap: 12px; }
-.Note-Box label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.Note-Box form {
+    display: grid;
+    gap: 12px;
+}
+
+.Note-Box label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
 
 .Note-Box input {
     width: 100%;
@@ -1858,7 +2674,7 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     user-select: text;
 }
 
-/* Loading Screen */
+/* -39- Loading Screen */
 .Loader {
     position: fixed;
     inset: 0;
@@ -1873,16 +2689,35 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     animation: loader-out .4s 6s forwards; /* fallback if the script never runs */
 }
 
-.Loader.Done { opacity: 0; visibility: hidden; }
+.Loader.Done {
+    opacity: 0;
+    visibility: hidden;
+}
 
-.Logo.Loader-Logo { width: 88px; height: 88px; }
+.Logo.Loader-Logo {
+    width: 88px;
+    height: 88px;
+}
+
 /* Same proportions and idle motion as the header icon, only larger */
-.Loader-Logo .Ico-Coffee { width: 51px; height: 51px; }
-.Loader-Logo .Ico-Raven { width: 56px; height: 56px; }
+.Loader-Logo .Ico-Coffee {
+    width: 51px;
+    height: 51px;
+}
+
+.Loader-Logo .Ico-Raven {
+    width: 56px;
+    height: 56px;
+}
 
 /* Starts partway into the idle cycle, so the crow moves during a short load */
-.Loader-Logo .Raven { animation-delay: -2.2s; }
-.Loader-Logo .Raven-Eye { animation-delay: -3.4s; }
+.Loader-Logo .Raven {
+    animation-delay: -2.2s;
+}
+
+.Loader-Logo .Raven-Eye {
+    animation-delay: -3.4s;
+}
 
 .Loader-Bar {
     width: 140px;
@@ -1901,9 +2736,25 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     animation: loading 1.1s ease-in-out infinite;
 }
 
-@keyframes loading { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
-/* Draggable props: absolute, so they never change the section layout */
+@keyframes loading {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@keyframes loader-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* -40- Draggable props */
+/* absolute, so they never change the section layout */
 .Prop {
     position: absolute;
     z-index: 2;
@@ -1913,75 +2764,219 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     touch-action: none;
     direction: ltr;
 }
-.Prop.Is-Dragging { cursor: grabbing; z-index: 3; }
-.Prop svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .5)); }
+
+.Prop.Is-Dragging {
+    cursor: grabbing;
+    z-index: 3;
+}
+
+.Prop svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .5));
+}
+
 .Prop .Prop-Gothic,
-:root[data-theme="gothic"] .Prop .Prop-Academia { display: none; }
-:root[data-theme="gothic"] .Prop .Prop-Gothic { display: block; }
-.View.Active .Prop svg { animation: prop-drop .9s .15s both; }
-.View.Active .Prop--Quill svg { animation-delay: .35s; }
+:root[data-theme="gothic"] .Prop .Prop-Academia {
+    display: none;
+}
+
+:root[data-theme="gothic"] .Prop .Prop-Gothic {
+    display: block;
+}
+
+.Prop-Layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.View[hidden] + .Prop-Layer {
+    display: none;
+}
+
+.Prop-Layer .Prop {
+    pointer-events: auto;
+}
+
+.View.Active + .Prop-Layer .Prop svg {
+    animation: prop-drop .9s .15s both;
+}
+
+.View.Active + .Prop-Layer .Prop--Quill svg {
+    animation-delay: .35s;
+}
 
 .Prop--About,
-.Prop--Experience { top: 14px; inset-inline-end: 6%; }
-.Prop--Letter { top: 22%; inset-inline-start: 7%; }
-.Prop--Quill { top: 58%; inset-inline-end: 7%; }
+.Prop--Experience {
+    top: 14px;
+    inset-inline-end: 6%;
+}
 
-.P-Paper { fill: #BFA87E; }
-.P-Gold { fill: none; stroke: #B08D57; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.P-Flame { fill: #E0A455; }
-:root[data-theme="gothic"] .P-Paper { fill: var(--Mute); }
-:root[data-theme="gothic"] .P-Gold { stroke: var(--Secondary-Accent); }
-:root[data-theme="gothic"] .P-Flame { fill: var(--Ink); }
+.Prop--Letter {
+    top: 22%;
+    inset-inline-start: 7%;
+}
+
+.Prop--Quill {
+    top: 58%;
+    inset-inline-end: 7%;
+}
+
+.P-Paper {
+    fill: #BFA87E;
+}
+
+.P-Gold {
+    fill: none;
+    stroke: #B08D57;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.P-Flame {
+    fill: #E0A455;
+}
+
+:root[data-theme="gothic"] .P-Paper {
+    fill: var(--Mute);
+}
+
+:root[data-theme="gothic"] .P-Gold {
+    stroke: var(--Secondary-Accent);
+}
+
+:root[data-theme="gothic"] .P-Flame {
+    fill: var(--Ink);
+}
 
 /* Fall, then two small bounces */
 @keyframes prop-drop {
-    0% { opacity: 0; transform: translateY(-120px) rotate(-12deg); animation-timing-function: ease-in; }
-    55% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
-    72% { transform: translateY(-14px) rotate(4deg); animation-timing-function: ease-in; }
-    86% { transform: translateY(0); }
-    93% { transform: translateY(-4px); }
-    100% { transform: translateY(0); }
+    0% {
+        opacity: 0;
+        transform: translateY(-120px) rotate(-12deg);
+        animation-timing-function: ease-in;
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+
+    72% {
+        transform: translateY(-14px) rotate(4deg);
+        animation-timing-function: ease-in;
+    }
+
+    86% {
+        transform: translateY(0);
+    }
+
+    93% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
 }
 
-/* No free space on small screens */
-@media (max-width: 900px), (max-height: 560px) { .Prop { display: none; } }
+/* -41- No free space on small screens */
+@media (max-width: 900px), (max-height: 560px) {
+    .Prop {
+        display: none;
+    }
+}
 
 /* Sun crosses the sky behind the cathedral */
-.HV-Cathedral .Moon { transform-origin: 200px 340px; animation: sun-arc 14s linear infinite; }
+.HV-Cathedral .Moon {
+    transform-origin: 200px 340px;
+    animation: sun-arc 14s linear infinite;
+}
+
 @keyframes sun-arc {
-    0% { transform: rotate(-38deg); opacity: 0; }
-    12%, 88% { opacity: .16; }
-    100% { transform: rotate(38deg); opacity: 0; }
+    0% {
+        transform: rotate(-38deg);
+        opacity: 0;
+    }
+
+    12%, 88% {
+        opacity: .16;
+    }
+
+    100% {
+        transform: rotate(38deg);
+        opacity: 0;
+    }
 }
 
-/* Crow idle: a breath, a head tilt, now and then a small hop */
-.Idle { transform-box: fill-box; transform-origin: 50% 100%; animation: crow-idle 6s ease-in-out infinite; }
+/* -42- Crow idle */
+/* a breath, a head tilt, now and then a small hop */
+.Idle {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: crow-idle 6s ease-in-out infinite;
+}
+
 .HV-Deco g:nth-of-type(2n) .Idle,
-.Prop--Quill .Idle { animation-delay: -2.5s; }
-.Hover { animation: crow-hover 3.2s ease-in-out infinite; }
+.Prop--Quill .Idle {
+    animation-delay: -2.5s;
+}
+
+.Hover {
+    animation: crow-hover 3.2s ease-in-out infinite;
+}
+
 @keyframes crow-idle {
-    0%, 40%, 100% { transform: none; }
-    20% { transform: scale(1.02, .97); }
-    48%, 60% { transform: rotate(-7deg); }
-    68% { transform: none; }
-    74% { transform: translateY(-9%); }
-    80% { transform: none; }
+    0%, 40%, 100% {
+        transform: none;
+    }
+
+    20% {
+        transform: scale(1.02, .97);
+    }
+
+    48%, 60% {
+        transform: rotate(-7deg);
+    }
+
+    68% {
+        transform: none;
+    }
+
+    74% {
+        transform: translateY(-9%);
+    }
+
+    80% {
+        transform: none;
+    }
 }
-@keyframes crow-hover { 50% { transform: translateY(-5px); } }
+
+@keyframes crow-hover {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .Idle, .Hover, .HV-Cathedral .Moon { animation: none !important; }
+    .Idle, .Hover, .HV-Cathedral .Moon {
+        animation: none !important;
+    }
 }
 
-/* Project preview */
-
-/* Preview motion: the box rises first, the button follows */
-
-
-
-/* Section text reveal (Scripts/Reveal.js) */
-
-/* Dark Academia: unwritten text stays transparent */
-::highlight(Ink-Hidden) { color: transparent; text-shadow: none; }
+/* -43- Dark Academia - Text Reveal */
+/* unwritten text stays transparent */
+::highlight(Ink-Hidden) {
+    color: transparent;
+    text-shadow: none;
+}
 
 .Ink-Pen {
     position: fixed;
@@ -1993,17 +2988,44 @@ h1, h2, h3 { font-family: var(--Font-Title); }
     pointer-events: none;
     z-index: 40;
 }
-.Ink-Pen.On { opacity: .8; }
 
-/* Gothic: candlelight through fog */
-.Fog-Wait { opacity: 0; }
-.View .Fog-In { animation: fog-lift 1.1s var(--Ease) var(--Fog-Delay, 0ms) both; }
-
-@keyframes fog-lift {
-    0% { opacity: 0; filter: blur(12px); transform: translateY(8px); text-shadow: 0 0 18px rgba(255, 214, 153, .8); }
-    45% { opacity: .75; }
-    60% { opacity: .55; text-shadow: 0 0 14px rgba(255, 214, 153, .5); }
-    100% { opacity: 1; filter: blur(0); transform: none; }
+.Ink-Pen.On {
+    opacity: .8;
 }
 
-.View.Is-Veiled { visibility: hidden; }
+/* -44- Gothic - candlelight through fog */
+.Fog-Wait {
+    opacity: 0;
+}
+
+.View .Fog-In {
+    animation: fog-lift 1.1s var(--Ease) var(--Fog-Delay, 0ms) both;
+}
+
+@keyframes fog-lift {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(8px);
+        text-shadow: 0 0 18px rgba(255, 214, 153, .8);
+    }
+
+    45% {
+        opacity: .75;
+    }
+
+    60% {
+        opacity: .55;
+        text-shadow: 0 0 14px rgba(255, 214, 153, .5);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+.View.Is-Veiled {
+    visibility: hidden;
+}
