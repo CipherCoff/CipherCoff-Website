@@ -1,4 +1,4 @@
-/* Light */
+/* -1- Dark Academia */
 :root {
     --Primary-Background: #FCF9F3;
     --Secondary-Background: #F4F1EB;
@@ -24,95 +24,216 @@
     --Glow-3: rgba(114, 91, 45, .09);
 }
 
-/* Dark */
+/* -2- Gothic */
 :root[data-theme="gothic"] {
-    --Primary-Background: #12110E;
-    --Secondary-Background: #1E1C17;
-    --Primary-Accent: #DDC393;
-    --Secondary-Accent: #DDC393;
-    --On-Accent: #12110E;
-    --Text: #FCF9F3;
-    --Mute: rgba(252, 249, 243, .66);
-    --Plate: #28251F;
-    --Ink: #DDC393;
-    --Primary-Glass: rgba(34, 31, 26, .62);
-    --Secondary-Glass: rgba(40, 37, 31, .92);
-    --Line: rgba(252, 249, 243, .13);
+    --Primary-Background: #101114;
+    --Secondary-Background: #191B20;
+    --Primary-Accent: #9DB4DD;
+    --Secondary-Accent: #9DB4DD;
+    --On-Accent: #0B192C;
+    --Text: #F2F4F8;
+    --Mute: rgba(242, 244, 248, .66);
+    --Plate: #23262D;
+    --Ink: #9DB4DD;
+    --Primary-Glass: rgba(30, 32, 38, .62);
+    --Secondary-Glass: rgba(35, 38, 45, .92);
+    --Line: rgba(242, 244, 248, .13);
     --Shadow: 0 14px 36px rgba(0, 0, 0, .36);
     --Shadow-LG: 0 28px 72px rgba(0, 0, 0, .48);
     --Radius: 12px;
     --Radius-SM: 8px;
     --Radius-LG: 18px;
-    --Window-Glass: rgba(30, 28, 23, .84);
-    --Glow-1: rgba(114, 91, 45, .22);
-    --Glow-2: rgba(221, 195, 147, .09);
-    --Glow-3: rgba(38, 34, 28, .65);
+    --Window-Glass: rgba(25, 27, 32, .84);
+    --Glow-1: rgba(11, 25, 44, .9);
+    --Glow-2: rgba(157, 180, 221, .08);
+    --Glow-3: rgba(11, 25, 44, .6);
 }
 
-/* Atmosphere */
+/* -3- Atmosphere */
 body {
     background: radial-gradient(ellipse 68% 55% at 18% 12%, var(--Glow-1), transparent 70%),
-                radial-gradient(ellipse 58% 48% at 84% 24%, var(--Glow-2), transparent 68%),
-                radial-gradient(ellipse 64% 52% at 52% 86%, var(--Glow-3), transparent 72%),
-                var(--Primary-Background);
+        radial-gradient(ellipse 58% 48% at 84% 24%, var(--Glow-2), transparent 68%),
+        radial-gradient(ellipse 64% 52% at 52% 86%, var(--Glow-3), transparent 72%),
+        var(--Primary-Background);
 }
-body::before, body::after { display: none; }
-:root .Stage.Glass { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
 
-/* Gothic Moon: stays in the open sky between the spires */
-:root .HV-Cathedral .Moon { opacity: .6; filter: drop-shadow(0 0 14px var(--Primary-Accent)); animation: moon-drift 9s ease-in-out infinite alternate; }
-@keyframes moon-drift { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
+body::before, body::after {
+    display: none;
+}
 
-/* Type */
-h1, h2, h3 { font-weight: 500; }
-:root:not([lang="ar"]) :is(h1, h2) { letter-spacing: -.03em; }
+:root .Stage.Glass {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
 
-/* Windows */
+/* -4- Gothic Moon */
+/* stays in the open sky between the spires */
+:root .HV-Cathedral .Moon {
+    opacity: .6;
+    filter: drop-shadow(0 0 14px var(--Primary-Accent));
+    animation: moon-drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes moon-drift {
+    from {
+        transform: translateY(5px);
+    }
+
+    to {
+        transform: translateY(-5px);
+    }
+}
+
+/* -5- Type */
+h1, h2, h3 {
+    font-weight: 500;
+}
+
+:root:not([lang="ar"]) :is(h1, h2) {
+    letter-spacing: -.03em;
+}
+
+/* -6- Windows */
 .Window {
     border-radius: var(--Radius-LG);
     background: var(--Window-Glass);
     box-shadow: var(--Shadow);
     backdrop-filter: blur(28px);
 }
-.Window.Is-Focused { border-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent); }
-.Window-Bar { padding: 4px 10px; background: transparent; }
-.Window-Title { order: 2; text-align: center; font-weight: 500; }
-.Window-Bar::after { content: ""; order: 3; width: 88px; }
 
-/* Desktop Icons */
-.Desk-Icon b { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--Line); border-radius: 16px; background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(20px); font-size: 26px; }
-.Desk-Icon:hover, .Desk-Icon:focus-visible { border-color: transparent; }
-
-/* Taskbar & Controls */
-.Topbar.Glass { background: var(--Primary-Glass); box-shadow: var(--Shadow); backdrop-filter: blur(28px); }
-.Tab.Is-Open { text-decoration: none; box-shadow: inset 0 -2px 0 var(--Line); }
-.Tab[aria-selected="true"] { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
-.Button { border-radius: var(--Radius); }
-:where(a, button, input):focus-visible { outline: 2px solid var(--Primary-Accent); outline-offset: 2px; }
-
-/* One Typeface: Inter replaces the earlier serif accents */
-:root .View :is(h1, h2, h3, p, li, b, em, .Lede, .Sub, .Project-Monogram) { font-family: var(--Font); }
-
-
-/* Desktop Motion */
-.Window { transition: box-shadow .3s, border-color .3s, opacity .2s; }
-.Is-Dragging .Window.Is-Focused { box-shadow: var(--Shadow-LG); opacity: .94; }
-.Desk-Icon { animation: icon-in .5s cubic-bezier(.22, 1, .36, 1) backwards; }
-.Desk-Icon:nth-child(2) { animation-delay: .06s; }
-.Desk-Icon:nth-child(3) { animation-delay: .12s; }
-.Desk-Icon:nth-child(4) { animation-delay: .18s; }
-.Desk-Icon:nth-child(5) { animation-delay: .24s; }
-.Desk-Icon b { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
-.Desk-Icon:hover b { transform: translateY(-3px) scale(1.06); }
-.Desk-Icon:active b { transform: scale(.94); }
-@keyframes icon-in { from { opacity: 0; transform: translateY(10px); } }
-
-@media (prefers-reduced-motion: reduce) {
-    :root .HV-Cathedral .Moon, .Desk-Icon { animation: none; }
-    .Window, .Desk-Icon b { transition: none; }
+.Window.Is-Focused {
+    border-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent);
 }
 
-/* Icon Colors */
+.Window-Bar {
+    padding: 4px 10px;
+    background: transparent;
+}
+
+.Window-Title {
+    order: 2;
+    text-align: center;
+    font-weight: 500;
+}
+
+.Window-Bar::after {
+    content: "";
+    order: 3;
+    width: 88px;
+}
+
+/* -7- Desktop Icons */
+.Desk-Icon b {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--Line);
+    border-radius: 16px;
+    background: var(--Primary-Glass);
+    box-shadow: var(--Shadow);
+    backdrop-filter: blur(20px);
+    font-size: 26px;
+}
+
+.Desk-Icon:hover, .Desk-Icon:focus-visible {
+    border-color: transparent;
+}
+
+/* -8- Taskbar & Controls */
+.Topbar.Glass {
+    background: var(--Primary-Glass);
+    box-shadow: var(--Shadow);
+    backdrop-filter: blur(28px);
+}
+
+.Tab.Is-Open {
+    text-decoration: none;
+    box-shadow: inset 0 -2px 0 var(--Line);
+}
+
+.Tab[aria-selected="true"] {
+    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
+    color: var(--Ink);
+}
+
+.Button {
+    border-radius: var(--Radius);
+}
+
+:where(a, button, input):focus-visible {
+    outline: 2px solid var(--Primary-Accent);
+    outline-offset: 2px;
+}
+
+/* -9- One Typeface */
+/* Inter replaces the earlier serif accents */
+:root .View :is(h1, h2, h3, p, li, b, em, .Lede, .Sub, .Project-Monogram) {
+    font-family: var(--Font);
+}
+
+/* -10- Desktop Motion */
+.Window {
+    transition: box-shadow .3s, border-color .3s, opacity .2s;
+}
+
+.Is-Dragging .Window.Is-Focused {
+    box-shadow: var(--Shadow-LG);
+    opacity: .94;
+}
+
+.Desk-Icon {
+    animation: icon-in .5s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+
+.Desk-Icon:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.Desk-Icon:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.Desk-Icon:nth-child(4) {
+    animation-delay: .18s;
+}
+
+.Desk-Icon:nth-child(5) {
+    animation-delay: .24s;
+}
+
+.Desk-Icon b {
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.Desk-Icon:hover b {
+    transform: translateY(-3px) scale(1.06);
+}
+
+.Desk-Icon:active b {
+    transform: scale(.94);
+}
+
+@keyframes icon-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root .HV-Cathedral .Moon, .Desk-Icon {
+        animation: none;
+    }
+
+    .Window, .Desk-Icon b {
+        transition: none;
+    }
+}
+
+/* -11- Icon Colors */
 :root {
     --icon-stroke: #1D1B17;
     --icon-fill-primary: rgba(236, 233, 227, 0.85);
@@ -120,101 +241,767 @@ h1, h2, h3 { font-weight: 500; }
     --icon-accent: #725B2D;
     --icon-highlight: #DDC393;
 }
+
 :root[data-theme="gothic"] {
-    --icon-stroke: #FCF9F3;
-    --icon-fill-primary: rgba(45, 41, 35, 0.90);
-    --icon-fill-secondary: rgba(252, 249, 243, 0.09);
-    --icon-accent: #DDC393;
-    --icon-highlight: #725B2D;
+    --icon-stroke: #F2F4F8;
+    --icon-fill-primary: rgba(35, 38, 45, 0.90);
+    --icon-fill-secondary: rgba(157, 180, 221, 0.16);
+    --icon-accent: #9DB4DD;
+    --icon-highlight: #0B192C;
 }
 
-/* Menu Bar on top */
-.Topbar { order: -1; max-width: 1080px; width: calc(100% - 24px); margin-inline: auto; border-radius: 9999px; }
-.Tab { border-radius: 9999px; font-size: 13px; }
-.Clock { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; font: 11px/1.35 "JetBrains Mono", "Noto Sans Arabic", monospace; color: var(--Mute); white-space: nowrap; }
-.Clock span { grid-column: 2; }
-.Clock b { color: var(--Text); font-weight: 600; }
-.Clock::before { content: ""; grid-row: span 2; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary-Accent); }
-.Eyebrow { letter-spacing: .06em; text-transform: uppercase; border-radius: 9999px; }
+/* -12- Menu Bar on top */
+.Topbar {
+    order: -1;
+    max-width: 1080px;
+    width: calc(100% - 24px);
+    margin-inline: auto;
+    border-radius: 9999px;
+}
 
-/* Desktop Icons */
-.Desk-Icon b { padding: 0; border: 0; background: none; box-shadow: none; }
-.Desk-Icon b svg { width: 56px; height: 56px; }
-.Desk-Icon.Is-Open::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--Primary-Accent); }
+.Tab {
+    border-radius: 9999px;
+    font-size: 13px;
+}
 
-/* Window Buttons: symbols fade in together, the pointed dot brightens */
-.Window-Bar button { order: 1; position: relative; width: 24px; height: 32px; padding: 0; font-size: 0; background: none; --Dot: color-mix(in srgb, var(--Text) 25%, transparent); }
-.Window-Bar button:hover { background: none; }
-.Window-Bar [data-act="close"] { order: 0; --Dot: #725B2D; }
-.Window-Bar [data-act="min"] { --Dot: #DDC393; }
-.Window-Bar button::before, .Window-Bar button::after { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; transition: opacity .16s ease, filter .16s ease, transform .16s ease; }
-.Window-Bar button::before { content: ""; background: var(--Dot); }
-.Window-Bar button::after { content: "−"; display: grid; place-items: center; font: 600 12px/1 var(--Font); color: #1D1B17; opacity: 0; }
-.Window-Bar [data-act="close"]::after { content: "×"; color: #FCF9F3; }
-.Window-Bar [data-act="max"]::after { content: "+"; color: var(--Text); }
-.Window-Bar:hover button::after, .Window-Bar button:focus-visible::after { opacity: .65; }
-.Window-Bar button:is(:hover, :focus-visible)::after { opacity: 1; }
-.Window-Bar button:hover::before { filter: brightness(1.12); transform: scale(1.08); }
-.Window-Bar button:active::before { filter: brightness(.85); transform: scale(.94); }
+.Clock {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 8px;
+    font: 11px/1.35 "JetBrains Mono", "Noto Sans Arabic", monospace;
+    color: var(--Mute);
+    white-space: nowrap;
+}
 
-/* Terminal */
-.Terminal { height: 100%; overflow: auto; padding: 14px 18px; direction: ltr; text-align: left; font: 13px/1.7 "JetBrains Mono", monospace; color: var(--Text); cursor: text; }
-.Terminal p { white-space: pre-wrap; font: inherit; margin: 0; }
-.Terminal label { display: flex; gap: 8px; color: var(--Ink); }
-.Terminal input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--Text); font: inherit; }
+.Clock span {
+    grid-column: 2;
+}
 
-/* Context Menu */
-.Menu { position: fixed; z-index: 2000; min-width: 210px; padding: 6px; display: grid; border: 1px solid var(--Line); border-radius: 12px; background: var(--Secondary-Glass); box-shadow: var(--Shadow-LG); backdrop-filter: blur(20px); animation: menu-in .18s cubic-bezier(.22, 1, .36, 1); }
-.Menu[hidden] { display: none; }
-.Menu button { border: 0; border-radius: 8px; padding: 8px 12px; background: none; color: var(--Text); font: 13px var(--Font); text-align: start; cursor: pointer; }
-.Menu button:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent); color: var(--Ink); }
-@keyframes menu-in { from { opacity: 0; transform: scale(.94); } }
+.Clock b {
+    color: var(--Text);
+    font-weight: 600;
+}
 
-@media (max-width: 760px) { .Clock { margin-inline-start: auto; } .Brand-Text { display: none; } }
-@media (prefers-reduced-motion: reduce) { .Menu { animation: none; } .Window-Bar button::before, .Window-Bar button::after { transition: none; } }
+.Clock::before {
+    content: "";
+    grid-row: span 2;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--Primary-Accent);
+}
 
-.Shell { grid-template-rows: auto minmax(0, 1fr); }
-:root .View span { font-family: var(--Font); }
-.Desk-Icons { gap: 2px; padding-block: 8px; }
-.Desk-Icon { padding-block: 4px; }
-.Desk-Icon b, .Desk-Icon b svg { width: 46px; height: 46px; }
+.Eyebrow {
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-radius: 9999px;
+}
 
-/* Text animations stay inside their window */
-.Window-Body { overflow: hidden; isolation: isolate; transform: translateZ(0); }
-.Window-Bar { position: relative; z-index: 3; }
-.Ink-Pen { position: absolute; z-index: 1; }
+/* -13- Desktop Icon Art */
+.Desk-Icon b {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
 
-@media (prefers-reduced-motion: reduce) { .Window-Bar button::before { transition: none; } }
+.Desk-Icon b svg {
+    width: 56px;
+    height: 56px;
+}
 
-/* Emphasis: handwriting in Light, blackletter in Dark */
-:root:root :is(.View, .Project-Info) em { font-family: "Caveat", "Aref Ruqaa", cursive !important; font-style: normal; font-weight: 700; font-size: 1.18em; letter-spacing: 0; }
-:root:root[data-theme="gothic"] :is(.View, .Project-Info) em { font-family: "Grenze Gotisch", "Reem Kufi", serif !important; }
+.Desk-Icon.Is-Open::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--Primary-Accent);
+}
 
-/* Mathematics: a typeface made for formulas */
-:root:root :is(.HV-Label, .HV-Chip, .HV-Plot text) { font-family: "STIX Two Text", "Cambria Math", serif; font-style: italic; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* -14- Window Buttons */
+/* symbols fade in together, the pointed dot brightens */
+.Window-Bar button {
+    order: 1;
+    position: relative;
+    width: 24px;
+    height: 32px;
+    padding: 0;
+    font-size: 0;
+    background: none;
+    --Dot: color-mix(in srgb, var(--Text) 25%, transparent);
+}
+
+.Window-Bar button:hover {
+    background: none;
+}
+
+.Window-Bar [data-act="close"] {
+    order: 0;
+    --Dot: #725B2D;
+}
+
+.Window-Bar [data-act="min"] {
+    --Dot: #DDC393;
+}
+
+.Window-Bar button::before, .Window-Bar button::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px;
+    border-radius: 50%;
+    transition: opacity .16s ease, filter .16s ease, transform .16s ease;
+}
+
+.Window-Bar button::before {
+    content: "";
+    background: var(--Dot);
+}
+
+.Window-Bar button::after {
+    content: "−";
+    display: grid;
+    place-items: center;
+    font: 600 12px/1 var(--Font);
+    color: #1D1B17;
+    opacity: 0;
+}
+
+.Window-Bar [data-act="close"]::after {
+    content: "×";
+    color: #FCF9F3;
+}
+
+.Window-Bar [data-act="max"]::after {
+    content: "+";
+    color: var(--Text);
+}
+
+.Window-Bar:hover button::after, .Window-Bar button:focus-visible::after {
+    opacity: .65;
+}
+
+.Window-Bar button:is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+.Window-Bar button:hover::before {
+    filter: brightness(1.12);
+    transform: scale(1.08);
+}
+
+.Window-Bar button:active::before {
+    filter: brightness(.85);
+    transform: scale(.94);
+}
+
+/* -15- Terminal */
+.Terminal {
+    height: 100%;
+    overflow: auto;
+    padding: 14px 18px;
+    direction: ltr;
+    text-align: left;
+    font: 13px/1.7 "JetBrains Mono", monospace;
+    color: var(--Text);
+    cursor: text;
+}
+
+.Terminal p {
+    white-space: pre-wrap;
+    font: inherit;
+    margin: 0;
+}
+
+.Terminal label {
+    display: flex;
+    gap: 8px;
+    color: var(--Ink);
+}
+
+.Terminal input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--Text);
+    font: inherit;
+}
+
+/* -16- Context Menu */
+.Menu {
+    position: fixed;
+    z-index: 2000;
+    min-width: 210px;
+    padding: 6px;
+    display: grid;
+    border: 1px solid var(--Line);
+    border-radius: 12px;
+    background: var(--Secondary-Glass);
+    box-shadow: var(--Shadow-LG);
+    backdrop-filter: blur(20px);
+    animation: menu-in .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+.Menu[hidden] {
+    display: none;
+}
+
+.Menu button {
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: none;
+    color: var(--Text);
+    font: 13px var(--Font);
+    text-align: start;
+    cursor: pointer;
+}
+
+.Menu button:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
+    color: var(--Ink);
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+}
+
+@media (max-width: 760px) {
+    .Clock {
+        margin-inline-start: auto;
+    }
+
+    .Brand-Text {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Menu {
+        animation: none;
+    }
+
+    .Window-Bar button::before, .Window-Bar button::after {
+        transition: none;
+    }
+}
+
+.Shell {
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+:root .View span {
+    font-family: var(--Font);
+}
+
+.Desk-Icons {
+    gap: 2px;
+    padding-block: 8px;
+}
+
+.Desk-Icon {
+    padding-block: 4px;
+}
+
+.Desk-Icon b, .Desk-Icon b svg {
+    width: 46px;
+    height: 46px;
+}
+
+/* -17- Text animations stay inside their window */
+.Window-Body {
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateZ(0);
+}
+
+.Window-Bar {
+    position: relative;
+    z-index: 3;
+}
+
+.Ink-Pen {
+    position: absolute;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Window-Bar button::before {
+        transition: none;
+    }
+}
+
+/* -18- Emphasis */
+/* handwriting in Light, blackletter in Dark */
+:root:root :is(.View, .Project-Info) em {
+    font-family: "Caveat", "Aref Ruqaa", cursive !important;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.18em;
+    letter-spacing: 0;
+}
+
+:root:root[data-theme="gothic"] :is(.View, .Project-Info) em {
+    font-family: "Grenze Gotisch", "Reem Kufi", serif !important;
+}
+
+/* -19- Mathematics */
+/* a typeface made for formulas */
+:root:root :is(.HV-Label, .HV-Chip, .HV-Plot text) {
+    font-family: "STIX Two Text", "Cambria Math", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
 
 /* New windows fit beside the desktop icons */
-@media (min-width: 761px) { .Window:not(.Is-Max) { width: min(960px, calc(100% - 270px)); } }
+@media (min-width: 761px) {
+    .Window:not(.Is-Max) {
+        width: min(960px, calc(100% - 270px));
+    }
+}
 
 /* Decor and props drawn like the icons: rounded outline over two-tone fills */
-:is(.Prop, .HV-Deco) :is(path, rect, circle, ellipse, polygon, line) { stroke: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
-:is(.Prop, .HV-Deco) [fill]:not([fill="none"]) { fill: var(--icon-fill-primary); }
-:root:root :is(.P-Paper, .Book.A, .Book.C) { fill: var(--icon-fill-primary); }
-:root:root :is(.Book.B, .Book-Pages) { fill: var(--icon-fill-secondary); opacity: 1; }
-:root:root :is(.P-Gold, .Book-Band) { stroke: var(--icon-accent); }
-:root:root .P-Flame { fill: var(--icon-fill-secondary); stroke: var(--icon-accent); }
-:root:root .HV-Deco .Crow { fill: color-mix(in srgb, var(--icon-stroke) 16%, var(--icon-fill-primary)); }
+:is(.Prop, .HV-Deco) :is(path, rect, circle, ellipse, polygon, line) {
+    stroke: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.4px;
+}
 
-/* Boot Screen: a terminal in both themes */
-:root:root .Loader { display: block; background: #0E0D0B; }
-.Boot { margin: 0; height: 100%; overflow: hidden; padding: max(20px, env(safe-area-inset-top)) 22px 20px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; white-space: pre-wrap; font: clamp(11px, 1.5vw, 14px)/1.65 "JetBrains Mono", monospace; color: #CFC7B5; }
-.Boot span { display: block; }
-.Boot b { color: #DDC393; font-weight: 600; }
-.Boot span:last-child::after { content: "▌"; color: #DDC393; animation: boot-caret .8s steps(1) infinite; }
-@keyframes boot-caret { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .Boot span::after { animation: none; } }
+:is(.Prop, .HV-Deco) [fill]:not([fill="none"]) {
+    fill: var(--icon-fill-primary);
+}
 
-/* Short screens: keep every desktop icon in one column, clear of the windows */
-.Desk-Icons { flex-wrap: nowrap; overflow-y: auto; width: 124px; }
-.Desk-Icon { flex: none; }
-@media (max-height: 700px) { .Desk-Icons { gap: 0; } .Desk-Icon { gap: 0; font-size: 11px; } .Desk-Icon b, .Desk-Icon b svg { width: 30px; height: 30px; } }
+:root:root :is(.P-Paper, .Book.A, .Book.C) {
+    fill: var(--icon-fill-primary);
+}
+
+:root:root :is(.Book.B, .Book-Pages) {
+    fill: var(--icon-fill-secondary);
+    opacity: 1;
+}
+
+:root:root :is(.P-Gold, .Book-Band) {
+    stroke: var(--icon-accent);
+}
+
+:root:root .P-Flame {
+    fill: var(--icon-fill-secondary);
+    stroke: var(--icon-accent);
+}
+
+:root:root .HV-Deco .Crow {
+    fill: color-mix(in srgb, var(--icon-stroke) 16%, var(--icon-fill-primary));
+}
+
+/* -20- Boot Screen */
+/* a terminal that follows the theme */
+:root:root .Loader {
+    display: block;
+    background: var(--Primary-Background);
+}
+
+.Boot {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    padding: max(20px, env(safe-area-inset-top)) 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    white-space: pre-wrap;
+    font: clamp(11px, 1.5vw, 14px)/1.65 "JetBrains Mono", monospace;
+    color: var(--Text);
+}
+
+.Boot span {
+    display: block;
+}
+
+.Boot b {
+    color: var(--Primary-Accent);
+    font-weight: 600;
+}
+
+.Boot span:last-child::after {
+    content: "▌";
+    color: var(--Primary-Accent);
+    animation: boot-caret .8s steps(1) infinite;
+}
+
+@keyframes boot-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Boot span::after {
+        animation: none;
+    }
+}
+
+/* -21- Short screens */
+/* keep every desktop icon in one column, clear of the windows */
+.Desk-Icons {
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    width: 124px;
+}
+
+.Desk-Icon {
+    flex: none;
+}
+
+@media (max-height: 700px) {
+    .Desk-Icons {
+        gap: 0;
+    }
+
+    .Desk-Icon {
+        gap: 0;
+        font-size: 11px;
+    }
+
+    .Desk-Icon b, .Desk-Icon b svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* -22- Content padding */
+/* comfortable in small windows, a centred column when maximized */
+.Window-Body > .View {
+    padding: 22px max(clamp(16px, 3.5cqw, 40px), calc((100% - 1080px) / 2)) 32px;
+    overflow: hidden auto;
+}
+
+.Window-Body > .Terminal {
+    padding: 18px clamp(16px, 3.5cqw, 40px);
+}
+
+.Project-Info {
+    padding: 12px max(18px, calc((100% - 1080px) / 2));
+}
+
+/* -23- Add Change box */
+.Note-Box {
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    background: var(--Window-Glass);
+    color: var(--Text);
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    box-shadow: var(--Shadow-LG);
+}
+
+.Note-Box h3 {
+    font-size: 1.15rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--Line);
+}
+
+.Note-Box label, .Date-Field {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--Mute);
+}
+
+.Note-Box input, .Date-Toggle {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--Line);
+    border-radius: var(--Radius-SM);
+    background: var(--Plate);
+    color: var(--Text);
+    font: 400 14px var(--Font);
+}
+
+.Note-Box input:focus {
+    border-color: var(--Primary-Accent);
+}
+
+.Note-Box .Actions {
+    justify-content: flex-end;
+}
+
+.Date-Toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: start;
+}
+
+.Date-Toggle::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid var(--Mute);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.Date-Toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.Date-Pop {
+    padding: 8px;
+    border: 1px solid var(--Line);
+    border-radius: var(--Radius);
+    background: var(--Secondary-Glass);
+    animation: menu-in .18s var(--Ease);
+}
+
+.Date-Pop[hidden] {
+    display: none;
+}
+
+.Date-Head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--Text);
+}
+
+.Date-Grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    text-align: center;
+}
+
+.Date-Grid span {
+    padding-block: 4px;
+    font-size: 11px;
+    color: var(--Mute);
+}
+
+.Date-Nav, .Date-Day {
+    height: 34px;
+    border: 1px solid transparent;
+    border-radius: var(--Radius-SM);
+    background: none;
+    color: var(--Text);
+    font: 13px var(--Font);
+    cursor: pointer;
+}
+
+.Date-Nav {
+    width: 34px;
+    font-size: 18px;
+}
+
+.Date-Nav:hover, .Date-Day:hover {
+    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
+}
+
+.Date-Day.Is-Outside {
+    color: var(--Mute);
+    opacity: .55;
+}
+
+.Date-Day.Is-Today {
+    border-color: var(--Primary-Accent);
+}
+
+.Date-Day[aria-pressed="true"] {
+    background: var(--Primary-Accent);
+    color: var(--On-Accent);
+    opacity: 1;
+}
+
+/* -24- Narrow desktop */
+/* the clock keeps the time only */
+@media (min-width: 761px) and (max-width: 960px) {
+    .Clock span {
+        display: none;
+    }
+
+    .Clock::before {
+        grid-row: span 1;
+    }
+
+    .Tab {
+        padding-inline: 10px;
+    }
+}
+
+/* -25- Phone header */
+/* a rounded panel with every tab visible */
+@media (max-width: 760px) {
+    .Shell {
+        padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    }
+
+    .Topbar {
+        width: 100%;
+        padding: 8px;
+        gap: 8px;
+        border-radius: 22px;
+    }
+
+    .Header-Actions {
+        gap: 6px;
+    }
+
+    .Hdr-Btn {
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .Clock {
+        margin-inline-end: 4px;
+    }
+
+    .Tabs {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(max-content, 1fr);
+        gap: 2px;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .Tab {
+        min-height: 40px;
+        padding: 8px 6px;
+        font-size: 12.5px;
+    }
+
+    .Window-Bar button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .Window-Bar::after {
+        width: 72px;
+    }
+
+    .Hero-Top {
+        align-items: stretch;
+    }
+
+    .Hero-Top .Hero-Title {
+        max-width: none;
+    }
+
+    .Hero-Top .Chip {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .Tab {
+        padding-inline: 3px;
+        font-size: 11.5px;
+    }
+
+    .Clock span, .Clock::before {
+        display: none;
+    }
+}
+
+/* -26- Gothic Accent Fills */
+/* The navy is too dark to read on its own, so filled controls carry light text and a tinted edge */
+:root[data-theme="gothic"] :is(.Button:not(.Ghost), .Filter-Btn[aria-pressed="true"], .Tab[aria-selected="true"], .Date-Day[aria-pressed="true"], .Logo, .Socials a:hover) {
+    background: #0B192C;
+    color: #F2F4F8;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--Primary-Accent) 55%, transparent);
+}
+
+:root[data-theme="gothic"] .Logo {
+    border: 1px solid color-mix(in srgb, var(--Primary-Accent) 55%, transparent);
+}
+
+:root[data-theme="gothic"] ::selection {
+    background: #0B192C;
+    color: #F2F4F8;
+}
+
+:root[data-theme="gothic"] .Window-Bar [data-act="min"] {
+    --Dot: #9DB4DD;
+}
+
+:root[data-theme="gothic"] .Window-Bar [data-act="close"] {
+    --Dot: #3D5C8F;
+}
+
+/* -27- Project Card Tones */
+/* Script.js alternates the two tones across the visible cards */
+:root {
+    --Card-Dark: #2A1F17;
+    --Card-Dark-Title: #F6EBD9;
+    --Card-Dark-Accent: #D8B982;
+    --Card-Light: #EDE3D0;
+    --Card-Light-Title: #2A1F17;
+    --Card-Light-Accent: #6B4A24;
+}
+
+:root[data-theme="gothic"] {
+    --Card-Dark: #0B192C;
+    --Card-Dark-Title: #E8EEF8;
+    --Card-Dark-Accent: #9DB4DD;
+    --Card-Light: #C9D3E4;
+    --Card-Light-Title: #0B192C;
+    --Card-Light-Accent: #16325C;
+}
+
+.Project.Tone-Dark {
+    --Card: var(--Card-Dark);
+    --Card-Title: var(--Card-Dark-Title);
+    --Card-Accent: var(--Card-Dark-Accent);
+}
+
+.Project.Tone-Light {
+    --Card: var(--Card-Light);
+    --Card-Title: var(--Card-Light-Title);
+    --Card-Accent: var(--Card-Light-Accent);
+}
+
+.Project:is(.Tone-Dark, .Tone-Light) {
+    --Text: var(--Card-Title);
+    --Ink: var(--Card-Accent);
+    --Primary-Accent: var(--Card-Accent);
+    --Mute: color-mix(in srgb, var(--Card-Title) 80%, var(--Card));
+    --Line: color-mix(in srgb, var(--Card-Title) 18%, transparent);
+    --Primary-Glass: color-mix(in srgb, var(--Card-Title) 8%, transparent);
+    background: var(--Card);
+    border-color: var(--Line);
+    color: var(--Card-Title);
+}
+
+.Project:is(.Tone-Dark, .Tone-Light) .Project-Cover {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--Card-Accent) 30%, var(--Card)), var(--Card) 75%);
+    border-bottom: 1px solid var(--Line);
+}
+
+.Project:is(.Tone-Dark, .Tone-Light) .Project-Cover::after {
+    background-image: repeating-linear-gradient(115deg, var(--Primary-Glass) 0 1px, transparent 1px 9px);
+}
+
+.Project:is(.Tone-Dark, .Tone-Light) :is(.Project-Monogram, h3) {
+    color: var(--Card-Title);
+}
+
+.Project:is(.Tone-Dark, .Tone-Light) .Project-Index {
+    color: var(--Card-Accent);
+}
