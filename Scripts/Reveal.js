@@ -2,6 +2,8 @@
 // Dark Academia writes the text letter by letter, Gothic lifts it out of fog.
 // The writing effect only repaints ranges, so the DOM (and Arabic letter joining) stays intact.
 (() => {
+    // -1- Settings and State
+
     const TARGETS = ".Kicker, h1, h2, h3, p, li, .Fact > span, .Fact > b, .When > b, .When > span, .Ring-Item > b, .Bar-Top, .CMeta";
 
     // Timing (ms). Long paragraphs are capped so reading is never held up for long.
@@ -28,7 +30,11 @@
 
     const isGothic = () => Root.getAttribute("data-theme") === "gothic";
 
-    // Every text node of an element, with its own "not yet written" range
+    // -2- Functions
+
+    // 2.1 - Collect Parts
+    // Hides each text node of an element and returns their ranges.
+
     function collectParts(el) {
         const Walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         const parts = [];
@@ -43,6 +49,9 @@
         return parts;
     }
 
+    // 2.2 - Finish Element
+    // Shows an element fully and drops its job.
+
     function finish(el) {
         const job = jobs.get(el);
         if (!job) return;
@@ -52,6 +61,9 @@
         jobs.delete(el);
     }
 
+    // 2.3 - Stop Reveal
+    // Ends all reveal jobs at once.
+
     function stop() {
         observer?.disconnect();
         cancelAnimationFrame(frame);
@@ -60,7 +72,9 @@
         Pen.classList.remove("On");
     }
 
-    // Puts the pen after the last written letter
+    // 2.4 - Move Pen
+    // Places the pen after the last written letter.
+
     function movePen(node, offset) {
         const range = document.createRange();
         range.setStart(node, Math.max(0, offset - 1));
@@ -76,6 +90,9 @@
         Pen.style.height = `${box.height}px`;
         Pen.classList.add("On");
     }
+
+    // 2.5 - Write Frame
+    // Advances every active writing job.
 
     function tick(now) {
         frame = 0;
@@ -105,6 +122,9 @@
         if (writing) frame = requestAnimationFrame(tick);
     }
 
+    // 2.6 - Start Element
+    // Begins writing or fog for one element.
+
     function start(el, delay) {
         const job = jobs.get(el);
         if (!job) return;
@@ -117,6 +137,9 @@
             el.classList.replace("Fog-Wait", "Fog-In");
         }
     }
+
+    // 2.7 - Play Reveal
+    // Prepares the active view and reveals text as it scrolls into sight.
 
     function play() {
         stop();
@@ -150,6 +173,8 @@
         });
     }
 
+    // -3- Event Listeners
+
     document.addEventListener("animationend", event => {
         if (event.animationName === "fog-lift") finish(event.target);
     });
@@ -165,6 +190,9 @@
         if (themeOnly) stop();
         else play();
     });
+
+    // 3.1 - Init
+    // Watches view, language and theme changes, then plays.
 
     function init() {
         document.querySelectorAll(".View").forEach(View =>
