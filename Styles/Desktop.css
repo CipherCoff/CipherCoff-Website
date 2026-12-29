@@ -1,13 +1,49 @@
-/* Desktop Surface */
-.Shell { max-width: none; }
-.Stage { isolation: isolate; }
+/* -1- Desktop Surface */
+.Shell {
+    max-width: none;
+}
 
-.Desk-Icons { display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 10px; height: 100%; padding: 16px; }
-.Desk-Icon { display: grid; gap: 4px; justify-items: center; width: 92px; padding: 10px 4px; border: 1px solid transparent; border-radius: var(--Radius); background: none; color: var(--Mute); font: inherit; font-size: 13px; cursor: pointer; }
-.Desk-Icon b { font-size: 30px; font-weight: 400; color: var(--Ink); }
-.Desk-Icon:hover, .Desk-Icon:focus-visible { border-color: var(--Line); background: var(--Primary-Glass); }
+.Stage {
+    isolation: isolate;
+}
 
-/* Windows */
+.Desk-Icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+    height: 100%;
+    padding: 16px;
+}
+
+.Desk-Icon {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    width: 92px;
+    padding: 10px 4px;
+    border: 1px solid transparent;
+    border-radius: var(--Radius);
+    background: none;
+    color: var(--Mute);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.Desk-Icon b {
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--Ink);
+}
+
+.Desk-Icon:hover, .Desk-Icon:focus-visible {
+    border-color: var(--Line);
+    background: var(--Primary-Glass);
+}
+
+/* -2- Windows */
 .Window {
     position: absolute;
     display: flex;
@@ -26,36 +62,146 @@
     box-shadow: var(--Shadow);
 }
 
-.Window[hidden] { display: none; }
-.Window.Is-Focused { border-color: var(--Primary-Accent); box-shadow: var(--Shadow-LG); }
-.Window.Is-Max { inset: 0 !important; width: 100%; height: 100%; resize: none; border-radius: 0; }
-.Window-Bar { display: flex; align-items: center; gap: 2px; padding: 2px 6px; border-bottom: 1px solid var(--Line); background: var(--Plate); cursor: grab; touch-action: none; user-select: none; }
-.Window-Title { flex: 1; padding-inline-start: 8px; color: var(--Mute); font-size: 13px; }
-.Window-Bar button { width: 36px; height: 34px; border: 0; border-radius: 4px; background: none; color: var(--Mute); font-size: 18px; cursor: pointer; }
-.Window-Bar button:hover { background: var(--Primary-Glass); color: var(--Ink); }
-.Window-Body { position: relative; flex: 1; min-height: 0; container-type: inline-size; }
-.Window-Body > .View { position: absolute; inset: 0; overflow: auto; }
-
-/* Project Windows */
-.Window--Project .Window-Body { display: flex; flex-direction: column; }
-.Project-Info { padding: 10px 18px; max-height: 35%; overflow: auto; border-bottom: 1px solid var(--Line); color: var(--Mute); font-size: 14px; }
-.Project-Info a { color: var(--Ink); }
-.Project-Stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.Window--Project iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
-.Is-Dragging iframe { pointer-events: none; }
-
-/* Taskbar Indicator */
-.Tab.Is-Open { text-decoration: underline; text-underline-offset: 6px; }
-
-/* Narrow Windows */
-@container (max-width: 720px) {
-    .Hero-Top, .About-Grid, .Skill-Grid, .Work-Grid { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
-    .Hero-Visual { display: none; }
+.Window[hidden] {
+    display: none;
 }
 
-/* Small Screens: one full window at a time */
+.Window.Is-Focused {
+    border-color: var(--Primary-Accent);
+    box-shadow: var(--Shadow-LG);
+}
+
+.Window.Is-Max {
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border-radius: 0;
+}
+
+.Window-Bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 6px;
+    border-bottom: 1px solid var(--Line);
+    background: var(--Plate);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.Window-Title {
+    flex: 1;
+    padding-inline-start: 8px;
+    color: var(--Mute);
+    font-size: 13px;
+}
+
+.Window-Bar button {
+    width: 36px;
+    height: 34px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--Mute);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.Window-Bar button:hover {
+    background: var(--Primary-Glass);
+    color: var(--Ink);
+}
+
+.Window-Body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    container-type: inline-size;
+}
+
+.Window-Body > .View {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+}
+
+/* -3- Project Windows */
+.Window--Project .Window-Body {
+    display: flex;
+    flex-direction: column;
+}
+
+.Project-Info {
+    padding: 10px 18px;
+    max-height: 35%;
+    overflow: auto;
+    border-bottom: 1px solid var(--Line);
+    color: var(--Mute);
+    font-size: 14px;
+}
+
+.Project-Info a {
+    color: var(--Ink);
+}
+
+.Project-Stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.Window--Project iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+.Is-Dragging iframe {
+    pointer-events: none;
+}
+
+/* -4- Taskbar Indicator */
+.Tab.Is-Open {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* -5- Narrow Windows */
+@container (max-width: 720px) {
+    .Hero-Top, .About-Grid, .Skill-Grid, .Work-Grid {
+        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
+    }
+
+    .Hero-Visual {
+        display: none;
+    }
+}
+
+/* -6- Small Screens */
+/* one full window at a time */
 @media (max-width: 760px) {
-    .Window { inset: 0 !important; width: 100%; height: 100%; min-width: 0; resize: none; border-radius: 0; }
-    .Window-Bar { cursor: default; }
-    .Window-Bar [data-act="max"] { display: none; }
+    .Window {
+        inset: 0 !important;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        resize: none;
+        border-radius: 0;
+    }
+
+    .Window-Bar {
+        cursor: default;
+    }
+
+    .Window-Bar [data-act="max"] {
+        display: none;
+    }
 }
