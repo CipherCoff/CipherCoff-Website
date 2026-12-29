@@ -1,17 +1,26 @@
 // Cipher Coff — Site Behaviour
 
-// DOM Elements
+// -1- DOM Elements
+
 const Tabs = [...document.querySelectorAll(".Tab")];
 const Nav = document.getElementById("Primary-Nav");
 const HeroPlot = document.querySelector(".HV-Plot");
 
-// Helpers
+// -2- Helpers
+
+// 2.1 - Get View
+// Returns the view element for a section name.
+
 const getView = (name) => document.getElementById(`View-${name.charAt(0).toUpperCase() + name.slice(1)}`);
 
-// Reads the active language straight from <html>, so it is safe to call at any point
+// 2.2 - Current Language
+// Reads the active language from the html element.
+
 const currentLang = () => document.documentElement.getAttribute("lang") || "en";
 
-// Translation Lookup
+// 2.3 - Translate
+// Returns the text for a key, with fallback and variables.
+
 function t(key, fallback = "", vars = {}) {
     const dict = window.I18N?.[currentLang()] || window.I18N?.en;
     let text = dict?.[key] ?? fallback;
@@ -21,9 +30,8 @@ function t(key, fallback = "", vars = {}) {
     return text;
 }
 
-// Navigation & Menu
-// Hero Plot Animation
-// Geometry mirrors the SVG: a 400 x 400 viewBox split into 15 x 15 grid cells
+// -3- Hero Plot
+
 const HERO_UNIT = 400 / 15;
 const HERO_X0 = HERO_UNIT;
 const HERO_Y0 = HERO_UNIT * 7;
@@ -46,7 +54,13 @@ const HeroParts = HeroPlot && {
 
 let heroFrame = 0;
 
+// 3.1 - Format Number
+// Formats a number with a true minus sign.
+
 const fixed = (value, digits = 2) => value.toFixed(digits).replace("-", "−");
+
+// 3.2 - Set Line
+// Updates the end points of an SVG line.
 
 function setLine(line, x1, y1, x2, y2) {
     line.setAttribute("x1", x1.toFixed(2));
@@ -55,12 +69,17 @@ function setLine(line, x1, y1, x2, y2) {
     line.setAttribute("y2", y2.toFixed(2));
 }
 
+// 3.3 - Set Dot
+// Updates the centre of an SVG circle.
+
 function setDot(dot, x, y) {
     dot.setAttribute("cx", x.toFixed(2));
     dot.setAttribute("cy", y.toFixed(2));
 }
 
-// Draws the tracer for a given SMIL time (seconds)
+// 3.4 - Draw Tracer
+// Draws the tracer, tangent and readout for a given time.
+
 function drawHeroTrace(seconds) {
     if (!HeroParts) return;
 
@@ -93,6 +112,9 @@ function drawHeroTrace(seconds) {
     HeroParts.trace.setAttribute("opacity", fade.toFixed(2));
 }
 
+// 3.5 - Plot Frame
+// Redraws the plot while the home view is visible.
+
 function tickHeroPlot() {
     heroFrame = 0;
     if (getView("home").hidden) return;
@@ -100,6 +122,9 @@ function tickHeroPlot() {
     drawHeroTrace(HeroPlot.getCurrentTime());
     heroFrame = requestAnimationFrame(tickHeroPlot);
 }
+
+// 3.6 - Play Plot
+// Restarts the plot, or shows a still frame under reduced motion.
 
 function playHeroPlot() {
     const plot = HeroPlot;
@@ -118,14 +143,20 @@ function playHeroPlot() {
     }
 }
 
-// View Switching
+// -4- Navigation
+
+// 4.1 - Show View
+// Opens the window of a section.
+
 function showView(name, { updateHash = true } = {}) {
     if (!getView(name)) return;
     Desktop.open(name);
     if (name === "home") playHeroPlot();
 }
 
-// Hash Routing
+// 4.2 - View from Hash
+// Returns the section named in the URL, or home.
+
 function viewNameFromHash() {
     const name = location.hash.replace("#", "");
     return getView(name) ? name : "home";
@@ -164,12 +195,24 @@ document.addEventListener("click", (event) => {
     }
 });
 
-// Work Filters
+// -5- Work Filters
+
 const FilterBtns = [...document.querySelectorAll(".Filter-Btn")];
 const ProjectCards = [...document.querySelectorAll(".Project[data-category]")];
 const WorkEmpty = document.getElementById("Work-Empty");
 
-// Shows only the cards of one category ("all" shows everything)
+// 5.1 - Card Tones
+// Gives the visible cards alternating dark and light tones, starting with dark.
+function setCardTones() {
+    ProjectCards.filter((card) => !card.hidden).forEach((card, i) => {
+        card.classList.toggle("Tone-Dark", i % 2 === 0);
+        card.classList.toggle("Tone-Light", i % 2 === 1);
+    });
+}
+
+// 5.2 - Set Filter
+// Shows the project cards of one category.
+
 function setFilter(name) {
     let shown = 0;
 
@@ -190,9 +233,12 @@ function setFilter(name) {
     });
 
     if (WorkEmpty) WorkEmpty.hidden = shown > 0;
+    setCardTones();
 }
 
-// Fills each tab's counter from the cards themselves, no manual numbers to maintain
+// 5.3 - Render Counts
+// Fills each filter counter from the cards.
+
 function renderFilterCounts() {
     FilterBtns.forEach((btn) => {
         const key = btn.dataset.filter;
@@ -211,8 +257,13 @@ FilterBtns.forEach((btn) => {
 });
 
 renderFilterCounts();
+setCardTones();
 
-// Clipboard Copy
+// -6- Clipboard
+
+// 6.1 - Legacy Copy
+// Copies text through a hidden field and returns success.
+
 function legacyCopy(text) {
     const field = document.createElement("textarea");
     field.value = text;
@@ -231,6 +282,9 @@ function legacyCopy(text) {
     field.remove();
     return ok;
 }
+
+// 6.2 - Copy Text
+// Uses the Clipboard API with a legacy fallback.
 
 async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -268,8 +322,16 @@ document.querySelectorAll(".Copy-Btn").forEach((btn) => {
     });
 });
 
-// Motion Helpers
+// -7- Theme
+
+// 7.1 - Reduced Motion
+// Reports whether the system asks for less motion.
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 7.2 - Wait
+// Returns a promise that resolves after a delay.
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Theme
@@ -281,30 +343,42 @@ const FAVICONS = {
 
 const ThemeBtn = document.getElementById("Theme-Toggle");
 
+// 7.3 - Is Gothic
+// Reports whether the Gothic theme is active.
+
 function isGothic() {
     return document.documentElement.getAttribute("data-theme") === "gothic";
 }
+
+// 7.4 - Set Theme
+// Applies and saves a theme, and updates the favicon.
 
 function setTheme(theme) {
     const gothic = theme === "gothic";
     if (gothic) document.documentElement.setAttribute("data-theme", "gothic");
     else document.documentElement.removeAttribute("data-theme");
 
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", gothic ? "#12110E" : "#FCF9F3");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", gothic ? "#101114" : "#FCF9F3");
     updateThemeLabels();
     if (Favicon) Favicon.href = FAVICONS[gothic ? "gothic" : "academia"];
 
     try { localStorage.setItem("theme", theme); } catch {}
 }
 
+// 7.5 - Theme Labels
+// Updates the theme button label and tooltip.
+
 function updateThemeLabels() {
     const gothic = isGothic();
-    ThemeBtn.setAttribute("aria-label", gothic ? t("theme.toAcademia", "Switch to light theme") : t("theme.toGothic", "Switch to dark theme"));
-    const title = gothic ? t("theme.academiaTitle", "Light") : t("theme.gothicTitle", "Dark");
+    ThemeBtn.setAttribute("aria-label", gothic ? t("theme.toAcademia", "Switch to the Dark Academia theme") : t("theme.toGothic", "Switch to the Gothic theme"));
+    const title = gothic ? t("theme.academiaTitle", "Dark Academia") : t("theme.gothicTitle", "Gothic");
     // The tooltip moves "title" into data-tip on hover, so keep both in sync
     ThemeBtn.setAttribute("title", title);
     if (ThemeBtn.dataset.tip) ThemeBtn.dataset.tip = title;
 }
+
+// 7.6 - Init Theme
+// Applies the saved theme.
 
 function initTheme() {
     let saved = null;
@@ -321,7 +395,9 @@ function initTheme() {
 // Theme Transition
 const THEME_MS = 750;
 
-// Spreads the new theme as a growing circle that starts at the toggle button
+// 7.7 - Switch Theme
+// Spreads the new theme as a circle from the toggle button.
+
 function switchTheme(theme) {
     if (!document.startViewTransition || reducedMotion()) {
         setTheme(theme);
@@ -348,7 +424,8 @@ ThemeBtn.addEventListener("click", () => {
 
 initTheme();
 
-// Language
+// -8- Language
+
 const LANGS = ["en", "ar"];
 const LangBtn = document.getElementById("Lang-Toggle");
 const LangCode = LangBtn?.querySelector(".Lang-Code");
@@ -357,7 +434,9 @@ const Root = document.documentElement;
 const FADE_OUT_MS = 220;
 
 
-// Translation
+// 8.1 - Translate Page
+// Writes the chosen language into all marked elements.
+
 function translatePage(lang) {
     const dict = window.I18N?.[lang];
     if (!dict) {
@@ -382,7 +461,9 @@ function translatePage(lang) {
     apply("data-i18n-aria-label", (el, text) => el.setAttribute("aria-label", text));
 }
 
-// Language State
+// 8.2 - Apply Language
+// Sets language and direction, redraws dynamic text and saves the choice.
+
 function applyLang(lang) {
     Root.setAttribute("lang", lang);
     Root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
@@ -398,12 +479,13 @@ function applyLang(lang) {
     updateThemeLabels();
     renderExperience();
     renderNotes();
+    DatePicker.render();
     try { localStorage.setItem("lang", lang); } catch {}
 }
 
-// Experience Years
-// Reads the start date from data-since (YYYY-MM-DD) and counts full years completed.
-// The number goes up by itself on each anniversary, no edits needed.
+// 8.3 - Experience Years
+// Counts the full years since a start date.
+
 function experienceYears(since, now = new Date()) {
     const start = new Date(`${since}T00:00:00`);
     if (Number.isNaN(start.getTime())) return null;
@@ -413,6 +495,9 @@ function experienceYears(since, now = new Date()) {
     if (now < anniversary) years -= 1;
     return Math.max(0, years);
 }
+
+// 8.4 - Render Experience
+// Writes the years with the correct plural form.
 
 function renderExperience() {
     const el = document.querySelector("[data-since]");
@@ -429,7 +514,9 @@ function renderExperience() {
 
 let switching = false;
 
-// Language Transition
+// 8.5 - Switch Language
+// Fades the page out, applies the language and fades back.
+
 async function switchLang(lang) {
     if (switching || !LANGS.includes(lang)) return;
     switching = true;
@@ -449,8 +536,8 @@ LangBtn?.addEventListener("click", () => {
     switchLang(LANGS[(LANGS.indexOf(current) + 1) % LANGS.length]);
 });
 
-// Developer Notes
-// Entries added from the Writing view, saved in this browser only
+// -9- Developer Notes
+
 const NoteList = document.querySelector(".Writing");
 const NoteBox = document.getElementById("Note-Box");
 const NoteForm = document.getElementById("Note-Form");
@@ -461,9 +548,15 @@ try {
     if (Array.isArray(saved)) notes = saved;
 } catch {}
 
+// 9.1 - Save Notes
+// Writes the added entries to local storage.
+
 function saveNotes() {
     try { localStorage.setItem("notes", JSON.stringify(notes)); } catch {}
 }
+
+// 9.2 - Create Span
+// Returns a span with a class and text.
 
 function createSpan(className, text) {
     const span = document.createElement("span");
@@ -472,7 +565,9 @@ function createSpan(className, text) {
     return span;
 }
 
-// Rebuilds only the added entries, the ones written in the HTML stay as they are
+// 9.3 - Render Notes
+// Rebuilds the added entries with their delete buttons.
+
 function renderNotes() {
     NoteList.querySelectorAll(".Is-Own").forEach((item) => item.remove());
 
@@ -548,7 +643,7 @@ NoteFile.addEventListener("change", async () => {
 
 document.getElementById("Note-Add").addEventListener("click", () => {
     NoteForm.reset();
-    NoteForm.elements.date.valueAsDate = new Date();
+    DatePicker.set(new Date());
     NoteBox.showModal();
 });
 
@@ -564,12 +659,14 @@ NoteForm.addEventListener("submit", () => {
     renderNotes();
 });
 
-// Initial Language
+// -10- Initial Language
+
 let savedLang = "en";
 try { savedLang = localStorage.getItem("lang") || "en"; } catch {}
 applyLang(LANGS.includes(savedLang) ? savedLang : "en");
 
-// Tooltips
+// -11- Tooltips
+
 (function setupTooltips() {
     const tip = document.createElement("div");
     tip.id = "Tip";
@@ -578,11 +675,17 @@ applyLang(LANGS.includes(savedLang) ? savedLang : "en");
     let showTimer = null;
     let currentEl = null;
 
+    // 11.1 - Hide Tip
+    // Cancels and hides the tooltip.
+
     function hideTip() {
         clearTimeout(showTimer);
         currentEl = null;
         tip.classList.remove("On");
     }
+
+    // 11.2 - Link Text
+    // Returns the best description of a link.
 
     function linkText(el) {
         const link = el.closest("a");
@@ -595,6 +698,9 @@ applyLang(LANGS.includes(savedLang) ? savedLang : "en");
             "";
         return text.trim();
     }
+
+    // 11.3 - Place Tip
+    // Keeps the tooltip beside its element and on screen.
 
     function placeTip(el) {
         const rect = el.getBoundingClientRect();
@@ -639,14 +745,17 @@ applyLang(LANGS.includes(savedLang) ? savedLang : "en");
     });
 })();
 
-// Loading Screen
-// Stays for a short moment so the icon is seen, and never longer than LOADER_MAX_MS
+// -12- Loading Screen
+
 (function setupLoader() {
     const loader = document.getElementById("Loader");
     if (!loader) return;
 
-    const LOADER_MIN_MS = 2600;
+    const LOADER_MIN_MS = 2600; // only used if Boot.js did not run
     const LOADER_MAX_MS = 5000;
+
+    // 12.1 - Hide Loader
+    // Fades out and removes the loading screen.
 
     function hideLoader() {
         loader.classList.add("Done");
@@ -658,5 +767,5 @@ applyLang(LANGS.includes(savedLang) ? savedLang : "en");
         else window.addEventListener("load", resolve, { once: true });
     });
 
-    Promise.race([Promise.all([loaded, wait(LOADER_MIN_MS)]), wait(LOADER_MAX_MS)]).then(hideLoader);
+    Promise.race([Promise.all([loaded, window.BootDone ?? wait(LOADER_MIN_MS)]), wait(LOADER_MAX_MS)]).then(hideLoader);
 })();
