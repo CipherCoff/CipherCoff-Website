@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+    <!-- -1- Document Metadata -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Cipher Coff — Engineer & Software Developer</title>
@@ -31,19 +33,19 @@
 </head>
 <body>
 
-    <!-- Loading Screen -->
+    <!-- -2- Loading Screen -->
     <div class="Loader" id="Loader" aria-hidden="true">
         <pre class="Boot" id="Boot-Log" dir="ltr"></pre>
     </div>
     <script src="Scripts/Boot.js"></script> <!-- Boot log -->
 
-    <!-- App Shell -->
+    <!-- -3- App Shell -->
     <div class="Shell">
 
-        <!-- App Main -->
+        <!-- 3.1 - App Main -->
         <main class="Stage Glass" id="Main">
 
-            <!-- Home View -->
+            <!-- 3.2 - Home View -->
             <section class="View View--Home Active" id="View-Home" role="tabpanel" aria-labelledby="Tab-Home" tabindex="0">
 
                 <div class="Hero-Top">
@@ -199,7 +201,7 @@
                 </dl>
             </section>
 
-            <!-- About View -->
+            <!-- 3.3 - About View -->
             <section class="View" id="View-About" role="tabpanel" aria-labelledby="Tab-About" tabindex="0" hidden>
                 <div class="Prop Prop--About" aria-hidden="true">
                     <svg class="Prop-Academia" viewBox="0 0 100 100" focusable="false"><path class="Book A" d="M12 72h76v18H12z"/><path class="Book B" d="M20 54h66v18H20z"/><path class="Book C" d="M16 38h62v16H16z"/><path class="P-Gold" d="M26 72v18M34 54v18M28 38v16"/></svg>
@@ -282,7 +284,7 @@
                 </div>
             </section>
 
-            <!-- Work View -->
+            <!-- 3.4 - Work View -->
             <section class="View" id="View-Work" role="tabpanel" aria-labelledby="Tab-Work" tabindex="0" hidden>
                 <header class="PHead">
                     <div>
@@ -362,7 +364,7 @@
                 </div>
             </section>
 
-            <!-- Experience View -->
+            <!-- 3.5 - Experience View -->
             <section class="View" id="View-Experience" role="tabpanel" aria-labelledby="Tab-Experience" tabindex="0" hidden>
                 <div class="Prop Prop--Experience" aria-hidden="true">
                     <svg class="Prop-Academia" viewBox="0 0 100 100" focusable="false"><path class="P-Paper" d="M34 24h32L50 50zM50 56l16 24H34z"/><path class="P-Gold" d="M22 10h56M22 90h56M30 10c0 24 20 28 20 40S30 66 30 90M70 10c0 24-20 28-20 40s20 16 20 40"/></svg>
@@ -442,7 +444,7 @@
                 </ul>
             </section>
 
-            <!-- Contact View -->
+            <!-- 3.6 - Contact View -->
             <section class="View View--Center" id="View-Contact" role="tabpanel" aria-labelledby="Tab-Contact" tabindex="0" hidden>
                 <div class="Prop Prop--Letter" aria-hidden="true">
                     <svg class="Prop-Academia" viewBox="0 0 100 100" focusable="false"><path class="P-Paper" d="M10 26h80v52H10z"/><path class="P-Gold" d="M10 26l40 30 40-30"/><circle class="Book B" cx="50" cy="58" r="11"/></svg>
@@ -536,7 +538,7 @@
                 </div>
             </section>
 
-            <!-- Writing View -->
+            <!-- 3.7 - Writing View -->
             <section class="View" id="View-Writing" role="tabpanel" aria-labelledby="Tab-Writing" tabindex="0" hidden>
                 <header class="PHead">
                     <div>
@@ -601,7 +603,7 @@
 
         </main>
 
-        <!-- App Topbar -->
+        <!-- 3.8 - App Topbar -->
         <header class="Topbar Glass" id="Topbar">
             <a class="Brand" id="Brand" href="#home" aria-label="Cipher Coff, home" data-i18n-aria-label="brand.aria">
                 <span class="Logo" id="Logo" aria-hidden="true">
@@ -646,12 +648,17 @@
 
     </div>
 
-    <!-- Add Change Box -->
+    <!-- -4- Add Change Box -->
     <dialog class="Note-Box Glass" id="Note-Box" aria-labelledby="Note-Heading">
         <form method="dialog" id="Note-Form">
             <h3 id="Note-Heading" data-i18n="note.add">Add change</h3>
             <label><span data-i18n="note.title">Title</span><input name="title" type="text" maxlength="160" required></label>
-            <label><span data-i18n="note.date">Date</span><input name="date" type="date" required></label>
+            <div class="Date-Field">
+                <span id="Date-Label" data-i18n="note.date">Date</span>
+                <button type="button" class="Date-Toggle" id="Date-Toggle" aria-expanded="false" aria-controls="Date-Pop" aria-describedby="Date-Label"></button>
+                <input type="hidden" name="date">
+                <div class="Date-Pop" id="Date-Pop" role="group" aria-labelledby="Date-Label" hidden></div>
+            </div>
             <label><span data-i18n="note.link">Link (optional)</span><input name="link" type="text" dir="ltr"></label>
             <div class="Actions">
                 <button class="Button" type="submit" data-i18n="note.save">Save</button>
@@ -660,11 +667,12 @@
         </form>
     </dialog>
 
-    <!-- Scripts -->
+    <!-- -5- Scripts -->
     <script src="Scripts/Language.js"></script> <!-- Language System -->
     <script src="Scripts/Icons.js"></script> <!-- App icons -->
     <script src="Scripts/Desktop.js"></script> <!-- Window manager -->
     <script src="Scripts/Apps.js"></script> <!-- Terminal, menu, clock -->
+    <script src="Scripts/DatePicker.js"></script> <!-- Themed date dropdown -->
     <script src="Scripts/Script.js"></script> <!-- Main Javascript file -->
     <script src="Scripts/Reveal.js"></script> <!-- Section text reveal -->
     <script src="Scripts/Decor.js"></script> <!-- Draggable theme props -->
