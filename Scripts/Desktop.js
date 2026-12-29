@@ -1,5 +1,7 @@
 // Cipher Coff — Window Manager
 const Desktop = (() => {
+    // -1- DOM Elements and Constants
+
     const Stage = document.getElementById("Main");
     const Tabs = [...document.querySelectorAll(".Tab")];
     const Root = document.documentElement;
@@ -12,6 +14,11 @@ const Desktop = (() => {
     const STEP = 24;
     let top = 1;
 
+    // -2- Window Helpers
+
+    // 2.1 - Name of View
+    // Returns the section name of a view element.
+
     const nameOfView = (view) => view.id.replace("View-", "").toLowerCase();
     const isShown = (win) => !win.hidden && !win.dataset.leaving;
     const front = () => [...Windows.values()].filter(isShown).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
@@ -20,7 +27,9 @@ const Desktop = (() => {
     const Still = matchMedia("(prefers-reduced-motion: reduce)");
     const EASE = "cubic-bezier(.22, 1, .36, 1)";
 
-    // Transform that shrinks a window onto its taskbar tab (the bottom edge when the tab is out of sight)
+    // 2.2 - Dock Transform
+    // Returns the transform that shrinks a window onto its tab or icon.
+
     function docked(win) {
         const name = win.dataset.route || (win.dataset.app ?? "work");
         const tab = Tabs.find((item) => item.dataset.tab === name) || Icons.querySelector(`[data-app="${name}"]`);
@@ -32,6 +41,9 @@ const Desktop = (() => {
         return `translate(${x}px, ${y}px) scale(.08)`;
     }
 
+    // 2.3 - Animate Window
+    // Runs a window animation, or finishes at once under reduced motion.
+
     function animate(win, frames, duration, done) {
         win.getAnimations().forEach((motion) => motion.cancel());
         if (Still.matches) return done?.();
@@ -39,7 +51,9 @@ const Desktop = (() => {
         if (done) motion.onfinish = () => { done(); motion.cancel(); };
     }
 
-    // Text that the translation table does not cover
+    // 2.4 - Relabel
+    // Translates window controls missing from the language table.
+
     function relabel() {
         const words = WORDS[Root.lang] || WORDS.en;
         Stage.querySelectorAll("[data-word]").forEach((el) => {
@@ -48,7 +62,9 @@ const Desktop = (() => {
         });
     }
 
-    // Taskbar state, view visibility and the URL follow the windows
+    // 2.5 - Sync State
+    // Updates tabs, view visibility and the URL hash.
+
     function sync() {
         const active = front();
         Windows.forEach((win, name) => {
@@ -64,10 +80,16 @@ const Desktop = (() => {
         history.replaceState(null, "", active?.dataset.route ? `#${active.dataset.route}` : location.pathname + location.search);
     }
 
+    // 2.6 - Focus Window
+    // Brings a window to the front.
+
     function focus(win) {
         if (win !== front()) win.style.zIndex = ++top;
         sync();
     }
+
+    // 2.7 - Show Window
+    // Opens or restores a window with its animation.
 
     function show(win) {
         if (!isShown(win)) {
@@ -90,6 +112,9 @@ const Desktop = (() => {
         }
         focus(win);
     }
+
+    // 2.8 - Window Action
+    // Minimizes, maximizes or closes a window.
 
     function act(win, action) {
         if (action === "max") {
@@ -116,12 +141,16 @@ const Desktop = (() => {
         });
     }
 
+    // 2.9 - Move Window
+    // Positions a window while keeping its title bar reachable.
+
     const move = (win, x, y) => {
         win.style.left = `${Math.min(Math.max(x, 80 - win.offsetWidth), Stage.clientWidth - 80)}px`;
         win.style.top = `${Math.min(Math.max(y, 0), Stage.clientHeight - 44)}px`;
     };
 
-    // Section content scales with its window, within readable limits
+    // -3- Content Scaling
+
     const fitter = new ResizeObserver((entries) => entries.forEach(({ target, contentRect }) => {
         const view = target.querySelector(".View");
         const { width, height } = contentRect;
@@ -138,6 +167,11 @@ const Desktop = (() => {
         const size = `${100 / scale}%`;
         Object.assign(target.firstElementChild.style, { width: size, height: size, transform: `scale(${scale})` });
     }));
+
+    // -4- Window Creation
+
+    // 4.1 - Create Window
+    // Builds a window with its title bar, dragging and keyboard movement.
 
     function create(name, title, content) {
         const win = document.createElement("div");
@@ -198,7 +232,8 @@ const Desktop = (() => {
         return win;
     }
 
-    // One window per section, plus a desktop icon for each visible one
+    // -5- Desktop Icons
+
     const Icons = document.createElement("div");
     Icons.className = "Desk-Icons";
     Stage.prepend(Icons);
@@ -230,7 +265,11 @@ const Desktop = (() => {
         Icons.append(icon);
     });
 
-    // What a project section needs to match the portfolio
+    // -6- Projects
+
+    // 6.1 - Appearance
+    // Returns the theme and language that project pages need.
+
     function appearance() {
         const state = { theme: Root.dataset.theme === "gothic" ? "dark" : "light", lang: Root.lang || "en" };
         try {
@@ -244,7 +283,9 @@ const Desktop = (() => {
         Stage.querySelectorAll("iframe[src]").forEach((frame) => frame.contentWindow.postMessage(appearance(), "*"));
     }).observe(Root, { attributeFilter: ["lang", "data-theme"] });
 
-    // Each project opens as its own window
+    // 6.2 - Open Project
+    // Creates or reuses a project window and loads its page.
+
     function openProject(link) {
         const card = link.closest(".Project");
         const title = card.querySelector(".Project-Monogram").textContent.trim();
@@ -285,7 +326,11 @@ const Desktop = (() => {
 
     new MutationObserver(relabel).observe(Root, { attributeFilter: ["lang"] });
 
-    // Standalone apps (no page section behind them)
+    // -7- Public Interface
+
+    // 7.1 - Standalone App
+    // Creates a window and desktop icon for an app without a page section.
+
     function app(name, content) {
         const label = document.createElement("span");
         label.dataset.word = "term";
