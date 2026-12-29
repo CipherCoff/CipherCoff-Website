@@ -1,6 +1,11 @@
 // Draggable theme props. Each one stays inside its own section.
 (() => {
+    // -1- Shared Helpers
+
     const clamp = (value, max) => Math.min(Math.max(value, 0), Math.max(max, 0));
+
+    // 1.1 - Place Prop
+    // Moves a prop to x and y, clamped inside its layer.
 
     function place(Prop, x, y) {
         const View = Prop.parentElement;
@@ -8,9 +13,11 @@
             insetInlineStart: "", insetInlineEnd: "",
             right: "auto",
             left: `${clamp(x, View.clientWidth - Prop.offsetWidth)}px`,
-            top: `${clamp(y, View.scrollHeight - Prop.offsetHeight)}px`
+            top: `${clamp(y, View.clientHeight - Prop.offsetHeight)}px`
         });
     }
+
+    // -2- Physics Settings
 
     const Still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -26,6 +33,11 @@
 
     const limit = (value, max) => Math.min(Math.max(value, -max), max);
 
+    // -3- Physics
+
+    // 3.1 - Make Physics
+    // Returns hold, drag and release controls for one prop.
+
     function makePhysics(Prop) {
         let held = false;
         let frame = 0;
@@ -33,11 +45,16 @@
         let time = 0;
         let pointer, previous, velocity, offset, drift, tilt, turn, angle, spin;
 
-        // A damped spring pulling state[key] towards target
+        // 3.2 - Spring
+        // Returns the next value and speed of a damped spring.
+
         function spring(value, speed, target, stiffness, damping, step) {
             speed += (stiffness * (target - value) - damping * speed) * step;
             return [value + speed * step, speed];
         }
+
+        // 3.3 - Physics Frame
+        // Updates the prop transform until its motion settles.
 
         function tick(now) {
             const step = Math.min((now - last) / 1000, 0.032);
@@ -121,6 +138,27 @@
         };
     }
 
+    // -4- Prop Layers
+
+    document.querySelectorAll(".Window-Body > .View").forEach(View => {
+        const props = View.querySelectorAll(":scope > .Prop");
+        if (!props.length) return;
+        const Layer = document.createElement("div");
+        Layer.className = "Prop-Layer";
+        Layer.append(...props);
+        View.after(Layer);
+
+        // A smaller window pulls moved props back inside
+        new ResizeObserver(() => {
+            if (!Layer.clientWidth) return;
+            props.forEach(Prop => {
+                if (Prop.style.left) place(Prop, parseFloat(Prop.style.left), parseFloat(Prop.style.top));
+            });
+        }).observe(Layer);
+    });
+
+    // -5- Dragging
+
     document.querySelectorAll(".Prop").forEach(Prop => {
         let grab = null;
         const body = makePhysics(Prop);
@@ -151,7 +189,11 @@
         Prop.addEventListener("pointercancel", release);
     });
 
-    // Back to the default spot after a resize or a language change
+    // -6- Reset
+
+    // 6.1 - Reset Props
+    // Returns every prop to its default position.
+
     const reset = () => document.querySelectorAll(".Prop").forEach(Prop => Prop.removeAttribute("style"));
     window.addEventListener("resize", reset);
     new MutationObserver(reset).observe(document.documentElement, { attributeFilter: ["dir"] });
