@@ -140,6 +140,7 @@ function load() {
     DB.profiles.forEach(p => {
         p.tasks = p.tasks || [];
         p.colors = p.colors || {};
+        p.boards = p.boards || {};
         p.academic = p.academic || {};
         p.banner = p.banner || null;
         p.bannerPos = p.bannerPos || { x: 50, y: 50 };
@@ -258,7 +259,7 @@ function taskHTML(task, dateLabel) {
     return `<div class="Task ${task.done ? "Done" : ""}" data-id="${task.id}" draggable="true">
         <div class="CHK" data-chk="${task.id}"></div>
         <div class="TT">${esc(task.title)}${task.note ? `<span class="NT">${tr("task.note")}</span>` : ""}</div>
-        <div class="Meta">${dateLabel ? `<span class="Sub">${dateLabel}</span>` : ""}${task.teacher ? `<span class="Sub">${esc(task.teacher)}</span>` : ""}${subjChip(task.subject)}<span class="Tag">${tr("type." + task.type)}</span></div>
+        <div class="Meta">${dateLabel ? `<span class="Sub">${dateLabel}</span>` : ""}${task.teacher ? `<span class="Sub">${esc(task.teacher)}</span>` : ""}${subjChip(task.subject)}<span class="Tag">${tr("type." + task.type)}</span>${task.group ? `<span class="Tag">${esc(task.group)}</span>` : ""}</div>
     </div>`;
 }
 
@@ -276,7 +277,7 @@ function barRow(label, n, total, color, subject) {
 
 function doneCounts() {
     const cnt = {};
-    S.tasks.forEach(x => { if (x.done) { const d = x.date; cnt[d] = (cnt[d] || 0) + 1; } });
+    S.tasks.forEach(x => { if (x.done) { const d = x.date || x.doneAt; if (d) cnt[d] = (cnt[d] || 0) + 1; } });
     return cnt;
 }
 
@@ -287,10 +288,23 @@ function streakOf(cnt) {
     return n;
 }
 
+/* Task Groups */
+function groupsHTML() {
+    const groups = {};
+    S.tasks.filter(x => x.group || (!x.date && !x.done)).forEach(x => (groups[x.group || ""] = groups[x.group || ""] || []).push(x));
+    const body = Object.keys(groups).sort().map(k => `<h3>${esc(k || tr("group.none"))} <span class="Sub">${groups[k].filter(x => x.done).length}/${groups[k].length}</span></h3>${taskList(groups[k], "")}`).join("");
+    return body ? `<div class="Card Glass"><h2>${tr("group.title")}</h2>${body}</div>` : "";
+}
+
+function renderGroupChips() {
+    const all = [...new Set(S.tasks.map(x => x.group).filter(Boolean))];
+    $("#Groups").innerHTML = all.map(g => `<button type="button" class="SC" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+}
+
 /* View: Today */
 function renderToday() {
     const td = today(), list = byDate(td), done = list.filter(x => x.done).length;
-    const overdue = S.tasks.filter(x => !x.done && x.date < td).sort(byDateAsc);
+    const overdue = S.tasks.filter(x => !x.done && x.date && x.date < td).sort(byDateAsc);
     const next = S.tasks.filter(x => x.date > td && x.date <= ymd(addDays(new Date(), 7))).sort(byDateAsc);
     const goal = +S.academic.dailyGoal || 0, a = S.academic;
     const barPct = goal ? pct(done, goal) : pct(done, list.length);
@@ -308,7 +322,7 @@ function renderToday() {
             </div>
             ${overdue.length ? `<div class="Card Glass"><h2>${tr("today.overdue")}</h2>${taskList(overdue, "", true)}</div>` : ""}
         </div>
-        <div class="Card Glass"><h2>${tr("today.next7")}</h2>${taskList(next, tr("today.none"), true)}</div>
+        <div class="Grid"><div class="Card Glass"><h2>${tr("today.next7")}</h2>${taskList(next, tr("today.none"), true)}</div>${groupsHTML()}</div>
     </div>`;
 }
 
@@ -400,7 +414,7 @@ function boardHTML(subject) {
 
     const lectureBox = x => `<div class="Lbox ${x.done ? "Done" : ""}" data-id="${x.id}">
         <div class="LT"><div class="CHK" data-chk="${x.id}"></div><span class="Lname" data-open="${x.id}" title="${tr("board.open")}">${esc(x.title)}</span></div>
-        <div class="Sub">${fmt(parse(x.date), { day: "numeric", month: "short" })}${x.teacher ? " · " + esc(x.teacher) : ""}</div>
+        <div class="Sub">${x.date ? fmt(parse(x.date), { day: "numeric", month: "short" }) : tr("date.none")}${x.teacher ? " · " + esc(x.teacher) : ""}</div>
         <div class="Acts Spread">
             <button type="button" class="Mini" data-rn="${x.id}">${tr("board.rename")}</button>
             <span class="Acts">${mvBtn(x.id, -1, "E", tr("board.earlier"))}${mvBtn(x.id, 1, "L", tr("board.later"))}</span>
@@ -474,7 +488,7 @@ function renderDash() {
     const { s, e, label } = periodRange(dash.p, dash.off), a = ymd(s), b = ymd(e);
     const inRange = d => d >= a && d <= b;
     const cnt = doneCounts();
-    const doneIn = S.tasks.filter(x => x.done && inRange(x.date));
+    const doneIn = S.tasks.filter(x => x.done && inRange(x.date || x.doneAt || ""));
     const planned = S.tasks.filter(x => inRange(x.date));
     const rate = pct(planned.filter(x => x.done).length, planned.length);
 
@@ -608,7 +622,9 @@ function render() {
     $("#Profile").innerHTML = avatar(S) + "<span>" + esc(S.name) + "</span>";
     const main = $("#Main");
     main.className = animate ? "App-main Anim" : "App-main";
-    main.innerHTML = { today: renderToday, calendar: renderCal, dashboard: renderDash, profile: renderMe }[view]();
+    main.innerHTML = { today: renderToday, calendar: renderCal, dashboard: renderDash, profile: renderMe, board: renderBoard }[view]();
+    $("#FAB").hidden = view === "board";
+    if (view === "board") mountBoard();
     if (animate) { countUp(); animate = false; }
     $$("#Navigation button").forEach(b => b.classList.toggle("On", b.dataset.view === view));
 }
@@ -621,8 +637,8 @@ function setType(type) {
 
 function setDate(s) {
     form.date = s;
-    dp.month = parse(s);
-    $("#F-Date").textContent = fmt(parse(s), { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+    dp.month = s ? parse(s) : new Date();
+    $("#F-Date").textContent = !s ? tr("date.none") : fmt(parse(s), { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
 
 function renderSwatches() {
@@ -648,7 +664,7 @@ function renderSeries() {
 }
 
 function renderChapters() {
-    const subj = $("#F-Subject").value.trim(), show = form.type === "lecture";
+    const subj = $("#F-Subject").value.trim(), show = form.type !== "chapter";
     $("#ChapterBox").style.display = show ? "" : "none";
     if (!show) return;
     const list = S.tasks.filter(x => x.type === "chapter" && subj && (x.subject || "").toLowerCase() === subj.toLowerCase()).sort(byOrder);
@@ -703,7 +719,9 @@ function openTask(id, date, preset) {
     $("#F-Notes").value = task ? task.note : "";
     $("#F-Teacher").value = task ? task.teacher || "" : "";
     form.chapterId = task ? task.chapterId || null : (preset && preset.chapterId) || null;
-    setDate(task ? task.date : (date || today()));
+    setDate(task ? task.date : (date ?? today()));
+    $("#F-Group").value = task ? task.group || "" : "";
+    renderGroupChips();
     $("#DP").classList.remove("On");
     renderSubjectChips();
     syncSubject(true);
@@ -717,23 +735,25 @@ function openTask(id, date, preset) {
 
 function saveTask() {
     const title = $("#F-Title").value.trim();
-    if (!title) { $("#F-Title").focus(); return; }
+    if (!title) { $("#F-Title").focus(); return null; }
     const subject = $("#F-Subject").value.trim();
     if (subject) S.colors[subject] = form.swatch;
     const data = {
         title,
         type: form.type,
-        date: form.date || today(),
+        date: form.date,
         subject,
         note: $("#F-Notes").value,
         teacher: $("#F-Teacher").value.trim(),
-        chapterId: form.type === "lecture" ? form.chapterId : null
+        chapterId: form.type !== "chapter" ? form.chapterId : null,
+        group: $("#F-Group").value.trim()
     };
     if (form.id) Object.assign(findTask(form.id), data);
-    else S.tasks.push({ id: uid(), done: false, doneAt: null, order: Date.now(), ...data });
+    else S.tasks.push({ id: form.id = uid(), done: false, doneAt: null, order: Date.now(), ...data });
     save();
     closeModals();
     render();
+    return form.id;
 }
 
 const closeModals = () => {
@@ -751,7 +771,7 @@ function renderDP() {
         const d = addDays(start, i), s = ymd(d);
         h += `<button type="button" class="DPD ${d.getMonth() !== m ? "Out" : ""} ${s === today() ? "Today" : ""} ${s === form.date ? "Sel" : ""}" data-ds="${s}">${d.getDate()}</button>`;
     }
-    h += `</div><div class="Row" style="margin-top:10px;justify-content:flex-start"><button type="button" class="Button Ghost SM" data-ds="${today()}">${tr("date.today")}</button><button type="button" class="Button Ghost SM" data-ds="${ymd(addDays(new Date(), 1))}">${tr("date.tomorrow")}</button></div>`;
+    h += `</div><div class="Row" style="margin-top:10px;justify-content:flex-start"><button type="button" class="Button Ghost SM" data-ds="${today()}">${tr("date.today")}</button><button type="button" class="Button Ghost SM" data-ds="${ymd(addDays(new Date(), 1))}">${tr("date.tomorrow")}</button><button type="button" class="Button Ghost SM" data-ds="">${tr("date.none")}</button></div>`;
     $("#DP").innerHTML = h;
 }
 
@@ -1044,6 +1064,7 @@ function importBackup(json) {
             bannerPos: src.bannerPos || { x: 50, y: 50 },
             tasks: src.tasks || [],
             colors: src.colors || {},
+            boards: src.boards || {},
             academic: src.academic || {}
         };
         const i = DB.profiles.findIndex(x => x.id === p.id);
@@ -1072,6 +1093,7 @@ function importProfile(json) {
         banner: src.banner || null,
         tasks: src.tasks,
         colors: src.colors || {},
+            boards: src.boards || {},
         academic: src.academic || {}
     };
     const i = DB.profiles.findIndex(x => x.id === p.id);
@@ -1089,7 +1111,7 @@ function bindEvents() {
         if (chk) {
             const task = findTask(chk.dataset.chk);
             task.done = !task.done;
-            task.doneAt = task.done ? task.date : null;
+            task.doneAt = task.done ? task.date || today() : null;
             save();
             render();
             if (task.done) { const el = $(`[data-chk="${task.id}"]`); if (el) el.classList.add("Pop"); }
@@ -1189,9 +1211,12 @@ function bindEvents() {
         const d = e.target.closest("[data-ds]"); if (d) { setDate(d.dataset.ds); $("#DP").classList.remove("On"); }
     };
     $("#F-Save").onclick = saveTask;
+    $("#F-Draw").onclick = () => { const id = saveTask(); if (id) openBoard(id); };
+    $("#Groups").onclick = e => { const b = e.target.closest("[data-g]"); if (b) $("#F-Group").value = b.dataset.g; };
     $("#F-Cancel").onclick = closeModals;
     $("#F-Delete").onclick = e => twoClick(e.currentTarget, tr("task.delete"), () => {
         S.tasks = S.tasks.filter(x => x.id !== form.id);
+        delete (S.boards || {})[form.id];
         save();
         closeModals();
         render();

@@ -292,15 +292,46 @@ iframe {
     color: var(--Heading-Text);
 }
 
-:root:lang(ar) .Crow-Icon { order: 1; }
-:root:lang(ar) .Stage-Badge { order: 2; }
+:root:lang(ar) .Crow-Icon {
+    order: 1;
+}
 
-.Crow-Legs { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
-.Crow-Eye { fill: var(--Primary-Background); transform-origin: 46px 18px; animation: Crow-Blink 4.3s infinite; }
-.Crow-Wing { stroke: var(--Primary-Background); stroke-width: 2; }
-.Crow-Bird { transform-origin: 35px 49px; animation: Crow-Breathe 3.2s ease-in-out infinite; }
-.Crow-Head { transform-origin: 40px 29px; animation: Crow-Look 7s var(--Ease) infinite; }
-.Crow-Tail { transform-origin: 24px 42px; animation: Crow-Flick 5.5s ease-in-out infinite; }
+:root:lang(ar) .Stage-Badge {
+    order: 2;
+}
+
+.Crow-Legs {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.Crow-Eye {
+    fill: var(--Primary-Background);
+    transform-origin: 46px 18px;
+    animation: Crow-Blink 4.3s infinite;
+}
+
+.Crow-Wing {
+    stroke: var(--Primary-Background);
+    stroke-width: 2;
+}
+
+.Crow-Bird {
+    transform-origin: 35px 49px;
+    animation: Crow-Breathe 3.2s ease-in-out infinite;
+}
+
+.Crow-Head {
+    transform-origin: 40px 29px;
+    animation: Crow-Look 7s var(--Ease) infinite;
+}
+
+.Crow-Tail {
+    transform-origin: 24px 42px;
+    animation: Crow-Flick 5.5s ease-in-out infinite;
+}
 
 /* Surface Details */
 header {
@@ -309,8 +340,7 @@ header {
 }
 
 body {
-    background:
-        radial-gradient(ellipse at 15% 0, var(--Primary-Glass), transparent 55%),
+    background: radial-gradient(ellipse at 15% 0, var(--Primary-Glass), transparent 55%),
         radial-gradient(ellipse at 90% 100%, var(--Primary-Glass), transparent 50%),
         var(--Primary-Background);
     background-attachment: fixed;
@@ -320,12 +350,27 @@ body {
     background: linear-gradient(var(--Border-Hairline), transparent);
 }
 
-.Editor { caret-color: var(--Primary-Accent); }
-::selection { background: var(--Primary-Accent); color: var(--Text-On-Accent); }
-.Editor, .Terminal { scrollbar-width: thin; scrollbar-color: var(--Primary-Accent) transparent; }
+.Editor {
+    caret-color: var(--Primary-Accent);
+}
 
-.Box:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, .38); }
-.Box { transition: border-color .3s, box-shadow .3s; }
+::selection {
+    background: var(--Primary-Accent);
+    color: var(--Text-On-Accent);
+}
+
+.Editor, .Terminal {
+    scrollbar-width: thin;
+    scrollbar-color: var(--Primary-Accent) transparent;
+}
+
+.Box:hover {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .38);
+}
+
+.Box {
+    transition: border-color .3s, box-shadow .3s;
+}
 
 .Site-Footer {
     max-width: 1248px;
@@ -333,7 +378,10 @@ body {
     border-top: 1px solid var(--Border-Hairline);
 }
 
-.Developer-Link:hover { transform: translateY(-1px); color: var(--Heading-Text); }
+.Developer-Link:hover {
+    transform: translateY(-1px);
+    color: var(--Heading-Text);
+}
 
 /* Tabs */
 .Tabs {
@@ -352,8 +400,13 @@ body {
     background: transparent;
 }
 
-.Tabs button { border-color: transparent; }
-.Tabs button[aria-selected="true"] { color: var(--Text-On-Accent); }
+.Tabs button {
+    border-color: transparent;
+}
+
+.Tabs button[aria-selected="true"] {
+    color: var(--Text-On-Accent);
+}
 
 .Tab-Indicator {
     position: absolute;
@@ -379,24 +432,45 @@ body {
 }
 
 @keyframes Crow-Breathe {
-    50% { transform: translateY(-1px) scale(1.02); }
+    50% {
+        transform: translateY(-1px) scale(1.02);
+    }
 }
 
 @keyframes Crow-Look {
-    0%, 55%, 100% { transform: rotate(0); }
-    60%, 70% { transform: rotate(-12deg); }
-    76%, 82% { transform: rotate(10deg); }
+    0%, 55%, 100% {
+        transform: rotate(0);
+    }
+
+    60%, 70% {
+        transform: rotate(-12deg);
+    }
+
+    76%, 82% {
+        transform: rotate(10deg);
+    }
 }
 
 @keyframes Crow-Flick {
-    0%, 86%, 94%, 100% { transform: rotate(0); }
-    90%, 97% { transform: rotate(9deg); }
+    0%, 86%, 94%, 100% {
+        transform: rotate(0);
+    }
+
+    90%, 97% {
+        transform: rotate(9deg);
+    }
 }
 
 @keyframes Crow-Blink {
-    0%, 94%, 100% { transform: scaleY(1); }
-    97% { transform: scaleY(.1); }
+    0%, 94%, 100% {
+        transform: scaleY(1);
+    }
+
+    97% {
+        transform: scaleY(.1);
+    }
 }
+
 header,
 .Tabs,
 .Box {
@@ -445,6 +519,7 @@ iframe,
     0%, 100% {
         opacity: .2;
     }
+
     50% {
         opacity: 1;
     }
@@ -454,6 +529,7 @@ iframe,
     from {
         transform: rotateY(0);
     }
+
     to {
         transform: rotateY(360deg);
     }

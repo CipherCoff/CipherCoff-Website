@@ -7,121 +7,272 @@
 <meta name="claude:search" content="A calculator with operator precedence, parentheses and percent. It has keyboard input, warm Dark Academia and cold Gothic themes, and English and Arabic layouts.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&family=JetBrains+Mono&family=Noto+Sans+Arabic:wght@400;500&display=swap">
 <style>
-/* Tokens */
-:root {
-    --Primary-Background: #211815;
-    --Secondary-Background: #30231C;
-    --Primary-Accent: #A58A6C;
-    --Secondary-Accent: #D8C0A0;
-    --On-Accent: #F0E2CE;
-    --Mute: #B8A58F;
-    --Plate: #38291F;
-    --Primary-Glass: rgba(65, 45, 32, .55);
-    --Line: rgba(200, 168, 136, .16);
-    --Shadow-LG: 0 16px 44px rgba(15, 9, 5, .7);
-    --Ease: cubic-bezier(.2, .8, .2, 1);
-    color-scheme: dark;
-}
-:root[data-theme="gothic"] {
-    --Primary-Background: #101010;
-    --Secondary-Background: #181818;
-    --Primary-Accent: #9DB3E3;
-    --Secondary-Accent: #D8D8D8;
-    --On-Accent: #E2E2E5;
-    --Mute: #A5A5AB;
-    --Plate: #1C1C1F;
-    --Primary-Glass: rgba(36, 36, 40, .55);
-    --Line: rgba(200, 200, 208, .14);
-    --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
-}
+    /* Tokens */
+    :root {
+        --Primary-Background: #211815;
+        --Secondary-Background: #30231C;
+        --Primary-Accent: #A58A6C;
+        --Secondary-Accent: #D8C0A0;
+        --On-Accent: #F0E2CE;
+        --Mute: #B8A58F;
+        --Plate: #38291F;
+        --Primary-Glass: rgba(65, 45, 32, .55);
+        --Line: rgba(200, 168, 136, .16);
+        --Shadow-LG: 0 16px 44px rgba(15, 9, 5, .7);
+        --Ease: cubic-bezier(.2, .8, .2, 1);
+        color-scheme: dark;
+    }
 
-/* Base */
-* { box-sizing: border-box; margin: 0; }
-:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
-html, body { min-height: 100%; }
-body {
-    display: grid;
-    place-items: center;
-    padding: 20px 14px;
-    background: radial-gradient(circle at 20% 10%, var(--Secondary-Background), transparent 60%), var(--Primary-Background);
-    color: var(--On-Accent);
-    font-family: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
-}
+    :root[data-theme="gothic"] {
+        --Primary-Background: #101010;
+        --Secondary-Background: #181818;
+        --Primary-Accent: #9DB3E3;
+        --Secondary-Accent: #D8D8D8;
+        --On-Accent: #E2E2E5;
+        --Mute: #A5A5AB;
+        --Plate: #1C1C1F;
+        --Primary-Glass: rgba(36, 36, 40, .55);
+        --Line: rgba(200, 200, 208, .14);
+        --Shadow-LG: 0 16px 44px rgba(0, 0, 0, .7);
+    }
 
-/* Shell */
-.Shell { width: min(100%, 380px); }
-.Bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 14px; }
-.Title { font: 600 1.7rem "Cormorant Garamond", "Aref Ruqaa", Georgia, serif; color: var(--Secondary-Accent); }
-.Tools { display: flex; gap: 6px; }
-.Card {
-    padding: 16px;
-    background: var(--Primary-Glass);
-    border: 1px solid var(--Line);
-    border-radius: 8px;
-    box-shadow: var(--Shadow-LG);
-    backdrop-filter: blur(16px);
-}
+    /* Base */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+    }
 
-/* Display */
-.Screen {
-    direction: ltr;
-    text-align: right;
-    padding: 14px;
-    margin-block-end: 12px;
-    background: var(--Plate);
-    border: 1px solid var(--Line);
-    border-radius: 6px;
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-}
-.Expression { display: block; min-height: 2.6rem; font-size: 1.7rem; overflow-x: auto; white-space: nowrap; }
-.Result { display: block; min-height: 1.4rem; color: var(--Mute); font-family: inherit; }
+    :root {
+        padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    }
 
-/* Controls */
-.Keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; direction: ltr; }
-button {
-    min-height: 48px;
-    border: 1px solid var(--Line);
-    border-radius: 6px;
-    background: var(--Primary-Glass);
-    color: var(--On-Accent);
-    font: 500 1.1rem "Inter", "Noto Sans Arabic", system-ui, sans-serif;
-    cursor: pointer;
-    transition: transform .2s var(--Ease), border-color .2s var(--Ease);
-}
-button:hover { transform: translateY(-1px); border-color: var(--Primary-Accent); }
-button:active { transform: translateY(1px); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--Secondary-Accent); outline-offset: 2px; }
-.Tools button { min-height: 44px; padding-inline: 14px; border-radius: 999px; font-size: .85rem; }
-.Key--Operator { color: var(--Primary-Accent); font-size: 1.35rem; }
-.Key--Equals { grid-column: span 2; background: var(--Plate); border-color: var(--Primary-Accent); }
+    html, body {
+        min-height: 100%;
+    }
 
-/* Developer Credit */
-.Credit { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-block-start: 18px; color: var(--Mute); font-size: .95rem; }
-.Credit a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--Secondary-Accent); text-underline-offset: 4px; }
-.Cup { width: 32px; height: 32px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.Steam { animation: Steam 2.4s ease-in-out infinite; }
-.Steam:nth-of-type(2) { animation-delay: .4s; }
-@keyframes Steam {
-    0% { opacity: 0; transform: translateY(2px); }
-    50% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-3px); }
-}
-.Note { min-height: 1.2rem; text-align: center; color: var(--Mute); font-size: .85rem; }
+    body {
+        display: grid;
+        place-items: center;
+        padding: 20px 14px;
+        background: radial-gradient(circle at 20% 10%, var(--Secondary-Background), transparent 60%), var(--Primary-Background);
+        color: var(--On-Accent);
+        font-family: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+    }
 
-/* Motion */
-.Bar, .Card, footer { animation: Rise .6s var(--Ease) backwards; }
-.Card { animation-delay: .1s; }
-footer { animation-delay: .2s; }
-.Keys button { animation: Rise .4s var(--Ease) backwards; animation-delay: calc(var(--i) * 20ms + .15s); }
-@keyframes Rise { from { opacity: 0; transform: translateY(10px); } }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    /* Shell */
+    .Shell {
+        width: min(100%, 380px);
+    }
 
-/* RTL */
-[dir="rtl"] .Title { line-height: 1.6; }
+    .Bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-block-end: 14px;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-}
+    .Title {
+        font: 600 1.7rem "Cormorant Garamond", "Aref Ruqaa", Georgia, serif;
+        color: var(--Secondary-Accent);
+    }
+
+    .Tools {
+        display: flex;
+        gap: 6px;
+    }
+
+    .Card {
+        padding: 16px;
+        background: var(--Primary-Glass);
+        border: 1px solid var(--Line);
+        border-radius: 8px;
+        box-shadow: var(--Shadow-LG);
+        backdrop-filter: blur(16px);
+    }
+
+    /* Display */
+    .Screen {
+        direction: ltr;
+        text-align: right;
+        padding: 14px;
+        margin-block-end: 12px;
+        background: var(--Plate);
+        border: 1px solid var(--Line);
+        border-radius: 6px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    .Expression {
+        display: block;
+        min-height: 2.6rem;
+        font-size: 1.7rem;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .Result {
+        display: block;
+        min-height: 1.4rem;
+        color: var(--Mute);
+        font-family: inherit;
+    }
+
+    /* Controls */
+    .Keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        direction: ltr;
+    }
+
+    button {
+        min-height: 48px;
+        border: 1px solid var(--Line);
+        border-radius: 6px;
+        background: var(--Primary-Glass);
+        color: var(--On-Accent);
+        font: 500 1.1rem "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+        cursor: pointer;
+        transition: transform .2s var(--Ease), border-color .2s var(--Ease);
+    }
+
+    button:hover {
+        transform: translateY(-1px);
+        border-color: var(--Primary-Accent);
+    }
+
+    button:active {
+        transform: translateY(1px);
+    }
+
+    a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--Secondary-Accent);
+        outline-offset: 2px;
+    }
+
+    .Tools button {
+        min-height: 44px;
+        padding-inline: 14px;
+        border-radius: 999px;
+        font-size: .85rem;
+    }
+
+    .Key--Operator {
+        color: var(--Primary-Accent);
+        font-size: 1.35rem;
+    }
+
+    .Key--Equals {
+        grid-column: span 2;
+        background: var(--Plate);
+        border-color: var(--Primary-Accent);
+    }
+
+    /* Developer Credit */
+    .Credit {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-block-start: 18px;
+        color: var(--Mute);
+        font-size: .95rem;
+    }
+
+    .Credit a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        color: var(--Secondary-Accent);
+        text-underline-offset: 4px;
+    }
+
+    .Cup {
+        width: 32px;
+        height: 32px;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .Steam {
+        animation: Steam 2.4s ease-in-out infinite;
+    }
+
+    .Steam:nth-of-type(2) {
+        animation-delay: .4s;
+    }
+
+    @keyframes Steam {
+        0% {
+            opacity: 0;
+            transform: translateY(2px);
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateY(-3px);
+        }
+    }
+
+    .Note {
+        min-height: 1.2rem;
+        text-align: center;
+        color: var(--Mute);
+        font-size: .85rem;
+    }
+
+    /* Motion */
+    .Bar, .Card, footer {
+        animation: Rise .6s var(--Ease) backwards;
+    }
+
+    .Card {
+        animation-delay: .1s;
+    }
+
+    footer {
+        animation-delay: .2s;
+    }
+
+    .Keys button {
+        animation: Rise .4s var(--Ease) backwards;
+        animation-delay: calc(var(--i) * 20ms + .15s);
+    }
+
+    @keyframes Rise {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+    }
+
+    ::view-transition-old(root), ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    /* RTL */
+    [dir="rtl"] .Title {
+        line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
 </style>
 </head>
 <body>

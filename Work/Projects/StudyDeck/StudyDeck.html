@@ -68,6 +68,8 @@
                 <button data-view="calendar" data-i18n="nav.calendar"></button>
                 <!-- Dashboard Button -->
                 <button data-view="dashboard" data-i18n="nav.dashboard"></button>
+                <!-- Board Button -->
+                <button data-view="board" data-i18n="nav.board"></button>
                 <!-- Profile Button -->
                 <button data-view="profile" data-i18n="nav.profile"></button>
             </nav>
@@ -188,6 +190,11 @@
             <!-- Date Picker -->
             <div class="DP" id="DP"></div>
 
+            <!-- Task Group -->
+            <label for="F-Group" data-i18n="task.group"></label>
+            <input id="F-Group" data-i18n-ph="task.groupPh" autocomplete="off">
+            <div class="Chips" id="Groups"></div>
+
             <!-- Task Notes -->
             <label for="F-Notes" data-i18n="task.notes"></label>
             <textarea id="F-Notes" data-i18n-ph="task.notesPh"></textarea>
@@ -195,6 +202,7 @@
             <!-- Task Buttons -->
             <div class="Row">
                 <button class="Button Danger" id="F-Delete"></button>
+                <button type="button" class="Button Ghost" id="F-Draw" data-i18n="task.draw"></button>
                 <button class="Button Ghost" id="F-Cancel" data-i18n="task.cancel"></button>
                 <button class="Button" id="F-Save" data-i18n="task.save"></button>
             </div>
@@ -453,6 +461,7 @@
 
     <!-- Scripts -->
     <script src="Scripts/Script.js"></script>
+    <script src="Scripts/Board.js"></script>
 
     <!-- Disable Right Click and Developer Tools -->
     <script>
