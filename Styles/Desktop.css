@@ -205,3 +205,9 @@
         display: none;
     }
 }
+
+/* Matrix easter egg */
+.Terminal.Is-Matrix { position: relative; overflow: hidden; }
+.Terminal.Is-Matrix > :not(.Matrix) { opacity: 0; }
+.Matrix { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--Primary-Accent); cursor: pointer; }
+:root[data-theme="gothic"] .Matrix { color: var(--Secondary-Accent); }

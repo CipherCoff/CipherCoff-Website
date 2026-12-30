@@ -34,7 +34,7 @@ const Desktop = (() => {
         const name = win.dataset.route || (win.dataset.app ?? "work");
         const tab = Tabs.find((item) => item.dataset.tab === name) || Icons.querySelector(`[data-app="${name}"]`);
         const from = win.getBoundingClientRect();
-        let to = tab.getBoundingClientRect();
+        let to = tab ? tab.getBoundingClientRect() : { width: 0 };
         if (!to.width) to = { left: innerWidth / 2, top: innerHeight, width: 0, height: 0 };
         const x = to.left + to.width / 2 - (from.left + from.width / 2);
         const y = to.top + to.height / 2 - (from.top + from.height / 2);
@@ -313,7 +313,7 @@ const Desktop = (() => {
 
     document.addEventListener("click", (event) => {
         const link = event.target.closest(".Project-Link");
-        if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (!link || link.target === "_blank" || event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
         openProject(link);
     });
@@ -351,6 +351,12 @@ const Desktop = (() => {
     }
 
     return {
+        // Window without a desktop icon or tab
+        panel(name, title, content) {
+            const win = create(name, title, [content]);
+            win.dataset.app = name;
+            return win;
+        },
         app,
         show,
         act,

@@ -1,11 +1,8 @@
 // Cipher Coff — themed date dropdown for the "Add change" box
-const DatePicker = (() => {
+function createDatePicker(Toggle, Pop, Box) {
     // -1- DOM Elements
 
-    const Toggle = document.getElementById("Date-Toggle");
-    const Pop = document.getElementById("Date-Pop");
     const Input = Toggle.form.elements.date;
-    const Box = Toggle.closest("dialog");
 
     // -2- State
 
@@ -171,4 +168,6 @@ const DatePicker = (() => {
             render();
         }
     };
-})();
+}
+
+const DatePicker = createDatePicker(document.getElementById("Date-Toggle"), document.getElementById("Date-Pop"), document.getElementById("Note-Box"));

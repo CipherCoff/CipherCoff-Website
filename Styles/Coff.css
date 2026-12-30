@@ -1005,3 +1005,206 @@ h1, h2, h3 {
 .Project:is(.Tone-Dark, .Tone-Light) .Project-Index {
     color: var(--Card-Accent);
 }
+
+/* -28- Notification Center */
+.Notice-Toggle {
+    position: relative;
+}
+
+.Notice-Badge {
+    position: absolute;
+    top: -4px;
+    inset-inline-end: -4px;
+    min-width: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #6B4A24;
+    color: #F6EBD9;
+    font: 600 10px/17px var(--Font);
+}
+
+.Notice-Panel {
+    position: fixed;
+    z-index: 1500;
+    width: min(340px, calc(100vw - 16px));
+    max-height: min(480px, 70dvh);
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--Line);
+    border-radius: 12px;
+    background: var(--Secondary-Glass);
+    box-shadow: var(--Shadow-LG);
+    backdrop-filter: blur(20px);
+    color: var(--Text);
+    font: 13px/1.5 var(--Font);
+    animation: menu-in .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+.Notice-Panel[hidden], .Notice-Badge[hidden] {
+    display: none;
+}
+
+.Notice-Panel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.Notice-Panel :is(h2, h3, p, ul) {
+    margin: 0;
+    padding: 0;
+}
+.Notice-Panel h2 {
+    font-size: 15px;
+}
+.Notice-Panel h3 {
+    margin-block: 12px 4px;
+    font-size: 11px;
+    opacity: .7;
+}
+.Notice-Panel ul {
+    list-style: none;
+}
+.Notice-Panel li {
+    padding: 8px 4px;
+    border-top: 1px solid var(--Line);
+}
+.Notice-Panel time {
+    font-size: 11px;
+    opacity: .65;
+}
+.Notice-Panel .Notice-Empty {
+    padding-block: 20px 8px;
+    text-align: center;
+}
+
+.Notice-Panel button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--Text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.Notice-Panel button:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--Primary-Accent) 14%, transparent);
+}
+.Notice-Panel button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Notice-Panel {
+        animation: none;
+    }
+}
+
+/* -29- Admin Panel */
+.Admin {
+    padding: 20px;
+    height: 100%;
+    overflow: auto;
+}
+.Admin form {
+    display: grid;
+    gap: 8px;
+    max-width: 520px;
+    margin: 0 auto 24px;
+}
+.Admin [hidden], .Note-Actions, .Note-Delete {
+    display: none;
+}
+:root[data-admin] .Note-Actions {
+    display: flex;
+}
+:root[data-admin] .Note-Delete {
+    display: inline-block;
+}
+.Admin ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.Admin li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--Line);
+}
+.Admin li button {
+    border: 0;
+    background: none;
+    color: var(--Text);
+    cursor: pointer;
+}
+.Admin p, .Admin [data-out] {
+    display: block;
+    margin: 0 auto 12px;
+    max-width: 520px;
+}
+.Admin [data-out][hidden] {
+    display: none;
+}
+.Admin .Admin-Status { position: sticky; top: 0; z-index: 1; background: var(--Secondary-Glass); backdrop-filter: blur(12px); }
+.Admin .Admin-Status:empty { display: none; }
+.Admin-Tabs { display: flex; gap: 8px; max-width: 520px; margin: 0 auto 16px; }
+.Admin-Tabs button { flex: 1; min-height: 44px; border: 1px solid var(--Line); border-radius: 999px; background: none; color: var(--Text); font: inherit; cursor: pointer; }
+.Admin-Tabs [aria-selected="true"] { background: var(--Secondary-Glass); border-color: var(--Primary-Accent); font-weight: 600; }
+.Admin li span { flex: 1; }
+
+/* -27- Admin Fields and Motion */
+.Admin input:not([type="hidden"], [type="radio"]), .Admin textarea {
+    width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--Line); border-radius: var(--Radius-SM);
+    background: var(--Plate); color: var(--Text); font: 400 14px var(--Font); resize: vertical;
+    transition: border-color .2s var(--Ease), box-shadow .2s var(--Ease);
+}
+.Admin :is(input, textarea):focus-visible { border-color: var(--Primary-Accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--Primary-Accent) 22%, transparent); outline: none; }
+.Admin-Pills { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; font-size: 12px; font-weight: 600; color: var(--Mute); }
+.Admin-Pills legend { margin-bottom: 6px; }
+.Admin-Pills label { position: relative; }
+.Admin-Pills input { position: absolute; opacity: 0; }
+.Admin-Pills span { display: block; padding: 9px 14px; border: 1px solid var(--Line); border-radius: 999px; text-transform: capitalize; cursor: pointer; transition: background .2s, color .2s; }
+.Admin-Pills input:checked + span { background: var(--Primary-Accent); color: var(--On-Accent); }
+:root[data-theme="gothic"] .Admin-Pills input:checked + span { color: var(--Text); }
+.Admin-Pills input:focus-visible + span { outline: 2px solid var(--Primary-Accent); outline-offset: 2px; }
+.Admin form { padding: 16px; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Secondary-Glass); animation: admin-in .3s var(--Ease); }
+.Admin li { animation: admin-in .25s var(--Ease); }
+.Admin :is(.Button, .Admin-Tabs button) { transition: transform .2s var(--Ease), background .2s, border-color .2s; }
+.Admin :is(.Button, .Admin-Tabs button):hover { transform: translateY(-1px); }
+.Admin > [data-panel] > .Button, .Admin [data-link] { display: block; width: 100%; max-width: 520px; margin: 0 auto 10px; }
+@keyframes admin-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* -28- Header Size and Spacing */
+@media (min-width: 1100px) {
+    .Topbar { max-width: 1180px; gap: 20px; padding: 10px 16px; }
+    .Brand { gap: 12px; }
+    .Logo { width: 44px; height: 44px; }
+    .Brand-Text b { font-size: 16px; }
+    .Brand-Text span { font-size: 11.5px; }
+    .Tabs { gap: 6px; }
+    .Tab { padding: 11px 18px; font-size: 14.5px; }
+    .Header-Actions { gap: 10px; }
+    .Hdr-Btn { height: 42px; min-width: 42px; }
+    .Clock { font-size: 12px; margin-inline-end: 6px; column-gap: 10px; }
+}
+.Clock::before { animation: clock-pulse 2s ease-out infinite; }
+@keyframes clock-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--Primary-Accent) 70%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .Clock::before, .Admin form, .Admin li { animation: none; }
+}
+.Project-Cover.Has-Image { position: relative; overflow: hidden; }
+.Project-Cover.Has-Image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.Project-Cover.Has-Image .Project-Monogram { opacity: 0; }
+.Project-Cover.Has-Image .Project-Index { display: none; }
+.Admin-Upload { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--Mute); }
+.Admin input[type="file"]::file-selector-button { margin-inline-end: 10px; padding: 4px 12px; border: 1px solid var(--Line); border-radius: 999px; background: var(--Secondary-Glass); color: var(--Text); font: inherit; cursor: pointer; }
+.Admin-Preview { width: 100%; max-height: 200px; object-fit: cover; border-radius: var(--Radius-SM); }
+.Admin [data-unimage][hidden], .Admin-Preview[hidden] { display: none; }

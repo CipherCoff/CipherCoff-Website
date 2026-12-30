@@ -198,7 +198,7 @@ document.addEventListener("click", (event) => {
 // -5- Work Filters
 
 const FilterBtns = [...document.querySelectorAll(".Filter-Btn")];
-const ProjectCards = [...document.querySelectorAll(".Project[data-category]")];
+let ProjectCards = [...document.querySelectorAll(".Project[data-category]")];
 const WorkEmpty = document.getElementById("Work-Empty");
 
 // 5.1 - Card Tones
@@ -257,6 +257,13 @@ FilterBtns.forEach((btn) => {
 });
 
 renderFilterCounts();
+
+// Re-reads the cards after Projects.js adds or removes some
+function refreshProjects() {
+    ProjectCards = [...document.querySelectorAll(".Project[data-category]")];
+    renderFilterCounts();
+    setFilter(FilterBtns.find((btn) => btn.getAttribute("aria-pressed") === "true")?.dataset.filter || "all");
+}
 setCardTones();
 
 // -6- Clipboard
@@ -543,16 +550,12 @@ const NoteBox = document.getElementById("Note-Box");
 const NoteForm = document.getElementById("Note-Form");
 
 let notes = [];
-try {
-    const saved = JSON.parse(localStorage.getItem("notes"));
-    if (Array.isArray(saved)) notes = saved;
-} catch {}
 
 // 9.1 - Save Notes
-// Writes the added entries to local storage.
+// Sends the edited entries to the data store.
 
 function saveNotes() {
-    try { localStorage.setItem("notes", JSON.stringify(notes)); } catch {}
+    Store.replace("news", notes).catch((error) => window.alert(error.code || error.message));
 }
 
 // 9.2 - Create Span
@@ -656,6 +659,11 @@ NoteForm.addEventListener("submit", () => {
 
     notes.push({ title, date: data.get("date"), link: data.get("link").trim() });
     saveNotes();
+    renderNotes();
+});
+
+Store.watch("news", (list) => {
+    notes = [...list];
     renderNotes();
 });
 

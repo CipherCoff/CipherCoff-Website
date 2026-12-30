@@ -1,5 +1,5 @@
 // -1- Desktop Icons
-// Desktop icons: outline strokes over two-tone fills
+
 const ICONS = {
     "home": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" style=\"fill:none;stroke:var(--icon-stroke);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round\"><path d=\"M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-9l-7 -6z\" style=\"fill:var(--icon-fill-primary)\"/><path d=\"M10 21v-5a2 2 0 0 1 4 0v5z\" style=\"fill:var(--icon-fill-secondary)\"/><path d=\"M3 11.500l9 -8l9 8\" style=\"stroke:var(--icon-accent)\"/></svg>",
     "about": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" style=\"fill:none;stroke:var(--icon-stroke);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round\"><path d=\"M6 3h8l5 5v11a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z\" style=\"fill:var(--icon-fill-primary)\"/><path d=\"M14 3v5h5z\" style=\"fill:var(--icon-fill-secondary)\"/><path d=\"M8 13h8M8 17h5\" style=\"stroke:var(--icon-accent)\"/></svg>",

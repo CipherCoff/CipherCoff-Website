@@ -35,18 +35,32 @@
         Input.focus({ preventScroll: true });
     };
 
+    // 2.3 - Launch
+    // Minimizes the terminal, then opens the requested app in front.
+
+    const launch = (run) => {
+        Desktop.act(Win, "min");
+        run();
+    };
+
     const COMMANDS = {
         help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\ntheme           switch Dark Academia / Gothic\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
         ls: () => print([...APPS, ...[...document.querySelectorAll(".Project-Monogram")].map((el) => `"${el.textContent.trim()}"`)].join("  ")),
         open: (arg) => {
             const name = arg.replace(/"/g, "").toLowerCase();
-            if (APPS.includes(name)) return Desktop.open(name);
+            if (APPS.includes(name)) return launch(() => Desktop.open(name));
             const card = [...document.querySelectorAll(".Project")].find((el) => el.querySelector(".Project-Monogram")?.textContent.trim().toLowerCase() === name);
-            if (card) return card.querySelector(".Project-Link").click();
+            if (card) return launch(() => card.querySelector(".Project-Link").click());
             print(`open: no such app: ${arg || "(none)"}`);
         },
         // Hidden command: absent from help and ls
-        coff: (arg) => (arg.toLowerCase() === "writing" ? Desktop.open("writing") : print("coff: nothing brewing")),
+        coff: (arg) => {
+            const name = arg.toLowerCase();
+            if (name === "writing") return launch(() => Desktop.open("writing"));
+            if (name === "admin") return launch(Admin.open);
+            if (name === "matrix") return Matrix.start(Term, Win);
+            print("coff: nothing brewing");
+        },
         theme: () => byId("Theme-Toggle").click(),
         lang: () => langToggle()?.click(),
         whoami: () => print("Cipher Coff — Engineer & Developer"),
@@ -86,12 +100,18 @@
     const hide = () => (Menu.hidden = true);
 
     document.addEventListener("contextmenu", (event) => {
-        // Links, fields, selected text and Shift+click keep the browser menu
-        if (event.shiftKey || event.target.closest("a, input, textarea") || String(getSelection())) return;
+        // Fields, selected text and Shift+click keep the browser menu
+        const link = event.target.closest("a[href]");
+        if (event.shiftKey || event.target.closest("input, textarea") || (!link && String(getSelection()))) return;
         event.preventDefault();
         const ar = Root.lang === "ar";
         const win = event.target.closest(".Window");
         const items = [
+            ...(link ? [
+                [ar ? "فتح الرابط" : "Open link", () => link.click()],
+                [ar ? "فتح في تبويب جديد" : "Open in new tab", () => window.open(link.href, "_blank", "noopener")],
+                [ar ? "نسخ الرابط" : "Copy link", () => navigator.clipboard?.writeText(link.href).catch(() => {})]
+            ] : []),
             ...(win ? [
                 [ar ? "تصغير" : "Minimize", () => Desktop.act(win, "min")],
                 [ar ? "تكبير / استعادة" : "Maximize / Restore", () => Desktop.act(win, "max")],
