@@ -11,6 +11,13 @@ const Admin = (() => {
     const SECTIONS = {
         notifications: ["Notifications", DATED],
         news: ["Writing", DATED + field("link", "Link (optional)", "text", 'dir="ltr"')],
+        experience: ["Experience", DATED.replace('placeholder="Title" aria-label="Title"', 'placeholder="Role" aria-label="Role"') +
+            field("titleAr", "المسمى", "text", 'maxlength="160" dir="rtl"') +
+            field("org", "Organisation", "text", 'maxlength="100"') + field("orgAr", "الجهة", "text", 'maxlength="100" dir="rtl"') +
+            field("place", "Location", "text", 'maxlength="60"') + field("placeAr", "المكان", "text", 'maxlength="60" dir="rtl"') +
+            field("when", "Period, e.g. 2024 – Present", "text", 'maxlength="40"') +
+            `<textarea name="desc" placeholder="Description" aria-label="Description" maxlength="600" rows="3" required></textarea>
+             <textarea name="descAr" placeholder="الوصف" aria-label="Arabic description" maxlength="600" rows="3" dir="rtl"></textarea>`],
         projects: ["Projects",
             field("title", "Name", "text", 'maxlength="60" required') +
             field("titleAr", "الاسم", "text", 'maxlength="60" dir="rtl"') +
@@ -173,18 +180,19 @@ const Admin = (() => {
             label.textContent = `${item.date} · ${item.title}`;
             label.dir = "auto";
             row.append(label);
-            if (name === "projects") row.append(action("Edit", () => {
+            if (name === "projects" || name === "experience") row.append(action("Edit", () => {
                 form.reset();
                 Object.entries(item).forEach(([key, value]) => { if (form.elements[key]) form.elements[key].value = value; });
                 form.dataset.id = item.id;
                 form.dataset.date = item.date;
                 preview(form);
+                if (form.querySelector(".Date-Field")) Pickers.get(form).set(new Date(`${item.date}T00:00:00`));
                 form.querySelector("[type=submit]").textContent = "Save changes";
                 form.querySelector("[type=reset]").hidden = false;
                 form.elements.title.focus();
             }));
-            row.append(action("Delete", () => {
-                if (window.confirm(`Delete "${item.title}"?`)) Store.remove(name, item.id).catch(report);
+            row.append(action("Delete", async () => {
+                if (await confirmSheet(`Delete "${item.title}"?`)) Store.remove(name, item.id).catch(report);
             }));
             return row;
         }));

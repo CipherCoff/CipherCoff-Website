@@ -22,9 +22,13 @@
     // Adds one line of output to the terminal.
 
     const print = (text) => {
-        const line = document.createElement("p");
-        line.textContent = text;
-        Log.append(line);
+        // One element per line, so long output cascades in
+        Log.append(...text.split("\n").map((part, i) => {
+            const line = document.createElement("p");
+            line.textContent = part;
+            line.style.setProperty("--Line-Delay", `${Math.min(i, 12) * 45}ms`);
+            return line;
+        }));
     };
 
     // 2.2 - Open Terminal
@@ -43,8 +47,40 @@
         run();
     };
 
+    // 2.4 - Fastfetch
+    // Prints a system summary of the portfolio and this browser.
+
+    function fastfetch() {
+        const logo = ["   ( (  ", "    ) ) ", " .______.", " |      |]", " \\      /", "  `----'"];
+        const minutes = Math.floor(performance.now() / 60000);
+        const info = [
+            "cipher@coff", "-----------", "OS: Cipher Coff OS 2026", "Kernel: coff-6.0-cipher",
+            `Uptime: ${minutes} min`, "Shell: coffsh", `Resolution: ${innerWidth}x${innerHeight}`,
+            `Theme: ${Root.dataset.theme === "gothic" ? "Gothic" : "Dark Academia"}`, `Language: ${Root.lang}`,
+            `Projects: ${document.querySelectorAll(".Project").length}`, `Cores: ${navigator.hardwareConcurrency || "?"}`
+        ];
+        const make = (i) => {
+            const row = document.createElement("span");
+            row.style.setProperty("--Line-Delay", `${i * 45}ms`);
+            return row;
+        };
+        const output = document.createElement("pre");
+        output.className = "Fastfetch";
+        output.dir = "ltr";
+        output.append(...info.flatMap((line, i) => [
+            Object.assign(document.createElement("b"), { textContent: (logo[i] || "").padEnd(12) }),
+            `${line}\n`
+        ]).reduce((rows, part, i) => {
+            if (i % 2 === 0) rows.push(make(rows.length));
+            rows.at(-1).append(part);
+            return rows;
+        }, []));
+        Log.append(output);
+    }
+
     const COMMANDS = {
-        help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\ntheme           switch Dark Academia / Gothic\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
+        fastfetch,
+        help: () => print("help            list commands\nls              list apps and projects\nopen <name>     open an app or project\nfastfetch       system summary\ntheme           switch Dark Academia / Gothic\nlang            switch EN / AR\nwhoami · date · echo <text> · clear · exit"),
         ls: () => print([...APPS, ...[...document.querySelectorAll(".Project-Monogram")].map((el) => `"${el.textContent.trim()}"`)].join("  ")),
         open: (arg) => {
             const name = arg.replace(/"/g, "").toLowerCase();

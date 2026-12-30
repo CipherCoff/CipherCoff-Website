@@ -588,8 +588,8 @@ function renderNotes() {
         remove.type = "button";
         remove.className = "Note-Delete";
         remove.textContent = t("note.delete", "Delete");
-        remove.addEventListener("click", () => {
-            if (!window.confirm(t("note.confirm", "Delete this entry?"))) return;
+        remove.addEventListener("click", async () => {
+            if (!await confirmSheet(t("note.confirm", "Delete this entry?"))) return;
             notes = notes.filter((entry) => entry !== note);
             saveNotes();
             renderNotes();

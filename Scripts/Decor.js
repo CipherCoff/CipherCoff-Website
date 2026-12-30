@@ -30,6 +30,9 @@
     const MAX_ANGLE = 1.1;     // radians, so a hard flick never loops it over
     const MAX_LAG = 26;       // px the body can trail behind the pointer
     const MAX_TILT = 40;      // degrees of tilt in depth
+    const MAX_THROW = 1500;   // px/s
+    const BOUNCE = .55;       // share of speed kept after hitting an edge
+    const FRICTION = 2.2;     // higher stops sooner
 
     const limit = (value, max) => Math.min(Math.max(value, -max), max);
 
@@ -162,10 +165,32 @@
     document.querySelectorAll(".Prop").forEach(Prop => {
         let grab = null;
         const body = makePhysics(Prop);
+        let speed = { x: 0, y: 0 };
+        let stamp = 0;
+        let flight = 0;
+
+        // Glides on after a throw, loses speed and bounces softly off the edges
+        function fly(before) {
+            flight = requestAnimationFrame((now) => {
+                const step = Math.min((now - before) / 1000, .032);
+                const View = Prop.parentElement;
+                let x = Prop.offsetLeft + speed.x * step;
+                let y = Prop.offsetTop + speed.y * step;
+                if (x < 0 || x > View.clientWidth - Prop.offsetWidth) speed.x *= -BOUNCE;
+                if (y < 0 || y > View.clientHeight - Prop.offsetHeight) speed.y *= -BOUNCE;
+                place(Prop, x, y);
+                speed.x *= Math.exp(-FRICTION * step);
+                speed.y *= Math.exp(-FRICTION * step);
+                if (Math.hypot(speed.x, speed.y) > 25) fly(now);
+            });
+        }
 
         Prop.addEventListener("pointerdown", event => {
             if (event.button !== 0) return;
             event.preventDefault();
+            cancelAnimationFrame(flight);
+            speed = { x: 0, y: 0 };
+            stamp = event.timeStamp;
             const zoom = Prop.currentCSSZoom || 1;
             grab = { x: event.clientX / zoom - Prop.offsetLeft, y: event.clientY / zoom - Prop.offsetTop };
             Prop.setPointerCapture(event.pointerId);
@@ -176,11 +201,18 @@
         Prop.addEventListener("pointermove", event => {
             if (!grab) return;
             const zoom = Prop.currentCSSZoom || 1;
+            const from = { x: Prop.offsetLeft, y: Prop.offsetTop };
             place(Prop, event.clientX / zoom - grab.x, event.clientY / zoom - grab.y);
+            const seconds = Math.max(event.timeStamp - stamp, 8) / 1000;
+            stamp = event.timeStamp;
+            speed = { x: limit((Prop.offsetLeft - from.x) / seconds, MAX_THROW), y: limit((Prop.offsetTop - from.y) / seconds, MAX_THROW) };
             body.drag(event);
         });
 
-        const release = () => {
+        const release = (event) => {
+            // A pointer that rested before release is a drop, not a throw
+            const thrown = grab && event.type === "pointerup" && event.timeStamp - stamp < 80;
+            if (thrown && !Still.matches) fly(performance.now());
             grab = null;
             Prop.classList.remove("Is-Dragging");
             body.release();

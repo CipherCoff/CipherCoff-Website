@@ -3,15 +3,15 @@ const Store = (() => {
     // -1- Constants and State
 
     const SDK = "https://www.gstatic.com/firebasejs/12.0.0/";
-    const KEYS = { news: "notes", notifications: "cipher-notifications", projects: "cipher-projects" };
+    const KEYS = { news: "notes", notifications: "cipher-notifications", projects: "cipher-projects", experience: "cipher-experience" };
     const SEED = [
         "Notification Center added to the top bar.",
         "Right-clicking a link now opens the site menu.",
         "The terminal minimizes after opening an app."
     ].map((title, index) => ({ id: `seed-${index}`, title, date: "2026-12-29" }));
     const cloud = Boolean(FIREBASE_CONFIG.apiKey);
-    const lists = { news: [], notifications: [], projects: [] };
-    const watchers = { news: [], notifications: [], projects: [] };
+    const lists = { news: [], notifications: [], projects: [], experience: [] };
+    const watchers = { news: [], notifications: [], projects: [], experience: [] };
 
     // -2- Shared
 

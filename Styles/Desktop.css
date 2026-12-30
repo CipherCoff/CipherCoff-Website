@@ -211,3 +211,69 @@
 .Terminal.Is-Matrix > :not(.Matrix) { opacity: 0; }
 .Matrix { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--Primary-Accent); cursor: pointer; }
 :root[data-theme="gothic"] .Matrix { color: var(--Secondary-Accent); }
+
+/* Command palette */
+.Palette { width: min(560px, calc(100% - 24px)); margin: 12vh auto auto; padding: 0; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Window-Glass); color: var(--Text); box-shadow: var(--Shadow-LG); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); }
+.Palette[open] { animation: menu-in .18s var(--Ease); }
+.Palette::backdrop { background: rgba(0, 0, 0, .35); }
+.Palette input { width: 100%; padding: 16px 18px; border: 0; border-bottom: 1px solid var(--Line); background: none; color: var(--Text); font: 400 16px var(--Font); outline: none; }
+.Palette ul { list-style: none; margin: 0; padding: 6px; max-height: min(360px, 55vh); overflow: auto; }
+.Palette li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: var(--Radius-SM); cursor: pointer; }
+.Palette small { color: var(--Mute); font: 11px "JetBrains Mono", "Noto Sans Arabic", monospace; }
+.Palette li[aria-selected="true"] { background: var(--Primary-Accent); color: var(--On-Accent); }
+.Palette li[aria-selected="true"] small { color: inherit; }
+:root[data-theme="gothic"] .Palette li[aria-selected="true"] { color: var(--Text); }
+.Palette .Palette-Empty { color: var(--Mute); cursor: default; }
+.Fastfetch { margin: 6px 0; font: inherit; line-height: 1.45; white-space: pre; overflow-x: auto; text-align: left; }
+.Fastfetch b { color: var(--Primary-Accent); }
+:root[data-theme="gothic"] .Fastfetch b { color: var(--Secondary-Accent); }
+@media (prefers-reduced-motion: reduce) { .Palette[open] { animation: none; } }
+
+/* Terminal motion */
+.Terminal p, .Fastfetch span { animation: term-line .32s steps(24, end) var(--Line-Delay, 0ms) backwards; }
+.Fastfetch span { display: block; }
+.Terminal input { caret-color: var(--Primary-Accent); caret-shape: block; }
+.Terminal label { transition: text-shadow .25s; }
+.Terminal label:focus-within { text-shadow: 0 0 8px color-mix(in srgb, var(--Primary-Accent) 45%, transparent); }
+:root[data-theme="gothic"] .Terminal input { caret-color: var(--Secondary-Accent); }
+@keyframes term-line { from { clip-path: inset(0 100% 0 0); opacity: .3; transform: translateX(-4px); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .Terminal p, .Fastfetch span { animation: none; } }
+
+/* Event Horizon and connection notice */
+.Horizon { display: grid; gap: 8px; align-content: start; padding: 14px; height: 100%; overflow: auto; color: var(--Text); }
+.Horizon canvas { width: min(100%, 62vh, 800px); margin-inline: auto; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Secondary-Glass); touch-action: none; }
+.Horizon p { margin: 0; text-align: center; font-size: 13px; }
+.Horizon > div { display: flex; justify-content: center; gap: 8px; }
+.Horizon [hidden] { display: none; }
+.Toast { position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 9999; max-width: calc(100% - 40px); padding: 12px 18px; border: 1px solid var(--Line); border-inline-start: 4px solid var(--Primary-Accent); border-radius: var(--Radius-SM); background: var(--Window-Glass); color: var(--Text); box-shadow: var(--Shadow-LG); backdrop-filter: blur(20px); font-size: 14px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s var(--Ease), transform .25s var(--Ease); }
+.Toast.Is-Shown { opacity: 1; transform: none; }
+.Toast.Is-Offline { border-inline-start-style: dashed; }
+@media (prefers-reduced-motion: reduce) { .Toast { transition: none; } }
+
+/* Wallpaper */
+.Wallpaper { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Delete sheet */
+.Sheet { width: min(480px, calc(100% - 24px)); margin: auto auto 16px; padding: 22px; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Window-Glass); color: var(--Text); box-shadow: var(--Shadow-LG); backdrop-filter: blur(28px); text-align: center; }
+.Sheet[open] { animation: sheet-up .32s var(--Ease); }
+.Sheet::backdrop { background: rgba(0, 0, 0, .3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.Sheet p { margin: 0 0 16px; overflow-wrap: anywhere; }
+.Sheet form { display: flex; justify-content: center; gap: 10px; }
+.Sheet button { flex: 1; min-height: 44px; }
+@keyframes sheet-up { from { transform: translateY(calc(100% + 16px)); } }
+@media (prefers-reduced-motion: reduce) { .Sheet[open] { animation: none; } }
+
+/* Theme environments: paper and ink for Dark Academia, stone and lancets for Gothic */
+.Window-Bar { font-family: "Cormorant Garamond", "Aref Ruqaa", serif; font-weight: 700; }
+:root[data-theme="gothic"] .Window-Bar { font-family: "Grenze Gotisch", "Reem Kufi", serif; border-bottom: 3px double var(--Line); }
+:root[data-theme="gothic"] .Window { border-radius: 40px 40px 8px 8px; }
+:root[data-theme="gothic"] :is(.Card, .Button, .Sheet) { border-radius: 4px; }
+
+/* Gothic arch: keep window controls clear of the curve */
+:root[data-theme="gothic"] .Window-Bar { padding-inline: 22px; }
+.Horizon-Levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.Horizon-Levels button { min-width: 44px; min-height: 36px; border: 1px solid var(--Line); border-radius: 999px; background: none; color: var(--Text); font: 11px "JetBrains Mono", monospace; cursor: pointer; }
+.Horizon-Levels button[aria-pressed="true"] { border-color: var(--Primary-Accent); background: var(--Secondary-Glass); font-weight: 700; }
+
+/* Artwork keeps its drawing direction while the prop position mirrors */
+:root .Prop > svg { direction: ltr; }

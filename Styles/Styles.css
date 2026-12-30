@@ -2762,7 +2762,6 @@ h1, h2, h3 {
     height: 76px;
     cursor: grab;
     touch-action: none;
-    direction: ltr;
 }
 
 .Prop.Is-Dragging {

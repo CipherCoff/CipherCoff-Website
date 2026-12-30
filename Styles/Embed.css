@@ -60,3 +60,15 @@
 :root[data-embed] :is(#Theme-Toggle, #Theme-Button, #Lang-Toggle, #Lang-Button, #Language, #Settings-Theme) {
     display: none;
 }
+
+/* Themed scrollbars */
+*:not(.Tabs) { scrollbar-width: auto; scrollbar-color: auto; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--Primary-Accent) 40%, transparent) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--Primary-Accent) padding-box; }
+:root[data-theme="gothic"] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--Secondary-Accent) 45%, transparent) padding-box; }
+@supports not selector(::-webkit-scrollbar) {
+    *:not(.Tabs) { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--Primary-Accent) 45%, transparent) transparent; }
+}
