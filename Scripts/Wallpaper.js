@@ -1,7 +1,5 @@
-// Cipher Coff — living wallpaper: a library by day (Dark Academia), a cathedral by night (Gothic)
+// Cipher Coff — living wallpaper: drifting blobs, theme details and a hidden black hole
 const Wallpaper = (() => {
-    // -1- Constants and State
-
     const Root = document.documentElement;
     const Still = matchMedia("(prefers-reduced-motion: reduce)");
     const Canvas = document.createElement("canvas");
@@ -9,96 +7,76 @@ const Wallpaper = (() => {
     Canvas.setAttribute("aria-hidden", "true");
     document.body.prepend(Canvas);
     const context = Canvas.getContext("2d");
-    const specks = Array.from({ length: 110 }, () => ({ x: Math.random(), y: Math.random(), s: .4 + Math.random() }));
+    const specks = Array.from({ length: 160 }, () => ({ a: Math.random() * 7, r: Math.random(), x: Math.random(), y: Math.random(), s: .4 + Math.random() }));
     let paused = false;
+    let hole = false;
+    let pull = 0; // 0 to 1, how far the black hole has formed
     try { paused = localStorage.getItem("cipher-wallpaper") === "paused"; } catch {}
-
-    // -2- Drawing
-
-    const shape = (color, alpha, path) => {
-        context.globalAlpha = alpha;
-        context.fillStyle = context.strokeStyle = color;
-        context.beginPath();
-        path();
-    };
-    // Repeatable "random" heights, so the skyline does not jump between frames
-    const noise = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-
-    function library(w, h, time, color, hour) {
-        // Sunlight leans with the hour of the day
-        const lean = ((hour - 12) / 12) * w * .5;
-        for (let i = 0; i < 3; i++) {
-            const x = w * (.2 + i * .28);
-            shape(color, .05 + .015 * Math.sin(time / 4 + i), () => {
-                context.moveTo(x, 0); context.lineTo(x + 90, 0);
-                context.lineTo(x + 250 - lean, h); context.lineTo(x - 40 - lean, h);
-            });
-            context.fill();
-        }
-        // Books along the bottom shelf
-        for (let x = 0, i = 0; x < w; i++) {
-            const width = 12 + noise(i) * 18, height = 40 + noise(i + 7) * 70;
-            shape(color, .1 + noise(i + 3) * .12, () => context.rect(x, h - height, width - 3, height));
-            context.fill();
-            x += width;
-        }
-        // Dust motes rising through the light
-        specks.forEach((p, i) => {
-            const y = ((p.y - time * .008 * p.s) % 1 + 1) % 1;
-            shape(color, .25, () => context.arc(p.x * w + Math.sin(time * p.s + i) * 14, y * h, p.s * 1.8, 0, 7));
-            context.fill();
-        });
-    }
-
-    function cathedral(w, h, time, color, hour) {
-        // The moon crosses the sky from dusk to dawn
-        const night = ((hour + 6) % 24) / 24;
-        const mx = w * (.1 + night * .8), my = h * (.3 - Math.sin(night * Math.PI) * .16);
-        [70, 46, 30].forEach((r, i) => { shape(color, [.05, .1, .55][i], () => context.arc(mx, my, r, 0, 7)); context.fill(); });
-        specks.forEach((p, i) => {
-            shape(color, .25 + .25 * Math.sin(time * p.s + i), () => context.arc(p.x * w, p.y * h * .65, p.s, 0, 7));
-            context.fill();
-        });
-        // Pointed spires with a lancet window in each tower
-        for (let x = 0, i = 0; x < w; i++) {
-            const width = 34 + noise(i) * 56, height = 50 + noise(i + 5) * 150;
-            shape(color, .13, () => {
-                context.moveTo(x, h); context.lineTo(x, h - height);
-                context.lineTo(x + width / 2, h - height - width * 1.1);
-                context.lineTo(x + width, h - height); context.lineTo(x + width, h);
-            });
-            context.fill();
-            shape(color, .2 + .08 * Math.sin(time + i), () => context.ellipse(x + width / 2, h - height + 22, 4, 13, 0, 0, 7));
-            context.fill();
-            x += width;
-        }
-        // Thin slanted rain
-        context.lineWidth = 1;
-        specks.slice(0, 70).forEach((p) => {
-            const y = ((p.y + time * .45 * p.s) % 1) * h, x = p.x * w;
-            shape(color, .18, () => { context.moveTo(x, y); context.lineTo(x - 3, y + 14 * p.s); });
-            context.stroke();
-        });
-    }
 
     function draw(now = performance.now()) {
         const { innerWidth: w, innerHeight: h } = window;
         if (Canvas.width !== w || Canvas.height !== h) Object.assign(Canvas, { width: w, height: h });
-        context.clearRect(0, 0, w, h);
+        const style = getComputedStyle(Root);
         const gothic = Root.dataset.theme === "gothic";
-        const color = getComputedStyle(Root).getPropertyValue(gothic ? "--Secondary-Accent" : "--Primary-Accent").trim();
-        const date = new Date();
-        (gothic ? cathedral : library)(w, h, now / 1000, color, date.getHours() + date.getMinutes() / 60);
+        const colors = ["--Primary-Accent", "--Secondary-Accent"].map((name) => style.getPropertyValue(name).trim());
+        const t = now / 1000, cx = w / 2, cy = h / 2, size = Math.max(w, h);
+        context.clearRect(0, 0, w, h);
+
+        // Blobs: soft radial light on slow, unrelated paths
+        for (let i = 0; i < 5; i++) {
+            const x = w * (.5 + .42 * Math.sin(t * (.05 + i * .011) + i * 2.1));
+            const y = h * (.5 + .4 * Math.cos(t * (.04 + i * .009) + i * 1.3));
+            const r = size * (.2 + .05 * Math.sin(t * .2 + i)) * (1 - pull * .5);
+            const glow = context.createRadialGradient(x + (cx - x) * pull, y + (cy - y) * pull, 0, x + (cx - x) * pull, y + (cy - y) * pull, r);
+            glow.addColorStop(0, colors[i % 2]);
+            glow.addColorStop(1, "transparent");
+            context.globalAlpha = gothic ? .2 : .14;
+            context.fillStyle = glow;
+            context.fillRect(0, 0, w, h);
+        }
+
+        const ink = colors[gothic ? 1 : 0];
+        context.fillStyle = context.strokeStyle = ink;
+        // Particles: stars in Gothic, dust in Dark Academia. Near the hole they orbit and fall in
+        specks.forEach((p) => {
+            const radius = 50 + ((p.r - t * .02 * p.s) % 1 + 1) % 1 * size * .55;
+            const angle = p.a + t * p.s * 60 / radius;
+            const freeX = p.x * w + Math.sin(t * .2 * p.s + p.a) * 18;
+            const freeY = (((p.y - (gothic ? 0 : t * .006 * p.s)) % 1) + 1) % 1 * h;
+            const x = freeX + (cx + Math.cos(angle) * radius - freeX) * pull;
+            const y = freeY + (cy + Math.sin(angle) * radius * .55 - freeY) * pull;
+            context.globalAlpha = .2 + .25 * Math.abs(Math.sin(t * p.s + p.a)) + pull * .2;
+            context.beginPath();
+            context.arc(x, y, p.s * 1.3, 0, 7);
+            context.fill();
+        });
+
+        if (pull > 0) {
+            // Light bent into arcs around the event horizon
+            for (let i = 0; i < 9; i++) {
+                context.globalAlpha = pull * (.45 - i * .045);
+                context.lineWidth = 2;
+                context.beginPath();
+                context.ellipse(cx, cy, 70 + i * 24, (70 + i * 24) * .42, -.2, t * (1.4 - i * .12), t * (1.4 - i * .12) + 4.6);
+                context.stroke();
+            }
+            context.globalAlpha = pull;
+            context.fillStyle = "#000";
+            context.beginPath();
+            context.arc(cx, cy, 52 * pull, 0, 7);
+            context.fill();
+        }
         context.globalAlpha = 1;
     }
-
-    // -3- Loop
 
     let last = 0;
     function loop(now) {
         requestAnimationFrame(loop);
-        if (paused || Still.matches || document.hidden || now - last < 33) return; // about 30 fps
+        if (document.hidden || now - last < (hole || pull ? 15 : 33)) return;
+        if ((paused || Still.matches) && pull === Number(hole)) return;
+        const seconds = Math.min((now - last) / 1000, .5); // same speed on slow devices
         last = now;
+        pull = Still.matches ? Number(hole) : Math.min(1, Math.max(0, pull + (hole ? .25 : -.8) * seconds));
         draw(now);
     }
 
@@ -106,10 +84,56 @@ const Wallpaper = (() => {
         paused = !paused;
         try { localStorage.setItem("cipher-wallpaper", paused ? "paused" : "moving"); } catch {}
     }
+    // Page pieces spiral into the centre, one after another, and fly back on exit
+    const PREY = ".Desk-Icon, .Brand, .Tab, .Clock, .Hdr-Btn, .Window[data-open='true']";
+    let swallowed = [];
+    function blackHole(on = !hole) {
+        if (on === hole) return;
+        hole = on;
+        Root.toggleAttribute("data-singularity", hole);
+        if (!hole) {
+            Root.setAttribute("data-returning", "");
+            Promise.allSettled(swallowed.map((animation) => {
+                animation.updatePlaybackRate(-2.5);
+                animation.play();
+                return animation.finished.then(() => animation.cancel()); // closing a window cancels its animation first
+            })).then(() => hole || Root.removeAttribute("data-returning"));
+            swallowed = [];
+            return;
+        }
+        if (Still.matches) return;
+        swallowed = [...document.querySelectorAll(PREY)].map((element, i) => {
+            const box = element.getBoundingClientRect();
+            const x = innerWidth / 2 - box.x - box.width / 2, y = innerHeight / 2 - box.y - box.height / 2;
+            // A true spiral, sampled finely: the radius shrinks while the angle speeds up
+            const radius = Math.hypot(x, y), angle = Math.atan2(-y, -x);
+            const frames = Array.from({ length: 41 }, (_, n) => {
+                const p = n / 40, fall = p * p * (3 - 2 * p) * p + p * p * (1 - p);
+                const r = radius * (1 - fall), a = angle + fall * fall * 5;
+                return {
+                    translate: `${x + Math.cos(a) * r}px ${y + Math.sin(a) * r}px`,
+                    scale: `${Math.max(0, 1 - fall ** 1.5)}`,
+                    rotate: `${fall * fall * 200}deg`,
+                    opacity: Math.min(1, (1 - fall) * 3)
+                };
+            });
+            // Nearer pieces are caught first
+            return element.animate(frames, { duration: 4200, delay: 500 + radius * 1.6 + i * 60, easing: "linear", fill: "forwards" });
+        });
+    }
+
+    // Right-click ends the black hole and closes every window
+    window.addEventListener("contextmenu", (event) => {
+        if (!hole) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        blackHole(false);
+        Desktop.closeAll();
+    }, true);
 
     window.addEventListener("resize", () => draw());
     new MutationObserver(() => draw()).observe(Root, { attributeFilter: ["data-theme"] });
     draw();
     requestAnimationFrame(loop);
-    return { toggle };
+    return { toggle, blackHole };
 })();

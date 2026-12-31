@@ -277,3 +277,48 @@
 
 /* Artwork keeps its drawing direction while the prop position mirrors */
 :root .Prop > svg { direction: ltr; }
+
+/* Easter eggs */
+.Egg-Raven { position: fixed; left: 0; top: 0; z-index: 9000; padding: 0; border: 0; background: none; color: var(--Ink); cursor: pointer; }
+.Egg-Raven svg { width: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.Egg-Raven .Soft { fill: color-mix(in srgb, currentColor 16%, #faf6ee); }
+:root[data-theme="gothic"] .Egg-Raven .Soft { fill: color-mix(in srgb, currentColor 16%, #15181f); }
+.Egg-Raven .Eye { fill: currentColor; stroke: none; }
+.Egg-Raven .Wing { transform-origin: 17px 16px; }
+.Egg-Raven .Far { opacity: .6; }
+.Feather { position: fixed; z-index: 9000; width: 5px; height: 16px; border-radius: 100% 0; background: #1c1712; pointer-events: none; }
+:root[data-theme="gothic"] .Feather { background: var(--Secondary-Accent); }
+.Egg { display: grid; justify-items: center; align-content: start; gap: 14px; padding: 24px; text-align: center; color: var(--Text); overflow: auto; height: 100%; }
+.Egg-Row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.Brew { width: min(220px, 70%); }
+.Brew svg { width: 100%; overflow: visible; }
+.Brew .Line { fill: none; stroke: var(--Ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.Brew .Liquid { fill: var(--Brew); transform: translateY(70px); }
+.Brew .Crema { fill: #c89b6a; }
+.Brew .Stream { fill: var(--Brew); opacity: 0; transform-origin: 100px 70px; }
+.Brew .Steam { fill: none; stroke: var(--Mute); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.Brew.Is-Brewing .Liquid { animation: brew-fill 3s .4s cubic-bezier(.3, 0, .4, 1) forwards; }
+.Brew.Is-Brewing .Stream { animation: brew-pour 3.4s linear forwards; }
+.Brew.Is-Ready .Steam { opacity: 1; }
+.Brew.Is-Ready .Steam path { stroke-dasharray: 18 22; animation: brew-rise 1.8s linear infinite; }
+.Brew.Is-Ready .Steam path:nth-child(2) { animation-delay: -.6s; }
+.Brew.Is-Ready .Steam path:nth-child(3) { animation-delay: -1.2s; }
+@keyframes brew-fill { to { transform: translateY(0); } }
+@keyframes brew-pour { 0% { opacity: 1; transform: scaleY(0); } 12%, 85% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1); } }
+@keyframes brew-rise { to { stroke-dashoffset: -40; } }
+.Egg-Row .Button { display: grid; gap: 2px; min-width: 118px; }
+.Egg-Row .Button[aria-pressed="true"] { border-color: var(--Primary-Accent); background: var(--Secondary-Glass); }
+.Egg-Row small { color: var(--Mute); font-size: 10.5px; font-weight: 400; }
+.Egg .Quote { max-width: 440px; margin: 0; font: italic 18px/1.5 "Cormorant Garamond", serif; }
+:root[data-singularity] body * { pointer-events: none; }
+:root[data-singularity] .Topbar { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; transition: background 1s, border-color 1s; }
+@media (prefers-reduced-motion: reduce) { .Brew * { animation-duration: .01s !important; animation-iteration-count: 1 !important; } :root[data-singularity] .Window { opacity: .08; } }
+
+/* Black hole: no glass or shadows, which paint as boxes over the hole while pieces move */
+:root[data-singularity] body *, :root[data-singularity] body *::before, :root[data-singularity] body *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+:root[data-singularity] .Topbar::before, :root[data-singularity] .Topbar::after { display: none; }
+
+/* The stage is a clipping glass panel: open it up until every piece has flown back */
+:root:is([data-singularity], [data-returning]) :is(.Stage, .Tabs, .Desk-Icons) { overflow: visible !important; isolation: auto; }
+:root:is([data-singularity], [data-returning]) .Stage { background: none !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-singularity] .Stage::before, :root[data-singularity] .Stage::after { display: none; }

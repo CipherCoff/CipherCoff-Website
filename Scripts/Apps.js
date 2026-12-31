@@ -95,6 +95,14 @@
             if (name === "writing") return launch(() => Desktop.open("writing"));
             if (name === "admin") return launch(Admin.open);
             if (name === "matrix") return Matrix.start(Term, Win);
+            if (name === "evenh") return launch(Horizon.open);
+            if (name === "brew") return launch(Eggs.coffee);
+            if (name === "raven") return Eggs.raven();
+            if (name === "blackhole") return Wallpaper.blackHole();
+            if (name === "404") return window.open("404.html", "_blank", "noopener");
+            if (name === "hidden") return print(["coff writing      notes", "coff admin        owner sign-in", "coff matrix       code rain",
+                "coff evenh        Event Horizon game", "coff brew         coffee break", "coff raven        call the raven",
+                "coff blackhole    bend the background (Esc to stop)", "coff 404          the lost page", "coff hidden       this list"].join("\n"));
             print("coff: nothing brewing");
         },
         theme: () => byId("Theme-Toggle").click(),
