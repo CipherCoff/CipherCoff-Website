@@ -44,6 +44,16 @@ const Store = (() => {
 
     // -4- Cloud Mode
 
+    // Last synced lists, shown until Firestore answers (or when it cannot)
+    if (cloud) {
+        Object.keys(KEYS).forEach((name) => {
+            try {
+                const saved = JSON.parse(localStorage.getItem(`cipher-cache-${name}`));
+                if (Array.isArray(saved)) emit(name, saved);
+            } catch {}
+        });
+    }
+
     // 4.1 - Connect
     // Loads Firebase and keeps both lists in step with Firestore.
 
@@ -54,7 +64,13 @@ const Store = (() => {
         Object.keys(KEYS).forEach((name) => {
             Db.onSnapshot(
                 Db.collection(db, name),
-                (snapshot) => emit(name, snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }))),
+                (snapshot) => {
+                    // An empty offline answer must not erase the saved copy
+                    if (snapshot.empty && snapshot.metadata.fromCache) return;
+                    const list = snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
+                    try { localStorage.setItem(`cipher-cache-${name}`, JSON.stringify(list)); } catch {}
+                    emit(name, list);
+                },
                 (error) => console.error(`Firestore ${name}:`, error)
             );
         });

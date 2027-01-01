@@ -51,7 +51,27 @@
     // Prints a system summary of the portfolio and this browser.
 
     function fastfetch() {
-        const logo = ["   ( (  ", "    ) ) ", " .______.", " |      |]", " \\      /", "  `----'"];
+        // The Coff emblem in ASCII: steam, cup, saucer and name
+        const logo = [
+            "             (",
+            "              )",
+            "        (    (",
+            "         )    )    (",
+            "        (    (      )",
+            "         )         (",
+            "",
+            "      _______________",
+            "     |_______________|___",
+            "     |               |__ \\",
+            "     |               |  ) |",
+            "      \\             /__/ /",
+            "       \\___________/____/",
+            "  _____/___________\\_____",
+            "  \\_____________________/",
+            "",
+            " *-----------------------*",
+            "        C   O   F   F"
+        ];
         const minutes = Math.floor(performance.now() / 60000);
         const info = [
             "cipher@coff", "-----------", "OS: Cipher Coff OS 2026", "Kernel: coff-6.0-cipher",
@@ -67,14 +87,16 @@
         const output = document.createElement("pre");
         output.className = "Fastfetch";
         output.dir = "ltr";
-        output.append(...info.flatMap((line, i) => [
-            Object.assign(document.createElement("b"), { textContent: (logo[i] || "").padEnd(12) }),
-            `${line}\n`
-        ]).reduce((rows, part, i) => {
-            if (i % 2 === 0) rows.push(make(rows.length));
-            rows.at(-1).append(part);
-            return rows;
-        }, []));
+        // Side by side when there is room, emblem above the details on narrow windows
+        const wide = Term.clientWidth >= 520;
+        const top = wide ? Math.floor((logo.length - info.length) / 2) : logo.length + 1;
+        const rows = Array.from({ length: Math.max(logo.length, top + info.length) }, (_, i) => {
+            const row = make(i);
+            const art = logo[i] || "";
+            row.append(Object.assign(document.createElement("b"), { textContent: wide ? art.padEnd(29) : art }), `${info[i - top] || ""}\n`);
+            return row;
+        });
+        output.append(...rows);
         Log.append(output);
     }
 
@@ -99,10 +121,14 @@
             if (name === "brew") return launch(Eggs.coffee);
             if (name === "raven") return Eggs.raven();
             if (name === "blackhole") return Wallpaper.blackHole();
+            if (name === "bootexp") {
+                return location.reload();
+            }
+            if (name === "widget") return print(Widgets.toggle() ? "widgets: shown" : "widgets: hidden");
             if (name === "404") return window.open("404.html", "_blank", "noopener");
             if (name === "hidden") return print(["coff writing      notes", "coff admin        owner sign-in", "coff matrix       code rain",
                 "coff evenh        Event Horizon game", "coff brew         coffee break", "coff raven        call the raven",
-                "coff blackhole    bend the background (Esc to stop)", "coff 404          the lost page", "coff hidden       this list"].join("\n"));
+                "coff blackhole    bend the background (Esc to stop)", "coff 404          the lost page", "coff bootexp      replay the boot screen", "coff widget       show or hide desktop widgets", "coff hidden       this list"].join("\n"));
             print("coff: nothing brewing");
         },
         theme: () => byId("Theme-Toggle").click(),

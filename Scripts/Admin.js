@@ -10,7 +10,9 @@ const Admin = (() => {
     const DATED = field("title", "Title", "text", 'maxlength="160" required') + "<!--date-->";
     const SECTIONS = {
         notifications: ["Notifications", DATED],
-        news: ["Writing", DATED + field("link", "Link (optional)", "text", 'dir="ltr"')],
+        news: ["Writing", DATED + field("link", "Link (optional)", "text", 'dir="ltr"') +
+            `<textarea name="desc" placeholder="Description" aria-label="Description" maxlength="600" rows="3"></textarea>
+             <textarea name="descAr" placeholder="الوصف" aria-label="Arabic description" maxlength="600" rows="3" dir="rtl"></textarea>`],
         experience: ["Experience", DATED.replace('placeholder="Title" aria-label="Title"', 'placeholder="Role" aria-label="Role"') +
             field("titleAr", "المسمى", "text", 'maxlength="160" dir="rtl"') +
             field("org", "Organisation", "text", 'maxlength="100"') + field("orgAr", "الجهة", "text", 'maxlength="100" dir="rtl"') +

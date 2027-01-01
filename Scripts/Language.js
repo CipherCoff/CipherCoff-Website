@@ -139,6 +139,8 @@ window.I18N = {
         "contact.profilesAria": "Profiles",
 
         // Writing
+        "note.desc": "Description (optional)",
+        "note.descAr": "Arabic description (optional)",
         "writing.kicker": "Private",
         "writing.title": "Notes on building things",
         "writing.sub": "Not linked in the nav — run coff writing in the terminal.",
@@ -153,18 +155,6 @@ window.I18N = {
         "note.cancel": "Cancel",
         "note.delete": "Delete",
         "note.confirm": "Delete this entry?",
-        "writing.item1.date": "Dec 2026",
-        "writing.item1.title": 'Creating "StudyDeck" (Academical App)',
-        "writing.item2.date": "Dec 2026",
-        "writing.item2.title": "Creating my own portfolio",
-        "writing.item3.date": "Dec 2026",
-        "writing.item3.title": "Fix some of the responsive issues -> Cipher Coff Website",
-        "writing.item4.date": "Dec 2026",
-        "writing.item4.title": "New theme system, Gothic & Dark Academic, also add some visual depends on the theme -> Cipher Coff Website",
-        "writing.item5.date": "Dec 2026",
-        "writing.item5.title": "Creating an online compiler (Project) -> Cipher Coff Website",
-        "writing.item6.date": "Dec 2026",
-        "writing.item6.title": "Enhancing the Hero Section Visuals -> Cipher Coff Website",
     },
 
     // Arabic
@@ -304,6 +294,8 @@ window.I18N = {
         "contact.profilesAria": "الحسابات الشخصية",
 
         // Writing
+        "note.desc": "الوصف (اختياري)",
+        "note.descAr": "الوصف بالعربية (اختياري)",
         "writing.kicker": "خاص",
         "writing.title": "ملاحظات حول بناء الأشياء",
         "writing.sub": "غير مرتبط في شريط التنقل — افتحه بكتابة coff writing في الطرفية.",
@@ -317,18 +309,6 @@ window.I18N = {
         "note.save": "حفظ",
         "note.cancel": "إلغاء",
         "note.delete": "حذف",
-        "note.confirm": "هل تريد حذف هذا العنصر؟",
-        "writing.item1.date": "ديسيمبر 2026",
-        "writing.item1.title": 'صنع "مكتب المذاكرة" (تطبيق أكاديمي) <مشروع>',
-        "writing.item2.date": "ديسيمبر 2026",
-        "writing.item2.title": "صنع موقع إلكتروني شخصي",
-        "writing.item3.date": "ديسيمبر 2026",
-        "writing.item3.title": "تصليح بعض المشاكل الخاصة بالتجاوب (الشاشات الصغيرة) -> موقع سايفر كوف",
-        "writing.item4.date": "ديسيمبر 2026",
-        "writing.item4.title": "نظام سمة جديد, قوطي و أكاديمية داكنة, أيضا اضافة بعض العناصر بصرية بنائا على السمة الحالية -> موقع سايفر كوف",
-        "writing.item5.date": "ديسيمبر 2026",
-        "writing.item5.title": "صنع مترجم (محرر أكواد) أونلاين <مشروع> -> موقع سايفر كوف",
-        "writing.item6.date": "ديسيمبر 2026",
-        "writing.item6.title": "تحسين العناصر البصرية في قسم البطل (الرئيسية) -> موقع سايفر كوف",
+        "note.confirm": "هل تريد حذف هذا العنصر؟"
     }
 };

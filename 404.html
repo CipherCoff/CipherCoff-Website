@@ -7,9 +7,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>404 — Lost Page · Cipher Coff</title>
 
-    <!-- Applies the saved theme before the first paint -->
+    <link rel="icon" id="Favicon" href="data:,">
+
+    <!-- Applies the saved theme and its favicon (coffee or crow) before the first paint -->
     <script>
-        try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+        const FAVICONS = {
+            academia: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%2330231C'/%3E%3Cg fill='none' stroke='%23D8C0A0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 40h36v18a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z'/%3E%3Cpath d='M64 44h5a8 8 0 0 1 0 16h-5M38 24c0 5 4 5 4 10M52 24c0 5 4 5 4 10'/%3E%3C/g%3E%3C/svg%3E",
+            gothic: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23181818'/%3E%3Cpath fill='%23D8D8D8' fill-rule='evenodd' transform='translate(3 3) scale(.81)' d='M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5ZM13 7.8a1.1 1.1 0 1 0 .01 0z'/%3E%3C/svg%3E"
+        };
+        let theme = "";
+        try { theme = localStorage.getItem("theme"); } catch {}
+        const gothic = theme === "gothic" || theme === "dark";
+        if (gothic) document.documentElement.dataset.theme = "gothic";
+        document.getElementById("Favicon").href = FAVICONS[gothic ? "gothic" : "academia"];
     </script>
 
     <style>
@@ -52,7 +62,7 @@
             display: grid;
             justify-items: center;
             gap: 16px;
-            padding: 44px 20px 28px;
+            padding: 44px 14px 28px;
             border: 1px solid var(--Line);
             border-radius: 280px 280px 16px 16px;
             background: var(--Plate);
@@ -63,24 +73,25 @@
         h1 { margin: 0; font-size: clamp(64px, 16vw, 110px); line-height: 1; color: var(--Primary-Accent); }
         p { margin: 0; max-width: 36ch; }
 
-        /* -5- Sealed Message */
-        .Sealed { font: 700 20px monospace; letter-spacing: .12em; }
+        /* -5- Letter Slots: sealed letter above, your letter below */
+        .Slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+        .Slots > span { display: flex; gap: 3px; }
+        .Slots button { display: grid; justify-items: center; gap: 4px; width: 25px; padding: 0; border: 0; background: none; color: var(--Text); font: 700 14px monospace; cursor: pointer; }
+        .Slots b { width: 100%; height: 30px; line-height: 30px; border: 1px solid var(--Line); border-radius: 4px; }
+        .Slots [aria-current="true"] b { border: 2px solid var(--Primary-Accent); }
+        .Slots :disabled { cursor: default; }
+        .Slots :disabled b { background: color-mix(in srgb, var(--Primary-Accent) 22%, transparent); }
+        .Slots .Is-Wrong b { border-color: #A8483B; animation: shake .4s; }
 
-        /* -6- Answer Field */
-        input {
-            width: min(360px, 100%);
-            padding: 12px;
-            border: 1px solid var(--Line);
-            border-radius: 8px;
-            background: transparent;
-            color: var(--Text);
-            font: 700 20px monospace;
-            letter-spacing: .12em;
-            text-align: center;
-            pointer-events: none;
-        }
+        /* -6- Decoder: two alphabets that slide past each other */
+        .Decoder { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; width: 100%; }
+        .Decoder div { display: grid; grid-template-columns: repeat(13, 1fr); row-gap: 6px; font: 600 12px monospace; }
+        .Decoder i { font-style: normal; display: grid; border: 1px solid var(--Line); padding: 2px 0; }
+        .Decoder i b { color: var(--Primary-Accent); font-size: 14px; }
+        .Decoder i.Is-Lit { background: color-mix(in srgb, var(--Primary-Accent) 25%, transparent); }
+        .Decoder button, .Hint { min-width: 32px; min-height: 40px; border: 1px solid var(--Line); border-radius: 8px; background: none; color: var(--Text); cursor: pointer; }
 
-        .Is-Wrong input { border-color: #A8483B; animation: shake .4s; }
+        #Tools { display: grid; justify-items: center; gap: 10px; width: 100%; }
 
         /* -7- Letter Keys */
         .Keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 440px; }
@@ -141,16 +152,26 @@
     <!-- -2- Puzzle Card -->
     <main id="Card">
         <h1>404</h1>
-        <p>This page is sealed with a Caesar cipher. Every letter moved the same number of places forward.</p>
-        <p class="Sealed" id="Sealed"></p>
-        <p>Clue: <b>E</b> was written as <b>P</b>.</p>
+        <p>A sealed message. Every letter was pushed the same number of steps along the alphabet.</p>
+        <p><b>You know the first word:</b> it was sealed from <b>THE</b>. Find the step, then decode the rest.</p>
 
-        <!-- 2.1 - Answer, filled only by the keys below -->
-        <input id="Answer" type="text" readonly tabindex="-1" aria-label="Your answer">
-        <p id="Status" role="status">Type the hidden message.</p>
-        <div class="Keys" id="Keys"></div>
+        <!-- 2.1 - Sealed letters with a slot under each -->
+        <div class="Slots" id="Slots"></div>
+        <p id="Status" role="status"></p>
 
-        <!-- 2.2 - Shown after solving -->
+        <!-- 2.2 - Decoder and letter keys -->
+        <div id="Tools">
+            <p>Turn the decoder until <b id="Example"></b></p>
+            <div class="Decoder">
+                <button type="button" data-turn="-1" aria-label="Turn back">‹</button>
+                <div id="Wheel"></div>
+                <button type="button" data-turn="1" aria-label="Turn forward">›</button>
+            </div>
+            <p>&nbsp;</p>
+            <div class="Keys" id="Keys"></div>
+        </div>
+
+        <!-- 2.3 - Shown after solving -->
         <div class="Tiles" id="Tiles" aria-hidden="true"></div>
         <a id="Home" href="/CipherCoff.html" hidden>The door is open — return home</a>
     </main>
@@ -158,40 +179,80 @@
     <script>
         // -1- Constants
 
-        const MESSAGE = "THE PATH HOME";
-        const SHIFT = 11;
+        const MESSAGE = "THE RAVEN KNOWS THE WAY";
+        const SHIFT = 7;
         const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const SOLUTION = MESSAGE.replaceAll(" ", "");
+        const GIVEN = 3; // letters of the first word, already known
 
         // -2- Elements and State
 
-        const Card = document.getElementById("Card");
-        const Answer = document.getElementById("Answer");
         const Status = document.getElementById("Status");
-        const Keys = document.getElementById("Keys");
         const Home = document.getElementById("Home");
-        let typed = "";
+        const Tools = document.getElementById("Tools");
+        const Wheel = document.getElementById("Wheel");
+        const typed = [...SOLUTION].map((letter, i) => (i < GIVEN ? letter : ""));
+        let cursor = GIVEN;
+        let turn = 0;
+        let solved = false;
 
         // -3- Functions
 
-        // 3.1 - Encrypt
-        // Moves each letter forward by SHIFT, wrapping from Z back to A.
+        // 3.1 - Shift
+        // Moves a letter along the alphabet, wrapping around at both ends.
 
-        const encrypt = (text) => text.replace(/[A-Z]/g, (letter) => ALPHABET[(ALPHABET.indexOf(letter) + SHIFT) % 26]);
+        const shift = (letter, by) => ALPHABET[(ALPHABET.indexOf(letter) + by + 26) % 26];
+        const sealed = [...SOLUTION].map((letter) => shift(letter, SHIFT));
 
-        // 3.2 - Add Spaces
-        // Splits the typed letters into words the same length as the message.
+        // 3.2 - Draw Decoder
+        // Shows which real letter each sealed letter becomes at the current turn.
 
-        function spaced(letters) {
-            let start = 0;
-            return MESSAGE.split(" ").map((word) => letters.slice(start, start += word.length)).join(" ").trimEnd();
+        function drawWheel() {
+            Wheel.replaceChildren(...[...ALPHABET].map((letter) => {
+                const pair = document.createElement("i");
+                const real = document.createElement("b");
+                real.textContent = shift(letter, -turn);
+                pair.append(letter, real);
+                pair.classList.toggle("Is-Lit", letter === sealed[cursor]);
+                return pair;
+            }));
         }
 
-        // 3.3 - Win
-        // Locks the keys, plays the hopping tiles and reveals the way home.
+        // 3.3 - Draw Slots
+        // Rebuilds the message row, keeping the words apart.
+
+        function drawSlots(wrong = []) {
+            let index = 0;
+            document.getElementById("Slots").replaceChildren(...MESSAGE.split(" ").map((word) => {
+                const group = document.createElement("span");
+                group.append(...[...word].map(() => {
+                    const i = index++;
+                    const slot = document.createElement("button");
+                    const answer = document.createElement("b");
+                    slot.type = "button";
+                    slot.disabled = i < GIVEN;
+                    slot.setAttribute("aria-current", i === cursor);
+                    slot.classList.toggle("Is-Wrong", wrong.includes(i));
+                    answer.textContent = typed[i];
+                    slot.append(sealed[i], answer);
+                    slot.addEventListener("click", () => { cursor = i; refresh(); });
+                    return slot;
+                }));
+                return group;
+            }));
+        }
+
+        function refresh(wrong) {
+            drawSlots(wrong);
+            drawWheel();
+        }
+
+        // 3.4 - Win
+        // Hides the tools, plays the hopping tiles and reveals the way home.
 
         function win() {
             let count = 0;
+            solved = true;
             document.getElementById("Tiles").replaceChildren(...MESSAGE.split(" ").map((word) => {
                 const group = document.createElement("span");
                 group.append(...[...word].map((letter) => {
@@ -202,41 +263,50 @@
                 }));
                 return group;
             }));
-            Keys.hidden = Answer.hidden = true;
-            Status.textContent = "Solved.";
+            Tools.hidden = document.getElementById("Slots").hidden = true;
+            Status.textContent = `Solved. Each letter had moved ${SHIFT} steps.`;
             Home.hidden = false;
             Home.focus();
         }
 
-        // 3.4 - Press Key
-        // Edits the answer, then checks it once every letter is filled.
+        // 3.5 - Press Key
+        // Fills the selected slot, moves on, and checks once every slot is full.
 
         function press(key) {
-            if (key === "Delete") typed = typed.slice(0, -1);
-            else if (key === "Clear") typed = "";
-            else if (typed.length < SOLUTION.length) typed += key;
+            if (solved) return;
+            if (key === "Delete") {
+                if (!typed[cursor] && cursor > GIVEN) cursor--;
+                typed[cursor] = "";
+                Status.textContent = "";
+                return refresh();
+            }
+            typed[cursor] = key;
+            const empty = typed.indexOf("");
+            cursor = cursor < SOLUTION.length - 1 ? cursor + 1 : empty < 0 ? cursor : empty;
 
-            Answer.value = spaced(typed);
-            Card.classList.remove("Is-Wrong");
-            Status.textContent = "Type the hidden message.";
-            if (typed.length < SOLUTION.length) return;
-            if (typed === SOLUTION) return win();
-
-            void Card.offsetWidth; // restarts the shake
-            Card.classList.add("Is-Wrong");
-            Status.textContent = "Not yet. Keep going.";
+            const wrong = typed.map((letter, i) => (letter === SOLUTION[i] ? -1 : i)).filter((i) => i >= 0);
+            if (typed.includes("")) return refresh();
+            if (!wrong.length) return win();
+            cursor = wrong[0];
+            Status.textContent = "Not yet. The marked letters are wrong. Keep going.";
+            refresh(wrong);
         }
 
         // -4- Start
 
-        document.getElementById("Sealed").textContent = encrypt(MESSAGE);
-        Keys.append(...[...ALPHABET, "Delete", "Clear"].map((key) => {
+        document.getElementById("Example").textContent = `${sealed.slice(0, GIVEN).join("")} reads THE.`;
+        document.getElementById("Keys").append(...[...ALPHABET, "Delete"].map((key) => {
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = key;
             button.addEventListener("click", () => press(key));
             return button;
         }));
+        document.querySelectorAll("[data-turn]").forEach((button) => button.addEventListener("click", () => {
+            turn = (turn + Number(button.dataset.turn) + 26) % 26;
+            drawWheel();
+        }));
+        refresh();
     </script>
 </body>
 

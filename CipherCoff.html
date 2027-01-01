@@ -2,7 +2,6 @@
 <html lang="en" dir="ltr">
 <head>
     <!-- -1- Document Metadata -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Cipher Coff — Engineer & Software Developer</title>
@@ -35,6 +34,12 @@
 
     <!-- -2- Loading Screen -->
     <div class="Loader" id="Loader" aria-hidden="true">
+        <div class="Boot-Identity" dir="ltr">
+            <svg class="Boot-Coffee" viewBox="22 18 56 60"><path d="M28 40h36v18a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14zM64 44h5a8 8 0 0 1 0 16h-5M38 24c0 5 4 5 4 10M52 24c0 5 4 5 4 10"/></svg>
+            <svg class="Ico-Raven Boot-Crow" viewBox="0 0 32 32"><g class="Raven"><path style="fill:currentColor;fill-opacity:.16" d="M1 10.5C3.5 8 6 7 9 7C10.5 4 15.5 3.5 17.5 6.5C18.5 8.5 19.5 10 22 12C25.5 15 27 19 28 22L31.5 29.5L25 25.5C23 26 21 26 19.5 25.5L20 28L22.5 29V30H17.5L16.5 25L15 24.5L15.5 28L18 29V30H13L12.5 23C10 21 9.5 17 10.5 13C10.5 12 10 11.5 9 11C6 10.5 3.5 10.5 1 10.5Z"/><path d="M13 14c4 0 8 3 10 8M14 18c2.5 .5 4.500 2 6 4"/><circle class="Raven-Eye" cx="13" cy="7.800" r="1.100" style="fill:currentColor;stroke:none"/></g></svg>
+            <strong>Cipher Coff OS</strong>
+            <span>Engineer &amp; Developer</span>
+        </div>
         <pre class="Boot" id="Boot-Log" dir="ltr"></pre>
     </div>
     <script src="Scripts/Boot.js"></script> <!-- Boot log -->
@@ -556,48 +561,7 @@
                 </div>
 
                 <ul class="Writing">
-                    <li>
-                        <a href="Work/Projects/StudyDeck/StudyDeck.html">
-                            <span class="Date" data-i18n="writing.item1.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item1.title">Creating "StudyDeck" (Academical App)</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item2.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item2.title">Creating my own portfolio</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item3.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item3.title">Fix some of the responsive issues -> Cipher Coff Website</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item4.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item4.title">New theme system, Gothic & Dark Academic, also add some visual depends on the theme -> Cipher Coff Website</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item5.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item5.title">Creating an online compiler (Project) -> Cipher Coff Website</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="Date" data-i18n="writing.item6.date">Dec 2026</span>
-                            <span class="WTitle" data-i18n="writing.item6.title">Enhancing the Hero Section Visuals -> Cipher Coff Website</span>
-                            <span class="Arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
+                    
                 </ul>
             </section>
 
@@ -659,6 +623,8 @@
                 <input type="hidden" name="date">
                 <div class="Date-Pop" id="Date-Pop" role="group" aria-labelledby="Date-Label" hidden></div>
             </div>
+            <label><span data-i18n="note.desc">Description (optional)</span><textarea name="desc" rows="3" maxlength="600" dir="auto"></textarea></label>
+            <label><span data-i18n="note.descAr">Arabic description (optional)</span><textarea name="descAr" rows="3" maxlength="600" dir="rtl"></textarea></label>
             <label><span data-i18n="note.link">Link (optional)</span><input name="link" type="text" dir="ltr"></label>
             <div class="Actions">
                 <button class="Button" type="submit" data-i18n="note.save">Save</button>
@@ -681,6 +647,7 @@
     <script src="Scripts/Horizon-Physics.js"></script> <!-- Orbit simulation -->
     <script src="Scripts/Horizon.js"></script> <!-- Offline game and connection notices -->
     <script src="Scripts/Eggs.js"></script> <!-- Easter eggs -->
+    <script src="Scripts/Widgets.js"></script> <!-- Desktop widgets, offline support -->
     <script src="Scripts/Palette.js"></script> <!-- Command palette -->
     <script src="Scripts/Admin.js"></script> <!-- Hidden admin panel -->
     <script src="Scripts/Script.js"></script> <!-- Main Javascript file -->

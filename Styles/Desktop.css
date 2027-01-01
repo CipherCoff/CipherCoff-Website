@@ -284,8 +284,18 @@
 .Egg-Raven .Soft { fill: color-mix(in srgb, currentColor 16%, #faf6ee); }
 :root[data-theme="gothic"] .Egg-Raven .Soft { fill: color-mix(in srgb, currentColor 16%, #15181f); }
 .Egg-Raven .Eye { fill: currentColor; stroke: none; }
-.Egg-Raven .Wing { transform-origin: 17px 16px; }
+.Egg-Raven .Legs { opacity: 0; transition: opacity .2s; }
 .Egg-Raven .Far { opacity: .6; }
+.Egg-Raven.Egg-Sitter { position: static; z-index: auto; flex: none; display: block; width: 46px; min-height: 44px; margin-inline-start: auto; justify-self: end; align-self: flex-end; transform: scaleX(-1); }
+[dir="rtl"] .Egg-Raven.Egg-Sitter { transform: none; }
+.Egg-Sitter .Legs { opacity: 1; }
+.Terminal .Egg-Sitter { color: inherit; }
+.Terminal .Egg-Sitter .Soft { fill: none; }
+.Rookery { width: min(340px, 100%); fill: none; stroke: var(--Ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.Rookery .Sky { fill: var(--Secondary-Glass); }
+.Rookery .Moon { fill: var(--Primary-Accent); stroke: none; opacity: .55; }
+.Rookery .Bird { fill: var(--Ink); stroke: none; }
+.Egg progress { width: min(240px, 80%); height: 6px; accent-color: var(--Primary-Accent); }
 .Feather { position: fixed; z-index: 9000; width: 5px; height: 16px; border-radius: 100% 0; background: #1c1712; pointer-events: none; }
 :root[data-theme="gothic"] .Feather { background: var(--Secondary-Accent); }
 .Egg { display: grid; justify-items: center; align-content: start; gap: 14px; padding: 24px; text-align: center; color: var(--Text); overflow: auto; height: 100%; }
@@ -322,3 +332,18 @@
 :root:is([data-singularity], [data-returning]) :is(.Stage, .Tabs, .Desk-Icons) { overflow: visible !important; isolation: auto; }
 :root:is([data-singularity], [data-returning]) .Stage { background: none !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root[data-singularity] .Stage::before, :root[data-singularity] .Stage::after { display: none; }
+
+/* A click on a background project lands on the window, not inside its page, so it comes forward */
+.Window:not(.Is-Focused) iframe { pointer-events: none; }
+
+/* Desktop widgets: sit under the windows */
+.Widgets[hidden] { display: none; }
+.Widgets { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; display: grid; gap: 10px; width: 190px; }
+.Widget { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--Line); border-radius: var(--Radius-SM); background: var(--Primary-Glass); color: var(--Text); font: inherit; font-size: 12px; text-align: start; }
+.Widget-Time { font: 600 26px "JetBrains Mono", monospace; }
+.Widget-Weather { cursor: pointer; }
+.Widget-Weather b { font-size: 22px; }
+.Widget small { color: var(--Mute); }
+.Widget-Links button { min-height: 40px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.Widget-Links button:hover { color: var(--Primary-Accent); }
+@media (max-width: 760px) { .Widgets { display: none; } }

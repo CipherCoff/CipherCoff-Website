@@ -20,7 +20,7 @@
         "         Compiling Crow Compiler ...",
         "         Compiling Obsidian ...",
         "[  OK  ] Reached target Projects",
-        "[  OK  ] Brewed coffee.service",
+        document.documentElement.dataset.theme === "gothic" ? "[  OK  ] Summoned raven.service" : "[  OK  ] Brewed coffee.service",
         "[  OK  ] Started desktop session",
         "",
         "cipher@coff:~$ startx"

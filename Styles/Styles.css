@@ -1556,6 +1556,9 @@ h2 {
     color: var(--Primary-Accent);
 }
 
+.WBody { display: grid; gap: 4px; min-width: 0; }
+.WDesc { font-size: 13px; line-height: 1.6; color: var(--Mute); white-space: pre-line; overflow-wrap: anywhere; }
+
 /* -23- Contact View */
 .Contact-Inner {
     max-width: 700px;
@@ -2663,7 +2666,10 @@ h1, h2, h3 {
     font-weight: 600;
 }
 
-.Note-Box input {
+.Note-Box textarea { resize: vertical; font: inherit; }
+
+.Note-Box input,
+.Note-Box textarea {
     width: 100%;
     padding: 9px 12px;
     border: 1px solid var(--Line);

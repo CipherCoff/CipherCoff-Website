@@ -582,7 +582,11 @@ function renderNotes() {
         if (note.link && !/^\s*(javascript|data):/i.test(note.link)) link.href = note.link;
 
         const date = new Date(`${note.date}T00:00:00`).toLocaleDateString(currentLang(), { month: "short", year: "numeric" });
-        link.append(createSpan("Date", date), createSpan("WTitle", note.title), createSpan("Arrow", link.href ? "↗" : ""));
+        const body = createSpan("WBody", "");
+        body.append(createSpan("WTitle", note.title));
+        const desc = (currentLang() === "ar" && note.descAr) || note.desc;
+        if (desc) body.append(createSpan("WDesc", desc));
+        link.append(createSpan("Date", date), body, createSpan("Arrow", link.href ? "↗" : ""));
 
         const remove = document.createElement("button");
         remove.type = "button";
@@ -614,10 +618,11 @@ document.getElementById("Note-Export").addEventListener("click", () => {
 
 // Import: merges a JSON file into the current entries, duplicates are skipped
 const NoteFile = document.getElementById("Note-File");
-const noteKey = (note) => JSON.stringify([note.title, note.date, note.link]);
+const noteKey = (note) => JSON.stringify([note.title, note.date, note.link, note.desc || "", note.descAr || ""]);
 const isNote = (note) =>
     typeof note?.title === "string" && note.title.trim() !== "" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(note.date) && typeof note.link === "string";
+    /^\d{4}-\d{2}-\d{2}$/.test(note.date) && typeof note.link === "string" &&
+    [note.desc, note.descAr].every((text) => text === undefined || typeof text === "string");
 
 document.getElementById("Note-Import").addEventListener("click", () => NoteFile.click());
 
@@ -631,8 +636,8 @@ NoteFile.addEventListener("change", async () => {
         if (!Array.isArray(data) || !data.every(isNote)) throw new Error("Invalid notes file");
 
         const known = new Set(notes.map(noteKey));
-        data.forEach(({ title, date, link }) => {
-            const note = { title, date, link };
+        data.forEach(({ title, date, link, desc = "", descAr = "" }) => {
+            const note = { title, date, link, desc, descAr };
             if (known.has(noteKey(note))) return;
             known.add(noteKey(note));
             notes.push(note);
@@ -657,7 +662,7 @@ NoteForm.addEventListener("submit", () => {
     const title = data.get("title").trim();
     if (!title) return;
 
-    notes.push({ title, date: data.get("date"), link: data.get("link").trim() });
+    notes.push({ title, date: data.get("date"), link: data.get("link").trim(), desc: data.get("desc").trim(), descAr: data.get("descAr").trim() });
     saveNotes();
     renderNotes();
 });

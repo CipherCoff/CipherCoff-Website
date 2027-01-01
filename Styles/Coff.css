@@ -652,6 +652,21 @@ h1, h2, h3 {
     }
 }
 
+/* Boot identity and hand-over to the desktop */
+:root:root .Loader { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+:root:root .Loader:not(.Done) { display: flex; }
+.Loader.Done { transform: scale(1.04); }
+.Loader { transition: opacity .45s var(--Ease), transform .45s var(--Ease), visibility .45s; }
+.Boot-Identity { display: grid; justify-items: center; gap: 6px; padding-top: 12vh; color: var(--Text); }
+.Boot-Identity svg { width: 72px; fill: none; stroke: var(--Primary-Accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.Boot-Identity strong { font: 700 clamp(26px, 5vw, 38px) "Cormorant Garamond", serif; }
+.Boot-Identity span { font: 11px "JetBrains Mono", monospace; color: var(--Mute); }
+.Boot-Identity .Boot-Crow { display: none; stroke-width: 1.7; }
+:root[data-theme="gothic"] .Boot-Identity .Boot-Crow { display: block; }
+:root[data-theme="gothic"] .Boot-Identity .Boot-Coffee { display: none; }
+.Boot { height: auto; flex: 1; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .Loader.Done { transform: none; } }
+
 /* -21- Short screens */
 /* keep every desktop icon in one column, clear of the windows */
 .Desk-Icons {

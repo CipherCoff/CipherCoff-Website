@@ -85,6 +85,9 @@ const Desktop = (() => {
 
     function focus(win) {
         if (win !== front()) win.style.zIndex = ++top;
+        // Keyboard input must not stay behind in another window
+        const held = document.activeElement?.closest?.(".Window");
+        if (held && held !== win) document.activeElement.blur();
         sync();
     }
 
